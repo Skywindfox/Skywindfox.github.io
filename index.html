@@ -1,839 +1,194 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>· Skywind Fox 的小小空间 ·</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #7c6edb;
-      --primary-light: #a59eff;
-      --secondary: #64c4c1;
-      --accent: #ff9e9e;
-      --dark: #2d3436;
-      --light: #f8f9fa;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --transition: all 0.3s ease;
-      --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-      --border-radius: 16px;
-      --text-color: #4a4a68;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: linear-gradient(135deg, #f0f4ff 0%, #f9f7ff 100%);
-      color: var(--text-color);
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: 20px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Decorative elements */
-    .decoration {
-      position: absolute;
-      z-index: -1;
-      opacity: 0.1;
-      pointer-events: none;
-    }
-
-    .decoration.fox {
-      top: 10%;
-      left: 5%;
-      font-size: 15rem;
-      color: var(--primary);
-    }
-
-    .decoration.gamepad {
-      bottom: 15%;
-      right: 7%;
-      font-size: 12rem;
-      color: var(--primary);
-      transform: rotate(20deg);
-    }
-
-    .decoration.paw {
-      top: 25%;
-      right: 10%;
-      font-size: 8rem;
-      color: var(--accent);
-      transform: rotate(-15deg);
-    }
-
-    .decoration.star {
-      top: 70%;
-      left: 8%;
-      font-size: 6rem;
-      color: var(--secondary);
-      transform: rotate(25deg);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    header {
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(10px);
-      border-radius: var(--border-radius);
-      padding: 25px;
-      margin-bottom: 30px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .header-content::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      border-radius: 2px;
-    }
-
-    .logo-container {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .logo {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 4px solid var(--primary-light);
-      box-shadow: var(--shadow);
-      background: white;
-      transition: var(--transition);
-    }
-
-    .logo:hover {
-      transform: rotate(5deg);
-      border-color: var(--secondary);
-    }
-
-    .logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .title-container {
-      text-align: center;
-      max-width: 600px;
-    }
-
-    .title-container h1 {
-      font-family: 'Quicksand', sans-serif;
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-      color: var(--dark);
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 700;
-    }
-
-    .title-container p {
-      font-size: 1.1rem;
-      color: var(--text-color);
-      font-weight: 500;
-    }
-
-    .intro-banner {
-      background: rgba(124, 110, 219, 0.1);
-      color: var(--primary);
-      padding: 14px 30px;
-      border-radius: 50px;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      justify-content: center;
-      max-width: fit-content;
-      margin: 0 auto;
-      border: 2px dashed var(--primary-light);
-      transition: var(--transition);
-    }
-
-    .intro-banner:hover {
-      background: rgba(124, 110, 219, 0.15);
-      transform: translateY(-3px);
-    }
-
-    .section {
-      background: var(--card-bg);
-      border-radius: var(--border-radius);
-      padding: 35px;
-      margin-bottom: 30px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(5px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 5px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--primary), var(--secondary));
-      border-radius: 2px 0 0 2px;
-    }
-
-    .section-title {
-      font-family: 'Quicksand', sans-serif;
-      color: var(--primary);
-      margin-bottom: 30px;
-      font-size: 1.8rem;
-      position: relative;
-      padding-bottom: 15px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 50px;
-      height: 3px;
-      background: var(--secondary);
-      border-radius: 2px;
-    }
-
-    .section-title i {
-      color: var(--secondary);
-      font-size: 1.4rem;
-    }
-
-    .about-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .avatar {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 5px solid var(--primary-light);
-      box-shadow: var(--shadow);
-      transition: var(--transition);
-    }
-
-    .avatar:hover {
-      transform: scale(1.05);
-      border-color: var(--accent);
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .about-content {
-      text-align: center;
-      max-width: 800px;
-    }
-
-    .about-content p {
-      margin-bottom: 20px;
-      font-size: 1.1rem;
-      line-height: 1.8;
-    }
-
-    .about-content strong {
-      color: var(--primary);
-    }
-
-    .quote {
-      font-style: italic;
-      padding: 20px;
-      margin: 25px 0;
-      background: rgba(124, 110, 219, 0.08);
-      border-radius: 12px;
-      border-left: 4px solid var(--accent);
-      font-size: 1.2rem;
-      position: relative;
-      color: var(--dark);
-    }
-
-    .quote::before {
-      content: '"';
-      position: absolute;
-      top: 10px;
-      left: 15px;
-      font-size: 3rem;
-      font-family: serif;
-      color: rgba(124, 110, 219, 0.2);
-    }
-
-    .hobby-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      margin: 30px 0;
-    }
-
-    .hobby {
-      background: white;
-      color: var(--primary);
-      padding: 12px 25px;
-      border-radius: 50px;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: var(--transition);
-      border: 1px solid var(--primary-light);
-      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
-    }
-
-    .hobby:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-      background: var(--primary);
-      color: white;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 30px;
-    }
-
-    .social-links a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: white;
-      color: var(--primary);
-      font-size: 1.5rem;
-      transition: var(--transition);
-      text-decoration: none;
-      border: 1px solid var(--primary-light);
-      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
-    }
-
-    .social-links a:hover {
-      transform: translateY(-5px);
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-    }
-
-    .game-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 15px;
-      margin-top: 20px;
-    }
-
-    .game-item {
-      background: white;
-      padding: 15px 20px;
-      border-radius: 12px;
-      transition: var(--transition);
-      border: 1px solid rgba(124, 110, 219, 0.1);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .game-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 15px rgba(0,0,0,0.08);
-      border-color: var(--primary-light);
-    }
-
-    .game-item::before {
-      content: '🎮';
-      font-size: 1.2rem;
-    }
-
-    .card-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 25px;
-      margin-top: 20px;
-    }
-
-    .card {
-      background: white;
-      border-radius: var(--border-radius);
-      overflow: hidden;
-      transition: var(--transition);
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      border: 1px solid rgba(124, 110, 219, 0.1);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-
-    .card-header {
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      color: white;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .card-icon {
-      font-size: 1.8rem;
-    }
-
-    .card-header h3 {
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-
-    .card-content {
-      padding: 25px;
-      flex-grow: 1;
-    }
-
-    .card-content p {
-      margin-bottom: 15px;
-      line-height: 1.7;
-    }
-
-    .card-content strong {
-      color: var(--primary);
-    }
-
-    .card-footer {
-      padding: 15px 25px;
-      background: rgba(124, 110, 219, 0.05);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-top: 1px solid rgba(124, 110, 219, 0.1);
-    }
-
-    .tag {
-      background: rgba(124, 110, 219, 0.1);
-      color: var(--primary);
-      padding: 6px 15px;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      transition: var(--transition);
-    }
-
-    .tag:hover {
-      background: var(--primary);
-      color: white;
-    }
-
-    .inspiration-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      text-align: center;
-    }
-
-    .inspiration-icons {
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      margin: 20px 0;
-      flex-wrap: wrap;
-    }
-
-    .inspiration-icon {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      color: var(--primary);
-      transition: var(--transition);
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      border: 1px solid rgba(124, 110, 219, 0.1);
-    }
-
-    .inspiration-icon:hover {
-      transform: translateY(-8px) scale(1.1);
-      color: white;
-      background: var(--primary);
-    }
-
-    .inspiration-section p {
-      margin-bottom: 15px;
-      line-height: 1.8;
-      max-width: 800px;
-    }
-
-    /* 资源下载按钮 */
-    .download-btn {
-      position: absolute;
-      top: 30px;
-      right: 30px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      color: white;
-      padding: 12px 25px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 1.1rem;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: var(--transition);
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-      z-index: 10;
-    }
-
-    .download-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    }
-
-    /* 页脚链接 */
-    .footer-links a.download-link {
-      position: relative;
-    }
-    
-    .footer-links a.download-link::after {
-      content: "新";
-      position: absolute;
-      top: -8px;
-      right: -8px;
-      background: var(--accent);
-      color: white;
-      font-size: 0.7rem;
-      padding: 2px 6px;
-      border-radius: 50px;
-      animation: pulse 2s infinite;
-    }
-    
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-      100% { transform: scale(1); }
-    }
-
-    footer {
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(10px);
-      border-radius: var(--border-radius);
-      padding: 40px 20px;
-      margin-top: 40px;
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: var(--shadow);
-    }
-
-    .footer-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .footer-logo {
-      font-size: 3rem;
-      margin-bottom: 15px;
-      color: var(--primary);
-      transition: var(--transition);
-    }
-
-    .footer-logo:hover {
-      transform: rotate(10deg) scale(1.1);
-      color: var(--secondary);
-    }
-
-    .footer-content h3 {
-      font-size: 1.8rem;
-      margin-bottom: 20px;
-      color: var(--dark);
-      font-family: 'Quicksand', sans-serif;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin: 30px 0;
-    }
-
-    .footer-links a {
-      color: var(--primary);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: var(--transition);
-      font-weight: 500;
-    }
-
-    .footer-links a:hover {
-      color: var(--secondary);
-      transform: translateY(-3px);
-    }
-
-    .copyright {
-      margin-top: 25px;
-      color: var(--text-color);
-      font-size: 0.95rem;
-      padding-top: 20px;
-      border-top: 1px solid rgba(124, 110, 219, 0.1);
-    }
-
-    @media (max-width: 768px) {
-      .title-container h1 {
-        font-size: 1.8rem;
-      }
-      
-      .decoration {
-        display: none;
-      }
-      
-      .logo-container {
-        flex-direction: column;
-      }
-      
-      .section {
-        padding: 25px 20px;
-      }
-      
-      .card-container {
-        grid-template-columns: 1fr;
-      }
-      
-      .download-btn {
-        position: static;
-        margin: 20px auto;
-        display: block;
-        width: fit-content;
-      }
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>· Skywind Fox 的小小空间 ·</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="decoration fox"><i class="fas fa-paw"></i></div>
-  <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
-  <div class="decoration paw"><i class="fas fa-paw"></i></div>
-  <div class="decoration star"><i class="fas fa-star"></i></div>
+    <!-- 背景装饰 -->
+    <div class="decoration fox"><i class="fas fa-paw"></i></div>
+    <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
+    <div class="decoration paw"><i class="fas fa-paw"></i></div>
+    <div class="decoration star"><i class="fas fa-star"></i></div>
 
-  <header>
-    <div class="header-content">
-      <!-- 资源下载按钮 - 链接到新页面 -->
-      <a href="downloads.html" class="download-btn">
-        <i class="fas fa-download"></i> 资源下载
-      </a>
-      
-      <div class="logo-container">
-        <div class="logo">
-          <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+    <!-- 头部 -->
+    <header>
+        <div class="header-content">
+            <a href="downloads.html" class="download-btn">
+                <i class="fas fa-download"></i> 资源下载
+            </a>
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                </div>
+                <div class="title-container">
+                    <h1>Skywind Fox · 天风家的小白狐</h1>
+                    <p> 玩家 | Java小游戏开发者 | Minecraft地图设计 | 音游谱师 </p>
+                    <p> NyarchLinux 中文翻译协助 | 流水灯工程师</p>
+                    <p> 近期状态：无正在开发内容</p>
+                </div>
+            </div>
+            <div class="intro-banner">
+                <i class="fas fa-gamepad"></i>
+                <p>欢迎来到我的小天地！游戏、开发和创作一个都不能少~</p>
+            </div>
         </div>
-        <div class="title-container">
-          <h1>Skywind Fox · 天风家的小白狐</h1>
-          <p>玩家 | Java开发者 | Minecraft地图设计 | 音游谱师 | 几何冲刺 Creator</p>
-          <p>近期状态：无正在开发内容</p>
-        </div>
-      </div>
-      <div class="intro-banner">
-        <i class="fas fa-gamepad"></i>
-        <p>欢迎来到我的小天地！游戏、开发和创作一个都不能少~</p>
-      </div>
+    </header>
+
+    <!-- 主体 -->
+    <div class="container">
+        <!-- 关于我 -->
+        <section class="section about-section">
+            <h2 class="section-title"><i class="fas fa-user"></i> 关于我</h2>
+            <div class="avatar">
+                <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Skywind Fox" />
+            </div>
+            <div class="about-content">
+                <p>哈喽！我是<strong>Skywind Fox</strong>，一只热爱创作的小白狐！</p>
+                <p>平时喜欢研究点游戏开发，搞搞像素美术、写写 Java 项目。也会做点音游谱子、Minecraft 地图啥的，纯靠热情驱动！</p>
+                <p>我玩的游戏类型很杂，基本只要有创意、有想法、画风对胃口，就会一头扎进去~</p>
+                <div class="quote">"做游戏的快乐，就是把脑子里那些奇奇怪怪的点子变成现实！"</div>
+                <div class="hobby-list">
+                    <div class="hobby"><i class="fas fa-code"></i> 独立开发</div>
+                    <div class="hobby"><i class="fas fa-paint-brush"></i> 像素艺术</div>
+                    <div class="hobby"><i class="fas fa-headphones"></i> 游戏原声</div>
+                    <div class="hobby"><i class="fas fa-book"></i> 世界观构建</div>
+                    <div class="hobby"><i class="fas fa-coffee"></i> 喜欢喝茶</div>
+                </div>
+                <div class="social-links">
+                    <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                    <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://x.com/home" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人文档 -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> 个人文档</h2>
+
+            <div class="doc-grid">
+
+              
+                <!-- Linux 基础教程 -->
+                <a href="./File/file_Linux_basic.html" class="doc-card">
+                    <div class="doc-icon"><i class="fas fa-terminal"></i></div>
+                    <h4>Linux 基础教程</h4>
+                    <p>Ubuntu 系统入门、命令行基础与 ROS 环境准备</p>
+                </a>
+
+                <!-- ROS 2 快速上手 -->
+                <a href="./File/file_ros_2.html" class="doc-card">
+                    <div class="doc-icon"><i class="fas fa-robot"></i></div>
+                    <h4>ROS 2 快速上手</h4>
+                    <p>基于 ROS 2 Humble 的比赛教程，覆盖目标射击与自主巡航基础</p>
+                </a>
+
+                <!-- ROS 旧版综合（待删除） -->
+                <a href="./File/file_ROS_1.html" class="doc-card">
+                    <div class="doc-icon"><i class="fas fa-archive"></i></div>
+                    <h4>ROS 旧版综合教程 <span style="font-size:0.8em; color:var(--accent);">(待删除)</span></h4>
+                    <p>原始 ros 基础调整篇，内容已拆分重写，留作存档</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 开发项目 -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-rocket"></i> 开发项目</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                        <h3>DreamAchieve</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>基于 LibGDX 的原创 STG 游戏。超多弹幕+视觉特效，重构失败，目前已烂尾。</p>
+                        <p><strong>版本：</strong> Dev 1.1.0</p>
+                        <p><strong>技术栈：</strong> Java, LibGDX, Box2D, 粒子系统</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">LibGDX</span>
+                        <span class="tag">STG</span>
+                        <span class="tag">烂尾中</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-dragon"></i></div>
+                        <h3>Minecraft 地图创作</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>基于命令方块+资源包打造的原创地图，含有剧情和机制设计。当前还在构思中~</p>
+                        <p><strong>状态：</strong> 计划中</p>
+                        <p><strong>内容：</strong> 原创剧情，自定义机制，视觉特效</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">Minecraft</span>
+                        <span class="tag">地图设计</span>
+                        <span class="tag">命令方块</span>
+                        <span class="tag">烂尾中</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-music"></i></div>
+                        <h3>音游谱面创作</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>为Geometry Dash等音游创作谱面，注重节奏感和视觉效果的完美结合。</p>
+                        <p><strong>状态：</strong> 持续创作</p>
+                        <p><strong>风格：</strong> 快节奏，视觉系，高难度</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">音游</span>
+                        <span class="tag">谱面设计</span>
+                        <span class="tag">Geometry Dash</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 灵感来源 -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> 灵感来源</h2>
+            <div class="inspiration-section">
+                <div class="inspiration-icons">
+                    <div class="inspiration-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="inspiration-icon"><i class="fas fa-palette"></i></div>
+                    <div class="inspiration-icon"><i class="fas fa-music"></i></div>
+                    <div class="inspiration-icon"><i class="fas fa-book"></i></div>
+                    <div class="inspiration-icon"><i class="fas fa-film"></i></div>
+                </div>
+                <p>我常从独立游戏、像素作品、动画、BGM甚至科幻小说里获取灵感。创造力来自热爱，也来自生活中的每一个灵光一现。</p>
+                <p>无论是深夜的一杯热茶，还是偶然听到的一段旋律，都可能成为下一个项目的起点。我相信好的创意往往藏在平凡生活的细节中。</p>
+                <p>欢迎你也带着脑洞和热情，开启自己的创作旅程！</p>
+            </div>
+        </section>
     </div>
-  </header>
 
-  <div class="container">
-    <!-- 关于我 -->
-    <section class="section about-section">
-      <h2 class="section-title"><i class="fas fa-user"></i> 关于我</h2>
-      <div class="avatar">
-        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Skywind Fox" />
-      </div>
-      <div class="about-content">
-        <p>哈喽！我是 <strong>Skywind Fox</strong>，一只热爱创作的小白狐！</p>
-        <p>平时喜欢研究点游戏开发，搞搞像素美术、写写 Java 项目。也会做点音游谱子、Minecraft 地图啥的，纯靠热情驱动！</p>
-        <p>我玩的游戏类型很杂，基本只要有创意、有想法、画风对胃口，就会一头扎进去~</p>
-        
-        <div class="quote">“做游戏的快乐，就是把脑子里那些奇奇怪怪的点子变成现实！”</div>
-
-        <div class="hobby-list">
-          <div class="hobby"><i class="fas fa-code"></i> 独立开发</div>
-          <div class="hobby"><i class="fas fa-paint-brush"></i> 像素艺术</div>
-          <div class="hobby"><i class="fas fa-headphones"></i> 游戏原声</div>
-          <div class="hobby"><i class="fas fa-book"></i> 世界观构建</div>
-          <div class="hobby"><i class="fas fa-coffee"></i> 喜欢喝茶</div>
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-fox"></i></div>
+            <h3>Skywind Fox 的游戏空间</h3>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-home"></i> 首页</a>
+                <a href="downloads.html" class="download-link"><i class="fas fa-download"></i> 资源下载</a>
+                <a href="#"><i class="fas fa-code"></i> 开发项目</a>
+                <a href="#"><i class="fas fa-book"></i> 开发日志</a>
+            </div>
+            <div class="copyright">
+                · © 2026 Skywind Fox | 玩家 | 开发者 | 白狐 | 翻译者 ·
+            </div>
         </div>
-
-        <div class="social-links">
-          <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
-          <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
-          <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://x.com/home" title="Twitter"><i class="fab fa-twitter"></i></a>
-          <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
-          <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 喜欢的游戏 -->
-    <section class="section">
-      <h2 class="section-title"><i class="fas fa-heart"></i> 我喜欢的游戏</h2>
-      <div class="game-list">
-        <div class="game-item">空洞骑士：丝之歌</div>
-        <div class="game-item">Minecraft</div>
-        <div class="game-item">Subnautica</div>
-        <div class="game-item">Slime Rancher</div>
-        <div class="game-item">Graveyard Keeper</div>
-        <div class="game-item">MajongSoul</div>
-        <div class="game-item">戴森球计划</div>
-        <div class="game-item">Undertale</div>
-        <div class="game-item">Deltarune</div>
-        <div class="game-item">Geometry Dash</div>
-        <div class="game-item">Fortnite</div>
-        <div class="game-item">7 Days to Die</div>
-        <div class="game-item">黑神话：悟空</div>
-        <div class="game-item">饿殍：明末千里行</div>
-        <div class="game-item">命令与征服：红色警戒</div>
-        <div class="game-item">缺氧 Oxygen Not Included</div>
-        <div class="game-item">幸福工厂</div>
-        <div class="game-item">The Forest</div>
-        <div class="game-item">Helldivers</div>
-        <div class="game-item">The Long Dark</div>
-        <div class="game-item">Overcooked!</div>
-      </div>
-    </section>
-
-    <!-- 开发项目 -->
-    <section class="section">
-      <h2 class="section-title"><i class="fas fa-rocket"></i> 开发项目</h2>
-      <div class="card-container">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon"><i class="fas fa-rocket"></i></div>
-            <h3>DreamAchieve</h3>
-          </div>
-          <div class="card-content">
-            <p>基于 LibGDX 的原创 STG 游戏。超多弹幕+视觉特效，正在全力重构中！</p>
-            <p><strong>版本：</strong> Dev 1.1.0</p>
-            <p><strong>技术栈：</strong> Java, LibGDX, Box2D, 粒子系统</p>
-          </div>
-          <div class="card-footer">
-            <span class="tag">LibGDX</span>
-            <span class="tag">STG</span>
-            <span class="tag">烂尾中</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon"><i class="fas fa-dragon"></i></div>
-            <h3>Minecraft 地图创作</h3>
-          </div>
-          <div class="card-content">
-            <p>基于命令方块+资源包打造的原创地图，含剧情和机制设计。当前还在构思中~</p>
-            <p><strong>状态：</strong> 计划中</p>
-            <p><strong>内容：</strong> 原创剧情，自定义机制，视觉特效</p>
-          </div>
-          <div class="card-footer">
-            <span class="tag">Minecraft</span>
-            <span class="tag">地图设计</span>
-            <span class="tag">命令方块</span>
-            <span class="tag">烂尾中</span>
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon"><i class="fas fa-music"></i></div>
-            <h3>音游谱面创作</h3>
-          </div>
-          <div class="card-content">
-            <p>为Geometry Dash等音游创作谱面，注重节奏感和视觉效果的完美结合。</p>
-            <p><strong>状态：</strong> 持续创作</p>
-            <p><strong>风格：</strong> 快节奏，视觉系，高难度</p>
-          </div>
-          <div class="card-footer">
-            <span class="tag">音游</span>
-            <span class="tag">谱面设计</span>
-            <span class="tag">Geometry Dash</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 灵感来源 -->
-    <section class="section">
-      <h2 class="section-title"><i class="fas fa-lightbulb"></i> 灵感来源</h2>
-      <div class="inspiration-section">
-        <div class="inspiration-icons">
-          <div class="inspiration-icon"><i class="fas fa-gamepad"></i></div>
-          <div class="inspiration-icon"><i class="fas fa-palette"></i></div>
-          <div class="inspiration-icon"><i class="fas fa-music"></i></div>
-          <div class="inspiration-icon"><i class="fas fa-book"></i></div>
-          <div class="inspiration-icon"><i class="fas fa-film"></i></div>
-        </div>
-        
-        <p>我常从独立游戏、像素作品、动画、BGM甚至科幻小说里获取灵感。创造力来自热爱，也来自生活中的每一个灵光一现。</p>
-        <p>无论是深夜的一杯热茶，还是偶然听到的一段旋律，都可能成为下一个项目的起点。我相信好的创意往往藏在平凡生活的细节中。</p>
-        <p>欢迎你也带着脑洞和热情，开启自己的创作旅程！</p>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <div class="footer-content">
-      <div class="footer-logo"><i class="fas fa-fox"></i></div>
-      <h3>Skywind Fox 的游戏空间</h3>
-      <div class="footer-links">
-        <a href="#"><i class="fas fa-home"></i> 首页</a>
-        <a href="downloads.html" class="download-link"><i class="fas fa-download"></i> 资源下载</a>
-        <a href="#"><i class="fas fa-code"></i> 开发项目</a>
-        <a href="#"><i class="fas fa-book"></i> 开发日志</a>
-        <a href="xiaofeng.html"><i class="fas fa-book"></i> 友情链接</a>
-      </div>
-      <div class="copyright">
-        · © 2025 Skywind Fox | 玩家 | 开发者 | 狐狸控 ·
-      </div>
-    </div>
-  </footer>
+    </footer>
 </body>
 </html>

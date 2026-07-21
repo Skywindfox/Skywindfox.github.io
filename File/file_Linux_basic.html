@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linux 基础教程 · Skywind Fox</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../doc-style.css" />
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="decoration fox"><i class="fas fa-paw"></i></div>
+    <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
+    <div class="decoration paw"><i class="fas fa-paw"></i></div>
+    <div class="decoration star"><i class="fas fa-star"></i></div>
+
+    <!-- 头部 -->
+    <header>
+        <div class="header-content">
+            <a href="../downloads.html" class="download-btn">
+                <i class="fas fa-download"></i> 资源下载
+            </a>
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                </div>
+                <div class="title-container">
+                    <h1>Skywind Fox · 文档库</h1>
+                    <p>Linux 基础教程与相关内容指导</p>
+                </div>
+            </div>
+            <div class="intro-banner">
+                <i class="fas fa-book"></i>
+                <p>基于原始《ros基础调整篇》重写 · 2026年7月修订</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体 -->
+    <div class="container">
+        <a href="../index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 返回主页
+        </a>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-terminal"></i> 教程正文</h2>
+            <div class="doc-body">
+
+                <h1>Linux 基础教程与相关内容指导</h1>
+                <ul>
+                    <li>本文档基于原始《ros基础调整篇》重写，侧重 Linux 系统入门与基本操作。</li>
+                    <li>部分内容可能因环境差异存在出入，请结合实际调整。</li>
+                </ul>
+                <hr>
+
+                <h2>前言</h2>
+                <ul>
+                    <li>原始文档于2024年编写，本重制文档于2026年重写。</li>
+                    <li>由于本文档位于公开网页的原因，此处不便透露协助编写人员，但是笔者依旧对他们表示深深的感谢。</li>
+                    <li>全文教案基于笔者本人对这个比赛的理解与互联网教学视频的相关内容完成。</li>
+                    <li>本教案目标是大学生比赛的<strong>目标射击</strong>与<strong>自主巡航</strong>项目，后续 ROS 部分会尽量围绕这两项展开。</li>
+                    <li>本 Linux 基础篇则帮你打好基础，我们的ROS是要在这个上面操作的。</li>
+                    <li>笔者并非专业，若有错误还请更正。</li>
+                    <li>出于本教案面向的读者，能一上手就掌握这些知识的并不算多，所以这边会在基础使用方面着重讲述，防止出现意外。</li>
+                    <li>由于日期差异以及设备差异造成的问题本文及笔者概不负责。</li>
+                    <li>成文日期2024年10月7日。重制此文日期为2026年4月23日。</li>
+                    <li>另外，本文于2026年7月21日移植至笔者自己的网页上，并进行了少量修改与去除部分敏感信息。</li>
+                </ul>
+                <hr>
+
+                <h2>Linux 系统的简单介绍 （了解与基础）</h2>
+                <blockquote>
+                    <p>GNU/Linux 是一套自由使用、开放源码的操作系统，其内核与核心组件以 GPL 等许可证发布。该系统运行稳定，具备较高的可定制性，用户可根据需求获取并修改底层实现。</p>
+                    <p>严格而言，Linux 一词指代操作系统内核，内核本身并不提供直接可用的用户操作环境。在此内核之上集成桌面环境、Shell、软件包管理等外围组件后形成的完整系统，称为 Linux 发行版。Ubuntu 即为当前使用最广泛的发行版之一。</p>
+                </blockquote>
+                <p>那么，本文档选用 Ubuntu 作为开发平台，主要基于以下技术事实：</p>
+                <ul>
+                    <li>ROS 的运行与构建环境对 Ubuntu 的兼容性最为完备，其社区资源、依赖库支持及问题可复现性均优于其他发行版。</li>
+                    <li>使用 Ubuntu 可降低环境配置的不确定性，确保开发与调试流程的稳定重现。</li>
+                </ul>
+                <hr>
+
+                <h2>Linux 基本知识</h2>
+                <p>本文列出部分基础命令以供查阅。读者无需通读记忆，可在后续操作中按需回看。</p>
+                <p>由于实验环境为带有图形界面的 Ubuntu 发行版，日常操作可通过桌面环境完成。命令行的使用场景相对有限，本章内容仅作简要了解即可。</p>
+                <p>使用命令时需注意以下事项：</p>
+                <ul>
+                    <li>命令与参数、路径等元素之间须以空格分隔，不可连写；</li>
+                    <li>在不同终端下（如本地终端与 SSH 远程终端），命令的操作对象相应不同，执行前应确认当前所在环境；</li>
+                    <li>文中以方括号标注的内容为可变参数，其具体取值因篇幅所限不予展开，请通过网络自行检索。</li>
+                </ul>
+
+                <h3>1. 路径与身份权限</h3>
+                <p>本节说明文件系统中的两个基础概念：路径与用户身份权限。理解二者是有效使用命令行工具的前提。</p>
+
+                <h4>1.1 路径</h4>
+                <p>路径是对文件或目录在文件系统中所在位置的描述，用以在命令行环境中定位特定资源。简单来说，路径就是告诉系统“东西放在哪里”的地址。路径主要分为两种表示方式：<strong>绝对路径</strong>与<strong>相对路径</strong>。除此之外，还有一个非常常用的特殊路径写法——<code>~</code>（波浪号），它代表当前用户的<strong>主目录</strong>（home directory）。</p>
+
+                <h5>绝对路径</h5>
+                <p>绝对路径始终以根目录符号 <code>/</code> 起始，指明从文件系统的最顶层（根节点）出发，一路向下到达目标位置的完整路线。它的特点是<strong>唯一确定</strong>——无论你当前身处哪个目录，只要使用绝对路径，系统总能精确找到对应资源。</p>
+                <p><strong>示例</strong>：</p>
+                <ul>
+                    <li><code>/home/user/documents/file.txt</code></li>
+                    <li><code>/etc/passwd</code></li>
+                    <li><code>/usr/local/bin/python3</code></li>
+                </ul>
+                <p>这些路径都以 <code>/</code> 打头，从根开始逐级进入 <code>home</code>、<code>user</code>……或者 <code>etc</code>、<code>usr</code> 等目录。在终端里，你可以随时用 <code>pwd</code>（print working directory）命令查看当前所在的绝对路径，这对理解你的“当前位置”很有帮助。</p>
+
+                <h5>相对路径</h5>
+                <p>相对路径不以 <code>/</code> 起始，而是以<strong>当前工作目录</strong>为参照点进行寻址。它的表达更简洁、灵活，但也容易受当前环境的影响——同样的相对路径，在不同的目录下执行，指向的位置可能完全不同。</p>
+                <p><strong>示例</strong>（假设当前工作目录为 <code>/home/user</code>）：</p>
+                <ul>
+                    <li><code>documents/file.txt</code> → 指向 <code>/home/user/documents/file.txt</code></li>
+                    <li><code>../other_directory/file.txt</code> → 指向 <code>/home/other_directory/file.txt</code>（先回到父目录 <code>/home</code>，再进入 <code>other_directory</code>）</li>
+                    <li><code>./script.sh</code> → 指向当前目录下的 <code>script.sh</code>（这里的 <code>.</code> 可以省略，直接写 <code>script.sh</code> 也行）</li>
+                </ul>
+                <p>在相对路径中，有两个特殊符号你必须牢记：</p>
+                <ul>
+                    <li><code>.</code>  —— 表示<strong>当前目录</strong>，常在执行脚本或指定文件时使用（如 <code>./run</code>）。</li>
+                    <li><code>..</code> —— 表示<strong>当前目录的父目录</strong>（上一级目录），可以连续使用，例如 <code>../../</code> 表示上上级目录。</li>
+                </ul>
+
+                <h5>用户主目录与 <code>~</code></h5>
+                <p>在 Linux/macOS 等系统中，每个用户都有一个专属的<strong>主目录</strong>（home directory），通常位于 <code>/home/用户名</code>（Linux）或 <code>/Users/用户名</code>（macOS）。为了快速访问这个目录，系统提供了 <code>~</code>（波浪号）作为<strong>简写符号</strong>。</p>
+                <ul>
+                    <li>单独使用 <code>~</code> 或 <code>~/</code> 表示当前用户的主目录。<br>例如，如果你的用户名是 <code>zhangsan</code>，那么 <code>~</code> 就等同于 <code>/home/zhangsan</code>（Linux）或 <code>/Users/zhangsan</code>（macOS）。</li>
+                    <li>你可以在任何命令中使用 <code>~</code>，系统会自动将其替换为你的主目录路径。<br>例如：<code>cd ~/Documents</code> 会直接进入主目录下的 <code>Documents</code> 文件夹，无论你当前在哪个位置。</li>
+                    <li><code>~</code> 后面还可以接其他用户的用户名（如 <code>~lisi</code>），表示那个用户的主目录（前提是你有访问权限）。</li>
+                </ul>
+                <p><strong>小贴士</strong>：在终端中，<code>~</code> 是绝对路径的另一种快捷形式，但它不是从根 <code>/</code> 开始写的，因此严格来说它属于“绝对路径的简写”，而不是相对路径。很多初学者误以为 <code>~</code> 是相对路径，其实它的指向是固定的（你的家目录），所以把它看作绝对路径的“别名”更合适。</p>
+
+                <h5>路径分隔符与常见用法</h5>
+                <p>路径中各层级之间以斜杠 <code>/</code> 分隔，例如 <code>/home/user/documents</code> 表示从根目录依次进入 <code>home</code>、<code>user</code>、<code>documents</code> 目录。</p>
+                <p>在命令行中，路径常常与以下命令配合使用：</p>
+                <ul>
+                    <li><code>cd 路径</code> —— 切换当前工作目录到指定路径。</li>
+                    <li><code>ls 路径</code> —— 列出指定路径下的文件与子目录。</li>
+                    <li><code>cat 路径</code> —— 查看文件内容。</li>
+                    <li><code>mkdir 路径</code> —— 在指定位置创建新目录。</li>
+                </ul>
+                <p><strong>初学者需要注意的地方</strong>：</p>
+                <ol>
+                    <li><strong>多用 <code>pwd</code> 确认当前位置</strong>，尤其是在刚接触命令行时，这能帮你避免因路径搞错而导致的“找不到文件”错误。</li>
+                    <li><strong>善用 Tab 键自动补全</strong>——输入路径前缀后按 Tab，系统会自动补全或提示可选内容，既快又准。</li>
+                    <li><strong>区分绝对与相对</strong>：如果你不确定当前目录，优先用绝对路径或 <code>~</code>；如果脚本需要移植到不同环境，则多用相对路径以提高灵活性。</li>
+                    <li><strong>小心 <code>..</code> 越界</strong>：连续使用 <code>../../../</code> 可能回到根目录以上（不会再往上），但一般不会报错，只是会停在根目录。</li>
+                </ol>
+                <p>通过掌握绝对路径、相对路径以及 <code>~</code> 的使用，你就能在命令行中自由穿梭，高效管理文件和目录。</p>
+
+                <h4>1.2 身份与权限</h4>
+                <p>Linux 是一个典型的多用户操作系统，允许多个用户同时登录并使用系统资源。为了保证数据安全与系统稳定，Linux 通过<strong>身份</strong>与<strong>权限</strong>两套机制，严格限制不同用户能“看什么”、“改什么”和“执行什么”。</p>
+
+                <h5>核心模型：用户（User）、组（Group）与其他（Other）</h5>
+                <p>在 Linux 中，系统针对每一个文件或目录，都会为三类身份分别设置权限：</p>
+                <ul>
+                    <li><strong>所属用户（u，User）</strong>：即该文件的拥有者（Owner），通常是创建该文件的用户。拥有者对文件有最高的控制权（可修改权限）。</li>
+                    <li><strong>所属组（g，Group）</strong>：即文件所属的用户组。一个组内可以包含多个用户，同一组内的成员默认享有相同的访问权限。这在团队协作开发时非常有用。</li>
+                    <li><strong>其他人（o，Other）</strong>：即除“拥有者”和“所属组成员”之外的所有其他用户。这是权限范围最宽泛的一层，通常被设置得最严格。</li>
+                </ul>
+
+                <h5>权限三要素：读（r）、写（w）、执行（x）</h5>
+                <p>对于上述三类身份，Linux 分别赋予三种基本操作权限：</p>
+                <ul>
+                    <li><strong>读（r，Read）</strong>：对于文件，表示可以查看文件内容（如 <code>cat</code>）；对于目录，表示可以列出目录内容（如 <code>ls</code>）。</li>
+                    <li><strong>写（w，Write）</strong>：对于文件，表示可以修改、编辑或删除文件；对于目录，表示可以在该目录下创建、重命名或删除文件。</li>
+                    <li><strong>执行（x，Execute）</strong>：对于文件，表示可以将其作为程序或脚本来运行；对于目录，表示可以进入（<code>cd</code>）该目录。</li>
+                </ul>
+                <p><strong>小贴士</strong>：目录如果没有 <code>x</code> 权限，即使有 <code>r</code> 权限也无法进入并读取内部文件列表，这是初学者最容易遇到的“坑”。</p>
+
+                <h5>如何查看权限（<code>ls -l</code>）</h5>
+                <p>在终端中输入 <code>ls -l</code>，你会看到类似这样的输出：</p>
+                <pre><code>-rw-r--r--  1 user  group  1024 Jul 21 10:00 note.txt
+drwxr-xr-x  2 user  group  4096 Jul 21 09:00 documents</code></pre>
+                <p>第一列（如 <code>-rw-r--r--</code> 或 <code>drwxr-xr-x</code>）就是权限标识位，共 10 个字符，解读方法如下：</p>
+                <ol>
+                    <li><strong>第 1 个字符</strong>：表示文件类型。<code>-</code> 代表普通文件，<code>d</code> 代表目录（文件夹）。</li>
+                    <li><strong>第 2~4 字符</strong>：代表<strong>所属用户（u）</strong>的权限，如 <code>rw-</code> 表示可读可写不可执行。</li>
+                    <li><strong>第 5~7 字符</strong>：代表<strong>所属组（g）</strong>的权限，如 <code>r--</code> 表示只可读。</li>
+                    <li><strong>第 8~10 字符</strong>：代表<strong>其他人（o）</strong>的权限，如 <code>r--</code> 表示只可读。</li>
+                </ol>
+                <p>举个例子：<code>-rwxr-x---</code> 表示这是一个普通文件，拥有者可读可写可执行，同组用户可读可执行，而其他用户没有任何权限。</p>
+
+                <h5>三种用户身份在实际中的体现</h5>
+                <ul>
+                    <li><strong>超级用户（root）</strong>：系统的“管理员”，拥有至高无上的权限，可以绕过所有限制访问任何文件。因为权限极大，误操作（如 <code>rm -rf /*</code>）会导致系统崩溃，<strong>强烈建议日常使用时不要直接登录 root</strong>。</li>
+                    <li><strong>普通用户</strong>：你平时登录系统使用的身份。你的主目录在 <code>/home/用户名</code> 下，对自己的文件拥有完全控制权，但无法修改系统核心文件或安装全局软件。</li>
+                    <li><strong>系统用户（如 nobody、www-data 等）</strong>：这类用户通常不用于人机交互，而是专门为运行后台服务（如 Web 服务器、数据库）创建的，遵循<strong>最小权限原则</strong>，即使被黑客攻破，损失也有限。（课本中常提到的“访客”通常归属于 <code>other</code> 权限范畴，而不是单独的身份类型。）</li>
+                </ul>
+
+                <h5>权限不足怎么办？—— <code>sudo</code> 的妙用</h5>
+                <p>当你在终端中执行操作（如修改系统配置文件、安装软件）时，如果遇到 <code>Permission denied</code>（权限被拒绝）的报错，就意味着当前身份权限不够。</p>
+                <p>此时，可以在命令前加上 <code>sudo</code>（Super User DO）：</p>
+                <pre><code>sudo apt update          # 更新软件包列表（需提权）
+sudo vim /etc/hosts      # 修改系统 hosts 文件</code></pre>
+                <p>执行 <code>sudo</code> 时，系统会提示输入当前用户的密码（不是 root 密码）。验证通过后，该命令会临时以 root 身份运行。需要注意的是，<code>sudo</code> 仅用于单条命令的提权，且当前用户必须在 <code>sudoers</code> 列表中（Ubuntu 等桌面系统默认会为第一个用户开启）。</p>
+
+                <p><strong>实践建议</strong>：</p>
+                <ol>
+                    <li><strong>遇到报错先看提示</strong>：命令行报错信息是英文的，但关键看开头，<code>Permission denied</code> 就是权限问题，立刻想到 <code>sudo</code> 或检查自己的身份。</li>
+                    <li><strong>用 <code>whoami</code> 确认当前身份</strong>：忘记自己在哪个用户下时，输入 <code>whoami</code> 查看用户名。</li>
+                    <li><strong>不要随便给脚本加 <code>777</code></strong>：有些同学遇到权限报错就喜欢执行 <code>chmod 777 file</code>（即全部可读可写可执行），这是非常不安全且粗糙的做法，应优先用 <code>sudo</code> 或仅给必要的组/其他人授权。</li>
+                </ol>
+
+                <h3>2. 命令行提示符的初步认识</h3>
+                <p>打开终端后，光标前方会出现一串字符，例如 <code>user@hostname:~$</code>，这串字符称为<strong>提示符（Prompt）</strong>。</p>
+                <p>提示符并非系统的输出结果，而是 Shell（命令解释器）向用户发出的<strong>待命信号</strong>，表示“我已经准备好了，请告诉我你要做什么”。理解提示符的构成，可以帮助你快速判断当前是谁在使用系统、在哪台机器上、当前在哪个目录，以及当前权限级别。</p>
+
+                <h5>典型提示符格式</h5>
+                <p>在 Ubuntu 及其它大多数 Linux 发行版中，默认的终端提示符长这样：</p>
+                <pre><code>user@hostname:~$</code></pre>
+                <p>这串字符由五个部分组成，下面逐一拆解：</p>
+                <table>
+                    <thead>
+                        <tr><th>部分</th><th>含义</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>user</code></td><td>当前登录的用户名</td><td>即你是谁。例如 <code>zhangsan</code> 或 <code>root</code>。</td></tr>
+                        <tr><td><code>@</code></td><td>分隔符</td><td>无特殊含义，仅用于分隔用户名和主机名。</td></tr>
+                        <tr><td><code>hostname</code></td><td>当前主机名称</td><td>用于区分本机与远程服务器。若通过 SSH 连接了多台机器，看这里就能知道自己正在操作哪一台。</td></tr>
+                        <tr><td><code>:</code></td><td>分隔符</td><td>无特殊含义，通常用于分隔主机名与路径。</td></tr>
+                        <tr><td><code>~</code></td><td>当前工作目录</td><td>显示你当前所处的目录位置。<code>~</code> 是用户主目录的简写，等价于 <code>/home/用户名</code>（Linux）或 <code>/Users/用户名</code>（macOS）。若你切换到了其它目录（如 <code>/etc</code>），此处会显示具体路径名。</td></tr>
+                        <tr><td><code>$</code></td><td>身份标识符</td><td>表示当前用户的权限等级。<code>$</code> 代表<strong>普通用户</strong>；若显示为 <code>#</code>，则表示当前为<strong>超级用户（root）</strong>，拥有全部系统权限。</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>小贴士</strong>：提示符的格式并非固定不变，可以通过修改 Shell 配置文件（如 <code>~/.bashrc</code>）自定义。但对于初学者，建议先熟悉默认样式，后续再探索个性化定制。</p>
+
+                <h5>如何理解提示符的变化？</h5>
+                <p>当你切换目录或切换用户身份时，提示符会同步更新，实时反映当前环境状态。</p>
+                <p><strong>示例 1：切换目录</strong></p>
+                <pre><code>user@hostname:~$ cd /etc
+user@hostname:/etc$</code></pre>
+                <p>可以看到，<code>~</code> 变成了 <code>/etc</code>，提醒你当前已进入系统配置目录。这对避免“我在哪”的迷茫非常有帮助。</p>
+                <p><strong>示例 2：切换身份（提权）</strong></p>
+                <pre><code>user@hostname:/etc$ sudo su
+root@hostname:/etc#</code></pre>
+                <p><code>$</code> 变成了 <code>#</code>，表示你已经获得 root 权限。此时操作需格外谨慎，因为系统不会对危险命令（如 <code>rm -rf /*</code>）做额外阻拦。</p>
+
+                <h5>提示符的意义：等待输入就绪</h5>
+                <p>当终端<strong>显示提示符</strong>时，表示上一条命令已执行完毕，系统处于空闲状态，正等待你输入下一条指令。</p>
+                <p>如果出现以下情况，则说明系统<strong>不在</strong>等待状态：</p>
+                <ul>
+                    <li><strong>终端无响应，且不显示提示符</strong>——可能有程序正在前台运行（如正在编辑文件、正在下载、或某个服务卡住）。此时可以尝试按 <code>Ctrl + C</code> 终止当前进程，通常情况下提示符会重新出现。</li>
+                    <li><strong>光标后只有空白，没有用户名和路径</strong>——可能进入了其它交互式程序（如 Python 解释器、数据库客户端），需要先退出（通常输入 <code>exit</code> 或按 <code>Ctrl + D</code>）才能回到 Shell 提示符。</li>
+                </ul>
+
+                <p><strong>实战建议</strong>：</p>
+                <ol>
+                    <li><strong>每次执行命令前扫一眼提示符</strong>：确认当前是在自己的家目录还是系统目录，是普通用户还是 root，避免误操作。</li>
+                    <li><strong>远程连接服务器时先看主机名</strong>：如果你同时开着多个终端窗口，有的连本地虚拟机，有的连云服务器，看 <code>hostname</code> 能帮你快速分辨当前操作的是哪一台机器。</li>
+                    <li><strong>提示符突然变了不要慌</strong>：可能是不小心执行了 <code>sudo su</code> 或进入了子 Shell，输入 <code>exit</code> 一般能退回到原来的环境。</li>
+                    <li><strong>提示符不见了按 <code>Ctrl + C</code></strong>：这相当于“打断”当前任务，通常是恢复提示符最快的方法。如果按了没反应，可以再试 <code>Ctrl + D</code> 或 <code>Ctrl + Z</code>（后者会挂起进程，需配合 <code>fg</code> 恢复）。</li>
+                </ol>
+                <blockquote><strong>延伸思考</strong>：提示符本质上是一个可定制的环境变量（<code>PS1</code>）。感兴趣的同学可以在终端输入 <code>echo $PS1</code> 查看当前提示符的原始定义，这会帮助你理解 Shell 的配置机制。</blockquote>
+
+                <h3>3. 基本命令</h3>
+                <p>以下列出本文涉及的基础命令，供读者在后续操作中随时回看。这些命令构成了日常终端操作的核心工具箱，掌握它们之后，你就能在 Linux 环境中完成绝大多数基本任务。</p>
+                <blockquote><strong>提示</strong>：每个命令的完整选项与参数请通过 <code>man &lt;命令名&gt;</code> 查阅官方手册，网络上的二手资料可能存在版本差异。</blockquote>
+
+                <h4>命令详解</h4>
+
+                <h5>man —— 终端的“离线说明书”</h5>
+                <p><strong>语法</strong>：<code>man &lt;命令名&gt;</code><br>
+                <strong>功能</strong>：查阅指定命令的手册页，显示详细的用法说明、选项列表和示例。<br>
+                <strong>场景</strong>：当你忘了某个命令的参数，或者想了解一个陌生命令的完整功能时，<code>man</code> 是最可靠的求助渠道，比去网上搜索更快、更精准。<br>
+                <strong>操作</strong>：进入手册页后，使用上下箭头或空格键滚动浏览，按 <code>q</code> 键退出返回终端。</p>
+                <p><strong>小贴士</strong>：如果 <code>man</code> 的输出过于详细，可以试试 <code>tldr &lt;命令名&gt;</code>（需自行安装），它会给出简洁实用的示例，更适合作快速参考。</p>
+
+                <h5>cd —— 切换目录</h5>
+                <p><strong>语法</strong>：<code>cd &lt;目录路径&gt;</code><br>
+                <strong>功能</strong>：切换当前工作目录至指定路径。<br>
+                <strong>场景</strong>：你想从家目录进入 <code>Documents</code> 文件夹，或者跳转到系统配置目录 <code>/etc</code> 时使用。<br>
+                <strong>关键细节</strong>：</p>
+                <ul>
+                    <li>若省略路径，直接输入 <code>cd</code>，会返回用户主目录（等价于 <code>cd ~</code>）。</li>
+                    <li>路径可以是绝对路径（如 <code>/etc/nginx</code>）或相对路径（如 <code>../project</code>）。</li>
+                    <li><code>cd -</code> 可以快速返回<strong>上一个所在目录</strong>，在频繁切换两个目录时非常高效。</li>
+                </ul>
+                <p><strong>示例</strong>：</p>
+                <pre><code>cd /var/log          # 进入日志目录
+cd ~/Downloads       # 进入下载目录
+cd ..                # 返回上一级目录
+cd -                 # 返回上一个目录</code></pre>
+                <p><strong>注意</strong>：<code>cd</code> 执行成功后通常没有任何输出，这是正常现象——Unix 哲学认为“没有消息就是好消息”。若不确定位置，立即执行 <code>pwd</code> 确认。</p>
+
+                <h5>pwd —— 我在哪？</h5>
+                <p><strong>语法</strong>：<code>pwd</code><br>
+                <strong>功能</strong>：输出当前工作目录的<strong>绝对路径</strong>。<br>
+                <strong>场景</strong>：当你切换了许多层目录、或者提示符中路径被截断显示不全时，用 <code>pwd</code> 快速定位。<br>
+                <strong>示例</strong>：</p>
+                <pre><code>user@hostname:~$ pwd
+/home/user
+user@hostname:~$ cd /var/log/nginx
+user@hostname:/var/log/nginx$ pwd
+/var/log/nginx</code></pre>
+                <p><strong>小贴士</strong>：<code>pwd</code> 是 "print working directory" 的缩写，记住这个全称有助于理解其功能。</p>
+
+                <h5>clear —— 清屏</h5>
+                <p><strong>语法</strong>：<code>clear</code><br>
+                <strong>功能</strong>：清空当前终端屏幕上的所有内容，只留下提示符在顶部。<br>
+                <strong>场景</strong>：屏幕被大量命令输出塞满，难以阅读时，执行 <code>clear</code> 获得一个干净的“新页面”。<br>
+                <strong>替代方案</strong>：按快捷键 <code>Ctrl + L</code> 可以达到完全相同效果，手不用离开键盘，操作更快。</p>
+                <p><strong>注意</strong>：<code>clear</code> 只是“视觉上”清空了屏幕，之前执行过的命令仍然在历史记录中，按上箭头键依然可以调出。</p>
+
+                <h5>echo —— 打印信息</h5>
+                <p><strong>语法</strong>：<code>echo &lt;字符串&gt;</code><br>
+                <strong>功能</strong>：将字符串或变量值输出到终端。<br>
+                <strong>场景</strong>：最常用于查看环境变量、检查脚本参数、或者在写 Shell 脚本时输出提示信息。<br>
+                <strong>示例</strong>：</p>
+                <pre><code>echo "Hello, Linux!"          # 输出普通字符串
+echo $HOME                    # 输出当前用户的主目录路径
+echo $SHELL                   # 查看当前使用的 Shell 类型</code></pre>
+                <p><strong>延伸</strong>：<code>echo -e</code> 可以解析转义字符（如 <code>\n</code> 换行），在需要格式化输出时很有用。</p>
+
+                <h5>ls —— 查看目录内容</h5>
+                <p><strong>语法</strong>：<code>ls [选项] [目录路径]</code><br>
+                <strong>功能</strong>：列出指定目录下的文件与子目录。若不指定路径，则列出当前目录。<br>
+                <strong>场景</strong>：这大概是你在终端中使用频率最高的命令——每次想“看看这里有什么”的时候，就是 <code>ls</code> 出场的时候。<br>
+                <strong>常用选项</strong>：</p>
+                <table>
+                    <thead><tr><th>选项</th><th>含义</th><th>说明</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>-l</code></td><td>长格式（long）</td><td>显示权限、所有者、大小、修改时间等详细信息。</td></tr>
+                        <tr><td><code>-a</code></td><td>全部（all）</td><td>显示隐藏文件（以 <code>.</code> 开头的文件）。不加此选项时默认不显示。</td></tr>
+                        <tr><td><code>-h</code></td><td>人类可读（human-readable）</td><td>与 <code>-l</code> 配合使用，将文件大小显示为 K、M、G 等单位。</td></tr>
+                        <tr><td><code>-R</code></td><td>递归（recursive）</td><td>列出所有子目录的内容（输出量较大，慎用）。</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>示例</strong>：</p>
+                <pre><code>ls                # 最简用法，只显示名称
+ls -l             # 显示详细信息
+ls -la            # 显示所有文件（含隐藏）的详细信息
+ls -lh /etc       # 以易读格式查看 /etc 目录下的文件大小</code></pre>
+                <p><strong>新手常踩的坑</strong>：不要直接执行 <code>ls</code> 后看花眼了就以为“没有文件”，有可能它们都是隐藏文件（以 <code>.</code> 开头），记得试试 <code>ls -a</code>。</p>
+
+                <h5>mkdir —— 创建目录</h5>
+                <p><strong>语法</strong>：<code>mkdir [选项] &lt;目录名称&gt;</code><br>
+                <strong>功能</strong>：创建新的空目录。<br>
+                <strong>场景</strong>：整理文件时创建分类文件夹，或者准备项目目录结构。<br>
+                <strong>关键选项</strong>：<code>-p</code>（parents）可以一次性创建多层嵌套目录，如果父目录不存在则自动创建。<br>
+                <strong>示例</strong>：</p>
+                <pre><code>mkdir project                    # 在当前目录下创建 project 文件夹
+mkdir -p project/src/utils       # 一次性创建三层嵌套目录
+mkdir -p ~/workspace/{python,go} # 批量创建多个子目录（用花括号展开）</code></pre>
+                <p><strong>注意</strong>：如果创建的目录已存在，会提示错误。可以用 <code>-p</code> 选项来抑制这个错误并静默跳过。</p>
+
+                <h5>touch —— 创建文件或更新时间戳</h5>
+                <p><strong>语法</strong>：<code>touch [选项] &lt;文件名称&gt;</code><br>
+                <strong>功能</strong>：更新文件的访问和修改时间戳；若文件不存在，则创建空文件。<br>
+                <strong>场景</strong>：最常见的用途是快速生成一个空白文件，作为后续编辑的“占位符”，或者测试命令是否正确识别文件路径。<br>
+                <strong>示例</strong>：</p>
+                <pre><code>touch README.md          # 创建一个空文件
+touch -t 202501011200 file.txt  # 将文件时间戳改为 2025-01-01 12:00</code></pre>
+                <p><strong>小技巧</strong>：如果只想更新文件时间而不修改内容，<code>touch</code> 是唯一目的明确的工具，比用编辑器打开再保存效率高得多。</p>
+
+                <h5>cat —— 查看文件内容</h5>
+                <p><strong>语法</strong>：<code>cat [选项] &lt;文件名称&gt;</code><br>
+                <strong>功能</strong>：将文件内容输出到终端。<br>
+                <strong>场景</strong>：适合查看<strong>较短的文本文件</strong>（如配置片段、脚本开头注释），或者快速确认文件内容是否为预期内容。<br>
+                <strong>示例</strong>：</p>
+                <pre><code>cat /etc/hosts          # 查看 hosts 配置文件
+cat file1.txt file2.txt # 同时查看两个文件的内容（会依次输出）</code></pre>
+                <p><strong>警告</strong>：<code>cat</code> 会一次性将整个文件内容倾泻到屏幕。对于大文件（如几十 MB 的日志），强烈建议改用 <code>less</code> 或 <code>head</code>/<code>tail</code> 分页查看，否则屏幕会飞速滚动，很难找到有用信息，甚至可能卡顿终端。</p>
+
+                <h5>mv —— 移动或重命名</h5>
+                <p><strong>语法</strong>：<code>mv [选项] &lt;源&gt; &lt;目标&gt;</code><br>
+                <strong>功能</strong>：移动文件/目录到目标位置；若源和目标在同一目录，效果等同于重命名。<br>
+                <strong>场景</strong>：整理文件时分类归档，或者给文件改个更合适的名字。<br>
+                <strong>关键区别</strong>：</p>
+                <ul>
+                    <li><strong>移动</strong>：源路径和目标路径不同，文件被“剪切”到新位置。</li>
+                    <li><strong>重命名</strong>：源路径和目标路径相同目录，只是名字变了。</li>
+                </ul>
+                <p><strong>示例</strong>：</p>
+                <pre><code>mv file.txt Documents/          # 将 file.txt 移动到 Documents 目录下
+mv oldname.txt newname.txt      # 在同一目录下重命名文件
+mv ~/Downloads/*.pdf ~/Documents/  # 批量移动所有 PDF 文件</code></pre>
+                <p><strong>注意</strong>：如果目标位置已有同名文件，<code>mv</code> 会直接覆盖，且没有回收站。可以用 <code>-i</code> 选项让系统在覆盖前询问确认。</p>
+
+                <h5>cp —— 复制文件或目录</h5>
+                <p><strong>语法</strong>：<code>cp [选项] &lt;源&gt; &lt;目标&gt;</code><br>
+                <strong>功能</strong>：复制文件到目标位置，原文件保留。<br>
+                <strong>场景</strong>：备份配置文件、复制模板文件、或者为当前项目创建一份“安全副本”后再修改。<br>
+                <strong>关键选项</strong>：</p>
+                <ul>
+                    <li><code>-r</code>（recursive）—— 复制目录时<strong>必须</strong>使用，否则会报错“omitting directory”。</li>
+                    <li><code>-i</code>（interactive）—— 目标文件已存在时询问是否覆盖。</li>
+                    <li><code>-p</code>（preserve）—— 保留原文件的权限和时间戳，而不是使用当前时间。</li>
+                </ul>
+                <p><strong>示例</strong>：</p>
+                <pre><code>cp config.ini config_backup.ini      # 复制文件（同目录）
+cp file.txt ~/Documents/             # 复制文件到其他目录
+cp -r project/ project_backup/       # 递归复制整个目录
+cp -r ~/test/ .                      # 将 test 目录复制到当前目录（注意末尾的 .）</code></pre>
+                <p><strong>注意</strong>：复制目录时<strong>千万不要忘记 <code>-r</code></strong>，否则会报错。另外，<code>cp</code> 默认也会覆盖同名文件，建议养成加 <code>-i</code> 的习惯。</p>
+
+                <h5>rm —— 删除文件或目录</h5>
+                <p><strong>语法</strong>：<code>rm [选项] &lt;文件名称&gt;</code><br>
+                <strong>功能</strong>：删除指定的文件或目录。<br>
+                <strong>场景</strong>：清理无用文件、删除日志、或者移除废弃的代码目录。<br>
+                <strong>关键选项</strong>：</p>
+                <ul>
+                    <li><code>-r</code>（recursive）—— 递归删除整个目录及其内容，删除目录时必须使用。</li>
+                    <li><code>-i</code>（interactive）—— 删除前逐项确认，适合新手防止误删。</li>
+                    <li><code>-f</code>（force）—— 强制删除，忽略不存在的文件且不提示。</li>
+                </ul>
+                <p><strong>示例</strong>：</p>
+                <pre><code>rm temp.log                         # 删除单个文件
+rm -i file.txt                      # 删除前确认
+rm -r old_project/                  # 递归删除整个目录
+rm -rf ~/tmp/                       # 强制删除且不询问（请谨慎使用！）</code></pre>
+                <p><strong>⚠️ 郑重警告</strong>：<code>rm</code> 是极具破坏性的命令，终端下的删除<strong>不经过回收站</strong>，一旦删除几乎无法恢复（尤其在同一块硬盘上）。执行前请<strong>务必</strong>确认路径正确，尤其是在使用 <code>rm -rf</code> 组合时——这个组合被称为“自杀命令”，<code>rm -rf /*</code> 会删除整个系统。</p>
+
+                <h5>sudo —— 临时提权</h5>
+                <p><strong>语法</strong>：<code>sudo [选项] &lt;指令&gt;</code><br>
+                <strong>功能</strong>：以超级用户（root）或其他指定用户的身份执行指令。<br>
+                <strong>场景</strong>：修改系统配置文件（如 <code>/etc/hosts</code>）、安装软件包（<code>apt install</code>）、或者执行需要管理员权限的操作时使用。<br>
+                <strong>使用细节</strong>：</p>
+                <ul>
+                    <li>首次使用 <code>sudo</code> 时，系统会提示输入<strong>当前用户的密码</strong>（不是 root 密码）。</li>
+                    <li>并且，首次使用<code>sudo</code> 应当会告诉你——</li>
+                                    <pre><code>我们信任您已经从系统管理员那里了解了日常注意事项。
+总结起来无外乎这三点：
+#1) 尊重别人的隐私。
+#2) 输入前要先考虑 (后果和风险)             
+#3) 权力越大，责任越大。</code></pre>
+                    <li>执行成功后，权限会在几分钟内保持有效，期间再次使用 <code>sudo</code> 无需重复输入密码。</li>
+                    <li>只有被加入 <code>sudoers</code> 列表的用户才有权执行 <code>sudo</code>（Ubuntu 默认第一个用户即拥有此权限）。</li>
+                </ul>
+                <p><strong>示例</strong>：</p>
+                <pre><code>sudo apt update                  # 更新软件包列表（需要管理员权限）
+sudo vim /etc/ssh/sshd_config    # 编辑 SSH 配置文件
+sudo systemctl restart nginx     # 重启服务</code></pre>
+                <p><strong>安全提示</strong>：<code>sudo</code> 赋予的是单条命令的临时权限，而非持续切换身份。日常操作应尽量以普通用户身份进行，仅在必要时使用 <code>sudo</code>，这符合最小权限原则。</p>
+
+                <h4>实战建议</h4>
+                <ol>
+                    <li><strong>养成先看 <code>ls</code> 再操作的习惯</strong>：删除或移动文件前，先用 <code>ls</code> 看一下目标目录的内容，确认文件确实存在且路径正确，避免误操作。</li>
+                    <li><strong>谨慎使用 <code>rm</code>，尤其是 <code>-rf</code></strong>：可以先用 <code>ls</code> 确认要删除的内容，或者在 <code>rm</code> 前加 <code>-i</code> 选项逐个确认，直到你足够熟练。</li>
+                    <li><strong>善用 Tab 键补全路径</strong>：输入路径时按 <code>Tab</code> 自动补全，既省时间又能避免手打路径出错。</li>
+                    <li><strong>遇到命令参数记不住，先 <code>man</code></strong>：比如 <code>man cp</code> 可以直接查看 <code>cp</code> 的所有选项说明，比去网上搜索更快。</li>
+                    <li><strong>把常用命令做成“速查表”</strong>：自己整理一份常用选项清单（比如 <code>ls -la</code>、<code>cp -ri</code>、<code>rm -ri</code>），贴在桌面或笔记里，用多了自然就记住了。</li>
+                </ol>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-fox"></i></div>
+            <h3>Skywind Fox 的个人网站</h3>
+            <div class="footer-links">
+                <a href="../index.html"><i class="fas fa-home"></i> 返回主页</a>
+                <a href="../downloads.html"><i class="fas fa-download"></i> 资源下载</a>
+                <a href="#"><i class="fas fa-code"></i> 开发项目</a>
+                <a href="#"><i class="fas fa-book"></i> 开发日志</a>
+            </div>
+            <div class="copyright">
+                · © 2026 Skywind Fox | 玩家 | 开发者 | 狐狸控 ·
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
