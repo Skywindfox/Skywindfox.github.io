@@ -137,7 +137,7 @@ header, .container, footer { position: relative; z-index: 1; }
 }
 
 /* ---------- 七、卡片悬停：光晕扫过 ---------- */
-.card::before, .card-external::before {
+.card::before, .card-external::before, .resource-card::before {
     content: '';
     position: absolute;
     top: 0;
@@ -150,8 +150,9 @@ header, .container, footer { position: relative; z-index: 1; }
     z-index: 2;
     pointer-events: none;
 }
-.card:hover::before, .card-external:hover::before { left: 130%; }
+.card:hover::before, .card-external:hover::before, .resource-card:hover::before { left: 130%; }
 .card-external { position: relative; }
+.resource-card { position: relative; }
 
 /* ---------- 八、滚动渐入 ---------- */
 .reveal { opacity: 0; }
