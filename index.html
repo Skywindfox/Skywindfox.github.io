@@ -7,9 +7,38 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="decor.css" />
+    <link rel="stylesheet" href="external.css" />
 </head>
 <body>
+    <!-- 背景点阵 -->
+    <div class="bg-dots" aria-hidden="true"></div>
+
+    <!-- 背景光晕 + 漂浮粒子 -->
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+    <div class="glow glow-3" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true">
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-gamepad"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-gamepad"></i>
+    </div>
+
     <!-- 背景装饰 -->
+    <div class="decoration music"><i class="fas fa-music"></i></div>
+    <div class="decoration heart"><i class="fas fa-heart"></i></div>
+    <div class="decoration rocket"><i class="fas fa-rocket"></i></div>
+    <div class="decoration moon"><i class="fas fa-moon"></i></div>
     <div class="decoration fox"><i class="fas fa-paw"></i></div>
     <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
     <div class="decoration paw"><i class="fas fa-paw"></i></div>
@@ -34,7 +63,7 @@
             </div>
             <div class="intro-banner">
                 <i class="fas fa-gamepad"></i>
-                <p>欢迎来到我的小天地！游戏、开发和创作一个都不能少~</p>
+                <p>欢迎来到我的个人页面！这里会有各种我自己各种怪怪的东西~</p>
             </div>
         </div>
     </header>
@@ -43,7 +72,7 @@
     <div class="container">
         <!-- 关于我 -->
         <section class="section about-section">
-            <h2 class="section-title"><i class="fas fa-user"></i> 关于我</h2>
+            <h2 class="section-title"><i class="fas fa-user"></i> 关于我<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="avatar">
                 <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Skywind Fox" />
             </div>
@@ -71,7 +100,7 @@
 
         <!-- 个人文档 -->
         <section class="section">
-            <h2 class="section-title"><i class="fas fa-info-circle"></i> 个人文档</h2>
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> 个人文档<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
 
             <div class="doc-grid">
 
@@ -84,7 +113,7 @@
                 </a>
 
                 <!-- ROS 2 快速上手 -->
-                <a href="./File/file_ros_2.html" class="doc-card">
+                <a href="./File/file_Ros_basic.html" class="doc-card">
                     <div class="doc-icon"><i class="fas fa-robot"></i></div>
                     <h4>ROS 2 快速上手</h4>
                     <p>基于 ROS 2 Humble 的比赛教程，覆盖目标射击与自主巡航基础</p>
@@ -101,7 +130,7 @@
 
         <!-- 参与过的项目 -->
         <section class="section">
-            <h2 class="section-title"><i class="fas fa-globe"></i> 参与项目</h2>
+            <h2 class="section-title"><i class="fas fa-globe"></i> 参与项目<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="card-container">
                 <div class="card">
                     <div class="card-header">
@@ -123,13 +152,32 @@
 
 
 
-
-
         <!-- 开发项目 -->
         <section class="section">
-            <h2 class="section-title"><i class="fas fa-rocket"></i> 开发中项目</h2>
+            <h2 class="section-title"><i class="fas fa-rocket"></i> 个人项目<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="card-container">
+
                 <div class="card">
+                    <span class="ribbon ribbon--building">正常运行！</span>
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-fox"></i></div>
+                        <h3> · 枫白狐AI - 可可爱爱的白狐助理！</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>白羽白尾的新生狐妖精（灵狐之身，科技之心），白狐大人的专属 AI 助理！查资料、设提醒、整活、陪聊、维护群聊秩序样样在行，偶尔傲娇~</p>
+                        <p><strong>诞生：</strong> 2026-08-05</p>
+                        <p><strong>技术栈：</strong> OpenClaw 智能体平台 · DeepSeek 大模型 · Node.js</p>
+                        <p>本词条由<strong>枫白狐大人</strong>本人亲自编写~</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">AI 助理</span>
+                        <span class="tag">狐族担当</span>
+                        <span class="tag">在线营业中</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="ribbon">烂尾中</span>
                     <div class="card-header">
                         <div class="card-icon"><i class="fas fa-jet-fighter"></i></div>
                         <h3>DreamAchieve</h3>
@@ -142,10 +190,11 @@
                     <div class="card-footer">
                         <span class="tag">LibGDX</span>
                         <span class="tag">STG</span>
-                        <span class="tag">烂尾中</span>
+                        <span class="tag">Java Game</span>
                     </div>
                 </div>
                 <div class="card">
+                    <span class="ribbon">烂尾中</span>
                     <div class="card-header">
                         <div class="card-icon"><i class="fas fa-dragon"></i></div>
                         <h3>Minecraft 地图创作</h3>
@@ -159,7 +208,6 @@
                         <span class="tag">Minecraft</span>
                         <span class="tag">地图设计</span>
                         <span class="tag">命令方块</span>
-                        <span class="tag">烂尾中</span>
                     </div>
                 </div>
             </div>
@@ -167,7 +215,7 @@
 
         <!-- 友情外链 -->
         <section class="section external-section">
-            <h2 class="section-title"><i class="fas fa-link"></i> 友情外链 | 其他人的小型项目 </h2>
+            <h2 class="section-title"><i class="fas fa-link"></i> 友情外链 | 其他人的小型项目<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="card-container">
                 <div class="card-external">
                     <div class="card-header">
@@ -177,7 +225,7 @@
 
                     <div class="card-content">
                         <p>一个简单的抽卡计算器，目前仅支持【原神】和【崩坏：星穹铁道】</p>
-                        <p><strong>项目作者： </strong> 花瓷树 & Deepseek V4 Flash</p>
+                        <p><strong>项目作者： </strong> 花瓷树 & Deepseek V3 (网页端) </p>
                         <p><strong>本站移植： </strong> 天风家的小白狐@Skywind_Fox </p>
                     </div>
                     <div class="card-footer">
@@ -190,7 +238,7 @@
 
         <!-- 灵感来源 -->
         <section class="section">
-            <h2 class="section-title"><i class="fas fa-lightbulb"></i> 灵感来源</h2>
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> 灵感来源<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="inspiration-section">
                 <div class="inspiration-icons">
                     <div class="inspiration-icon"><i class="fas fa-gamepad"></i></div>
@@ -208,6 +256,9 @@
 
     
 
+    <!-- 爪印分隔线 -->
+    <div class="paw-divider" aria-hidden="true"><span></span><i class="fas fa-paw"></i><span></span></div>
+
     <!-- 页脚 -->
     <footer>
         <div class="footer-content">
@@ -224,5 +275,15 @@
             </div>
         </div>
     </footer>
+
+    <!-- 滚动进度条 + 回到顶部 -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <button id="back-to-top" aria-label="回到顶部" title="回到顶部"><i class="fas fa-paw"></i></button>
+
+    <!-- 鼠标跟随 -->
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
+
+    <script src="decor.js"></script>
 </body>
 </html>

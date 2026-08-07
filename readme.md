@@ -4,14 +4,18 @@
 
 > "让自己的想法变成现实！"
 
-## ✨ 站点内容
+## 📄 站点内容
 
 | 路径 | 说明 |
 | --- | --- |
 | `index.html` | 主页：关于我、作品、链接汇总 |
 | `downloads.html` | 资源下载页 |
-| `File/` | 教程文档：ROS 系列教程、Linux 基础教程 |
-| `index_past.html` | 旧版主页备份 |
+| `File/file_Linux_basic.html` | 教程文档：Linux 基础教程 |
+| `File/file_Ros_basic.html` | 教程文档：ROS 2 快速上手（基于 ROS 2 Humble） |
+| `OuterLink/Calculator.html` | 友情外链：抽卡计算器（原版） |
+| `OuterLink/Calculator_fixed.html` | 友情外链：抽卡计算器（本站移植版，独立样式） |
+| `styles.css` / `decor.css` / `external.css` | 主站基础样式 / 全站装饰样式 / 外链卡片样式 |
+| `decor.js` | 页面装饰脚本（滚动渐入、光标跟随、点击特效等） |
 
 ## 🛠 技术栈
 
@@ -19,7 +23,7 @@
 - [Font Awesome 6](https://fontawesome.com/) 图标
 - [Google Fonts](https://fonts.google.com/)：Quicksand / Nunito
 
-## 🚀 本地预览
+## 💻 本地预览
 
 ```bash
 # 任意静态服务器即可，例如：
@@ -29,4 +33,4 @@ python -m http.server 8080
 
 ## 📝 更新记录
 
-- **2026-08-07**：更新主页与样式
+- **2026-08-07**：主页装饰大改版（光标跟随、点击特效、粒子背景、滚动渐入、进度条、回到顶部）；文档页与下载页同步装饰；抽卡计算器 UI 重制并拆分独立样式；文件整理重命名（ROS 教程合并为 `file_Ros_basic.html`）

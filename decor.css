@@ -1,0 +1,373 @@
+   装饰增强（2026-08-07 枫白狐添加）
+   ============================================================ */
+
+/* ---------- 一、背景装饰：缓慢浮动 ---------- */
+.decoration { opacity: 0.14; }
+.decoration.fox { animation: decoFloat 7s ease-in-out infinite; }
+.decoration.gamepad { animation: decoFloatGamepad 8.5s ease-in-out 0.6s infinite; }
+.decoration.paw { animation: decoFloatPaw 6s ease-in-out 1.2s infinite; }
+.decoration.star { animation: decoFloatSpin 9s ease-in-out 0.3s infinite; }
+
+@keyframes decoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+@keyframes decoFloatGamepad {
+    0%, 100% { transform: translateY(0) rotate(20deg); }
+    50% { transform: translateY(-18px) rotate(26deg); }
+}
+@keyframes decoFloatPaw {
+    0%, 100% { transform: translateY(0) rotate(-15deg); }
+    50% { transform: translateY(-14px) rotate(-9deg); }
+}
+@keyframes decoFloatSpin {
+    0%, 100% { transform: translateY(0) rotate(25deg); }
+    50% { transform: translateY(-16px) rotate(38deg); }
+}
+
+/* ---------- 二、背景光晕（模糊彩色圆斑） ---------- */
+.glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.38;
+    pointer-events: none;
+    z-index: 0;
+}
+.glow-1 {
+    width: 460px;
+    height: 460px;
+    top: -140px;
+    right: -120px;
+    background: radial-gradient(circle, rgba(124, 110, 219, 0.55), transparent 70%);
+    animation: glowDrift 14s ease-in-out infinite alternate;
+}
+.glow-2 {
+    width: 400px;
+    height: 400px;
+    bottom: -160px;
+    left: -130px;
+    background: radial-gradient(circle, rgba(100, 196, 193, 0.5), transparent 70%);
+    animation: glowDrift 16s ease-in-out 2s infinite alternate-reverse;
+}
+@keyframes glowDrift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-34px, 26px) scale(1.1); }
+}
+
+/* ---------- 三、漂浮粒子（爪印/星星/音符…） ---------- */
+.particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+.particles i {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    color: var(--primary);
+    animation: particleRise linear infinite;
+}
+.particles i:nth-child(1) { left: 6%;  font-size: 1.1rem; animation-duration: 16s; animation-delay: 0s; }
+.particles i:nth-child(2) { left: 16%; font-size: 0.8rem; color: var(--secondary); animation-duration: 19s; animation-delay: 2.5s; }
+.particles i:nth-child(3) { left: 28%; font-size: 1rem;  color: var(--accent); animation-duration: 14s; animation-delay: 5s; }
+.particles i:nth-child(4) { left: 38%; font-size: 0.85rem; animation-duration: 21s; animation-delay: 1.2s; }
+.particles i:nth-child(5) { left: 52%; font-size: 1rem;  color: var(--secondary); animation-duration: 17s; animation-delay: 7s; }
+.particles i:nth-child(6) { left: 64%; font-size: 0.9rem; animation-duration: 15s; animation-delay: 3.4s; }
+.particles i:nth-child(7) { left: 76%; font-size: 0.75rem; color: var(--accent); animation-duration: 22s; animation-delay: 9s; }
+.particles i:nth-child(8) { left: 88%; font-size: 1.05rem; animation-duration: 18s; animation-delay: 5.8s; }
+@keyframes particleRise {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    8% { opacity: 0.28; }
+    85% { opacity: 0.28; }
+    100% { transform: translateY(-112vh) rotate(220deg); opacity: 0; }
+}
+
+/* 内容层提到粒子/光晕之上 */
+header, .container, footer { position: relative; z-index: 1; }
+
+/* ---------- 四、区块标题：渐变三色条 ---------- */
+.section-title::after {
+    width: 88px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    box-shadow: 0 2px 8px rgba(124, 110, 219, 0.25);
+}
+.title-paw {
+    font-size: 0.95rem;
+    color: var(--accent);
+    opacity: 0.8;
+    margin-left: -4px;
+}
+
+/* ---------- 五、卡片角落 ribbon 角标 ---------- */
+.card { position: relative; }
+.ribbon {
+    position: absolute;
+    top: 24px;
+    right: -42px;
+    transform: rotate(45deg);
+    background: linear-gradient(90deg, var(--accent), #ff6b81);
+    color: #fff;
+    padding: 5px 44px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    z-index: 3;
+}
+.ribbon--building {
+    background: linear-gradient(90deg, var(--secondary), #4aa3a0);
+}
+
+/* ---------- 六、引用块：右下角爪印水印 ---------- */
+.quote::after {
+    content: '\f1b0';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    font-size: 2.1rem;
+    color: var(--primary);
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+/* ---------- 七、卡片悬停：光晕扫过 ---------- */
+.card::before, .card-external::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.7s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+.card:hover::before, .card-external:hover::before { left: 130%; }
+.card-external { position: relative; }
+
+/* ---------- 八、滚动渐入 ---------- */
+.reveal { opacity: 0; }
+.reveal.visible { animation: fadeInUp 0.7s ease both; }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 头部入场动画 */
+header { animation: fadeInUp 0.6s ease both; }
+
+/* ---------- 九、滚动进度条 + 回到顶部 ---------- */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    z-index: 999;
+    border-radius: 0 2px 2px 0;
+    transition: width 0.1s linear;
+}
+#back-to-top {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(124, 110, 219, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+    z-index: 999;
+}
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+#back-to-top:hover {
+    transform: translateY(-4px) rotate(12deg);
+    box-shadow: 0 10px 24px rgba(124, 110, 219, 0.45);
+}
+
+/* ---------- 十、爪印分隔线 ---------- */
+.paw-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 0 0 26px;
+    color: var(--primary-light);
+}
+.paw-divider i { font-size: 1.05rem; opacity: 0.9; }
+.paw-divider span {
+    width: 70px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--primary-light));
+    border-radius: 2px;
+}
+.paw-divider span:last-child {
+    background: linear-gradient(90deg, var(--primary-light), transparent);
+}
+
+/* ---------- 十一、滚动条 + 选中文字 ---------- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #eef1fb; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary-light), var(--secondary));
+    border-radius: 6px;
+    border: 2px solid #eef1fb;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+::selection {
+    background: rgba(124, 110, 219, 0.28);
+    color: #2d3436;
+}
+
+/* ---------- 响应式 & 无障碍 ---------- */
+@media (max-width: 768px) {
+    .glow { opacity: 0.25; }
+    .particles { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .decoration, .particles i, .glow, .reveal.visible, header {
+        animation: none !important;
+    }
+    .reveal { opacity: 1; }
+    .reveal.visible { opacity: 1; }
+}
+
+/* ============================================================
+   第二轮装饰增强（2026-08-07：鼠标跟随 / 点击特效 / 背景填空）
+   ============================================================ */
+
+/* ---------- 背景：点阵纹理 ---------- */
+.bg-dots {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(124, 110, 219, 0.09) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+}
+
+/* ---------- 背景：新增散布装饰图标 ---------- */
+.decoration.music  { top: 48%; left: 84%; font-size: 6rem; color: var(--secondary); animation: decoFloat 8s ease-in-out 0.8s infinite; }
+.decoration.heart  { top: 13%; left: 71%; font-size: 5rem; color: var(--accent); animation: decoFloat 6.5s ease-in-out 1.6s infinite; }
+.decoration.rocket { top: 55%; left: 11%; font-size: 6rem; color: var(--primary-light); animation: decoFloatRocket 9s ease-in-out 0.4s infinite; }
+.decoration.moon   { bottom: 42%; right: 13%; font-size: 6.5rem; color: var(--primary-light); animation: decoFloat 7.5s ease-in-out 2s infinite; }
+
+@keyframes decoFloatRocket {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-22px) rotate(4deg); }
+}
+
+/* ---------- 背景：光晕加强 + 中央第三团 ---------- */
+.glow { opacity: 0.45; }
+.glow-3 {
+    width: 380px;
+    height: 380px;
+    top: 42%;
+    left: 50%;
+    margin-left: -190px;
+    background: radial-gradient(circle, rgba(165, 158, 255, 0.4), transparent 70%);
+    animation: glowDrift 18s ease-in-out 1s infinite alternate;
+}
+
+/* ---------- 漂浮粒子补充（第 9-14 颗） ---------- */
+.particles i:nth-child(9)  { left: 12%; font-size: 0.9rem; color: var(--accent); animation-duration: 20s; animation-delay: 11s; }
+.particles i:nth-child(10) { left: 46%; font-size: 0.8rem; animation-duration: 23s; animation-delay: 4.2s; }
+.particles i:nth-child(11) { left: 58%; font-size: 1.05rem; color: var(--secondary); animation-duration: 16.5s; animation-delay: 13s; }
+.particles i:nth-child(12) { left: 70%; font-size: 0.85rem; color: var(--accent); animation-duration: 24s; animation-delay: 6.5s; }
+.particles i:nth-child(13) { left: 33%; font-size: 0.95rem; animation-duration: 18s; animation-delay: 15s; }
+.particles i:nth-child(14) { left: 82%; font-size: 0.8rem; color: var(--secondary); animation-duration: 21s; animation-delay: 8.8s; }
+
+/* ---------- 鼠标跟随：柔光 + 小爪印（v2） ---------- */
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 110, 219, 0.28), rgba(100, 196, 193, 0.13) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    will-change: transform;
+}
+body.cursor-on .cursor-glow { opacity: 1; }
+
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(124, 110, 219, 0.75);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    color: var(--primary);
+    font-size: 11px;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    will-change: transform;
+    box-shadow: 0 0 10px rgba(124, 110, 219, 0.35);
+}
+body.cursor-on .cursor-dot { opacity: 0.9; }
+
+/* 鼠标拖尾爪印 */
+.cursor-trail {
+    position: fixed;
+    pointer-events: none;
+    z-index: 55;
+    opacity: 0;
+    animation: trailFade 2.2s ease-out forwards;
+}
+@keyframes trailFade {
+    0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.55) rotate(-25deg); }
+    100% { opacity: 0; transform: translate(-50%, -85%) scale(1.35) rotate(35deg); }
+}
+
+/* ---------- 点击特效 ---------- */
+.click-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    animation: clickPop 0.7s ease-out both;
+}
+@keyframes clickPop {
+    0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scale(1.7) rotate(70deg) translateY(-22px); opacity: 0; }
+}
+
+/* 触屏设备不显示鼠标跟随 */
+@media (hover: none), (pointer: coarse) {
+    .cursor-glow, .cursor-dot { display: none !important; }
+}

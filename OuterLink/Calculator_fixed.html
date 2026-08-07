@@ -5,29 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>抽卡计算器</title>
 
-<!-- 引入主站样式 -->
-<link rel="stylesheet" href="../styles.css" />
+<!-- 独立样式：主站风格布局 + 外链黄橙色系 -->
+<link rel="stylesheet" href="calculator.css" />
 <!-- Font Awesome 与字体（主站已引入，此处补全） -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
 
 <style>
 /* =========================================================
-   计算器特有样式 - 完全适配主站风格
-   所有颜色、阴影、圆角均使用主站变量
+   抽卡计算器 · UI 重制版（2026-08-07）
+   主站风格布局 + 外链黄橙色系
    ========================================================= */
 
-/* ===== 修复补充：界面透明度变量（背景图已按需求移除） ===== */
+/* 界面透明度变量（面板背景 / 蒙版用） */
 :root{--uiA:.92}
 
-/* 全局调整 */
+/* 全局 */
 body {
-    padding: 30px 20px;
-    background: linear-gradient(135deg, #f0f4ff 0%, #f9f7ff 100%);
+    padding: 28px 16px 36px;
+    background: linear-gradient(135deg, #fff8e6 0%, #ffefd1 100%);
 }
-
 main {
-    max-width: 1100px;
+    max-width: 1080px;
     margin: 0 auto;
     position: relative;
     z-index: 2;
@@ -36,10 +35,10 @@ main {
 /* ===== 头部 ===== */
 header {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 header h1 {
-    font-size: 32px;
+    font-size: 30px;
     letter-spacing: 2px;
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     -webkit-background-clip: text;
@@ -47,24 +46,36 @@ header h1 {
     color: transparent;
     font-family: 'Quicksand', sans-serif;
     font-weight: 700;
+    margin-bottom: 6px;
 }
 header p {
     color: var(--text-color);
-    font-size: 15px;
-    margin-top: 6px;
+    font-size: 14px;
     opacity: 0.8;
 }
 
-/* 游戏切换按钮 - 使用主站 tag 风格 */
+/* ===== 控制条（游戏切换 + 工具） ===== */
+.ctrlbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    max-width: fit-content;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, var(--uiA));
+    border: 1px solid rgba(255, 179, 0, 0.16);
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+}
 .gametabs {
     display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
 }
 .gametabs .half {
     font-size: 14px;
-    padding: 6px 20px;
+    padding: 7px 20px;
     border-radius: 50px;
     cursor: pointer;
     border: 1px solid var(--primary-light);
@@ -74,30 +85,23 @@ header p {
     font-weight: 600;
 }
 .gametabs .half.on {
-    background: var(--primary);
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
     color: #fff;
-    border-color: var(--primary);
-    box-shadow: 0 4px 12px rgba(124, 110, 219, 0.3);
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(255, 150, 0, 0.3);
 }
-.gametabs .half:hover {
-    transform: translateY(-2px);
-}
-
-/* 工具条 */
-.tzone {
+.gametabs .half:hover { transform: translateY(-2px); }
+.tools {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 12px;
-    margin-top: 14px;
+    gap: 10px;
     font-size: 13px;
     color: var(--text-color);
     flex-wrap: wrap;
 }
-.tzone input[type=range] {
-    width: 120px;
+.tools input[type="range"] {
+    width: 110px;
     accent-color: var(--primary);
-    height: 4px;
 }
 .mini {
     font-size: 13px;
@@ -111,18 +115,19 @@ header p {
     font-weight: 500;
 }
 .mini:hover {
-    background: rgba(124, 110, 219, 0.08);
+    background: rgba(255, 179, 0, 0.1);
     transform: translateY(-2px);
 }
 
-/* ===== 双栏布局 ===== */
+/* ===== 双栏 ===== */
 .wrap {
     display: flex;
-    gap: 24px;
-    max-width: 1100px;
-    margin: 0 auto;
+    gap: 22px;
     align-items: stretch;
+    margin-top: 24px;
 }
+.inp { flex: 3 1 0; min-width: 0; }
+.out { flex: 2 1 0; min-width: 0; }
 
 .panel {
     background: rgba(255, 255, 255, var(--uiA));
@@ -130,12 +135,11 @@ header p {
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
-    padding: 28px 30px;
+    padding: 26px 28px;
     transition: var(--transition);
     position: relative;
     overflow: hidden;
 }
-/* 左侧装饰条 - 模仿主站 section */
 .panel::before {
     content: '';
     position: absolute;
@@ -146,18 +150,8 @@ header p {
     background: linear-gradient(to bottom, var(--primary), var(--secondary));
     border-radius: 2px 0 0 2px;
 }
-
-.inp {
-    flex: 3 1 0;   /* 占 60% */
-    min-width: 0;
-}
-.out {
-    flex: 2 1 0;   /* 占 40% */
-    min-width: 0;
-}
-
 .panel h2 {
-    font-size: 18px;
+    font-size: 17px;
     color: var(--primary);
     font-weight: 700;
     margin-bottom: 20px;
@@ -173,15 +167,32 @@ header p {
     background: linear-gradient(90deg, var(--primary-light), transparent);
 }
 
-/* ===== 输入网格 ===== */
+/* ===== 输入分组 ===== */
+.grp { margin-bottom: 22px; }
+.grp:last-child { margin-bottom: 0; }
+.grp-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+.grp-title::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(255, 179, 0, 0.35), transparent);
+}
+
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px 24px;
+    gap: 16px 22px;
 }
-.full {
-    grid-column: 1 / -1;
-}
+.full { grid-column: 1 / -1; }
 
 .field label {
     display: block;
@@ -190,18 +201,15 @@ header p {
     font-weight: 600;
     margin-bottom: 6px;
 }
-.field label b {
-    color: var(--primary);
-}
+.field label b { color: var(--primary); }
 .hint {
     display: block;
     font-size: 12px;
     color: var(--text-color);
     opacity: 0.7;
-    margin-top: 5px;
-    line-height: 1.5;
+    margin-top: 6px;
+    line-height: 1.6;
 }
-
 .field input[type="text"],
 .field input[type="number"],
 .field input[type="date"] {
@@ -209,7 +217,7 @@ header p {
     padding: 10px 14px;
     font-size: 15px;
     color: var(--dark);
-    border: 1px solid rgba(124, 110, 219, 0.2);
+    border: 1px solid rgba(255, 179, 0, 0.25);
     border-radius: 10px;
     outline: none;
     background: #fff;
@@ -218,27 +226,46 @@ header p {
 }
 .field input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(124, 110, 219, 0.14);
+    box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.14);
 }
 .field input.err {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(255, 158, 158, 0.2);
+    box-shadow: 0 0 0 3px rgba(199, 125, 0, 0.18);
 }
+.field .togglebar { margin-top: 8px; }
 
-/* 日期工具条 */
-.datebar {
+/* 上/下半按钮 */
+.hbtn {
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 179, 0, 0.3);
+    background: #fff;
+    color: var(--text-color);
+    transition: var(--transition);
+    font-weight: 600;
+}
+.hbtn.on {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(255, 150, 0, 0.3);
+}
+.hbtn:hover { transform: translateY(-2px); }
+
+/* 信息小条 */
+.infochips {
     display: flex;
-    gap: 12px;
-    align-items: center;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-top: 8px;
 }
 .chip {
     font-size: 13px;
     color: var(--text-color);
     background: var(--light);
-    border: 1px solid rgba(124, 110, 219, 0.15);
-    padding: 5px 12px;
+    border: 1px solid rgba(255, 179, 0, 0.15);
+    padding: 6px 14px;
     border-radius: 50px;
     display: inline-flex;
     gap: 6px;
@@ -248,33 +275,20 @@ header p {
     color: var(--primary);
     font-variant-numeric: tabular-nums;
 }
-.chip small {
-    font-size: 11px;
-    opacity: 0.7;
-}
-.datebar input[type="date"] {
-    font-size: 13px;
-    padding: 4px 8px;
-    border: 1px solid rgba(124, 110, 219, 0.2);
-    border-radius: 8px;
-    color: var(--dark);
-    background: #fff;
-    outline: none;
-}
+.chip small { font-size: 11px; opacity: 0.7; }
 
-/* ===== 开关按钮 ===== */
+/* ===== 加成开关 ===== */
 .togglebar {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-top: 4px;
 }
 .tbtn {
     font-size: 13px;
     padding: 8px 18px;
     border-radius: 50px;
     cursor: pointer;
-    border: 1px solid rgba(124, 110, 219, 0.2);
+    border: 1px solid rgba(255, 179, 0, 0.25);
     background: #fff;
     color: var(--text-color);
     transition: var(--transition);
@@ -284,81 +298,79 @@ header p {
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     color: #fff;
     border-color: transparent;
-    box-shadow: 0 4px 12px rgba(124, 110, 219, 0.3);
+    box-shadow: 0 4px 12px rgba(255, 150, 0, 0.3);
 }
-.tbtn:hover {
-    transform: translateY(-2px);
-}
+.tbtn:hover { transform: translateY(-2px); }
 
 /* ===== 输出区 ===== */
-.out .row {
+.out-hero {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: baseline;
-    padding: 14px 2px;
-    border-bottom: 1px dashed rgba(124, 110, 219, 0.12);
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(255, 179, 0, 0.12), rgba(255, 213, 79, 0.05));
+    border: 1px solid rgba(255, 179, 0, 0.18);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
 }
-.out .row.total {
-    border-bottom: none;
-    padding-top: 18px;
-}
-.out .lab {
-    font-size: 14px;
-    color: var(--text-color);
-    font-weight: 500;
-}
-.out .lab small {
-    display: block;
-    font-size: 11px;
-    opacity: 0.6;
-    font-weight: 400;
-}
-.out .num {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--primary);
-    font-variant-numeric: tabular-nums;
-}
-.out .row.total .num {
-    font-size: 38px;
+.out-hero .num {
+    font-size: 40px;
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
-.out .num.bump {
-    animation: bump .3s ease;
+.out-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
+.out-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--light);
+    border: 1px solid rgba(255, 179, 0, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+.out-cell .num {
+    font-size: 22px;
+    color: var(--primary);
+}
+.lab {
+    font-size: 13px;
+    color: var(--text-color);
+    font-weight: 600;
+}
+.lab small {
+    display: block;
+    font-size: 11px;
+    opacity: 0.6;
+    font-weight: 400;
+}
+.num {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.num.bump { animation: bump 0.3s ease; }
 @keyframes bump {
     50% { transform: scale(1.12); }
 }
-.out .row.duo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding: 10px 2px;
-}
-.duo-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-}
-.out .num.sm {
-    font-size: 22px;
-}
 
-.out .extra {
-    margin-top: 16px;
-    padding: 14px 16px;
+.extra {
+    margin-top: 14px;
+    padding: 13px 15px;
     background: var(--light);
-    border: 1px solid rgba(124, 110, 219, 0.08);
+    border: 1px solid rgba(255, 179, 0, 0.1);
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--text-color);
     line-height: 1.8;
 }
-.out .warn {
+.warn {
     color: var(--accent);
     font-size: 13px;
     margin-top: 10px;
@@ -367,8 +379,8 @@ header p {
 
 /* ===== 公式面板 ===== */
 .zone {
-    max-width: 1100px;
-    margin: 28px auto 0;
+    max-width: 1080px;
+    margin: 26px auto 0;
     text-align: center;
 }
 .btn {
@@ -380,12 +392,12 @@ header p {
     border: 0;
     border-radius: 50px;
     background: linear-gradient(90deg, var(--primary), var(--secondary));
-    box-shadow: 0 6px 20px rgba(124, 110, 219, 0.35);
+    box-shadow: 0 6px 20px rgba(255, 150, 0, 0.35);
     transition: var(--transition);
 }
 .btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 28px rgba(124, 110, 219, 0.45);
+    box-shadow: 0 10px 28px rgba(255, 150, 0, 0.45);
 }
 
 #panel {
@@ -412,25 +424,22 @@ header p {
 }
 #panel.open {
     display: block;
-    animation: drop .25s ease;
+    animation: drop 0.25s ease;
 }
 @keyframes drop {
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: none; }
 }
-
 #panel .fline {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
     padding: 10px 0;
-    border-bottom: 1px dashed rgba(124, 110, 219, 0.12);
+    border-bottom: 1px dashed rgba(255, 179, 0, 0.15);
     flex-wrap: wrap;
 }
-#panel .fline:last-child {
-    border-bottom: 0;
-}
+#panel .fline:last-child { border-bottom: 0; }
 #panel .fexpr {
     font-size: 14px;
     color: var(--dark);
@@ -457,15 +466,13 @@ header p {
     width: 60px;
     padding: 4px 8px;
     font-size: 13px;
-    border: 1px solid rgba(124, 110, 219, 0.2);
+    border: 1px solid rgba(255, 179, 0, 0.25);
     border-radius: 8px;
     outline: none;
     color: var(--dark);
     background: #fff;
 }
-#panel .vargroup input:focus {
-    border-color: var(--primary);
-}
+#panel .vargroup input:focus { border-color: var(--primary); }
 #panel .note {
     font-size: 13px;
     color: var(--text-color);
@@ -483,73 +490,52 @@ header p {
     padding: 6px 18px;
     transition: var(--transition);
 }
-.link-btn:hover {
-    background: rgba(124, 110, 219, 0.08);
-}
+.link-btn:hover { background: rgba(255, 179, 0, 0.1); }
 
 /* ===== 页脚 ===== */
 footer {
-    max-width: 1100px;
+    max-width: 1080px;
     margin: 24px auto 0;
     text-align: center;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.8;
     color: var(--text-color);
 }
-footer b {
-    color: var(--primary);
-}
+footer b { color: var(--primary); }
 
 /* ===== 响应式 ===== */
 @media (max-width: 860px) {
-    .wrap {
-        flex-direction: column;
-        gap: 20px;
-    }
-    .inp, .out {
-        flex: 1 1 auto;
-    }
-    .grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-    .panel {
-        padding: 20px;
-    }
-    .datebar {
-        gap: 8px;
-    }
-    .tzone {
-        gap: 8px;
-    }
-    .out .num {
-        font-size: 22px;
-    }
-    .out .row.total .num {
-        font-size: 30px;
-    }
+    .wrap { flex-direction: column; gap: 18px; }
+    .inp, .out { flex: 1 1 auto; }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .panel { padding: 20px; }
+    .ctrlbar { border-radius: 20px; padding: 12px 16px; max-width: 100%; }
+    .out-hero .num { font-size: 32px; }
+    .out-grid { grid-template-columns: 1fr; }
 }
 
 /* ===== 蒙版模式 ===== */
-.mask-on .panel {
-    backdrop-filter: blur(12px);
-}
-</style>
+.mask-on .panel { backdrop-filter: blur(12px); }</style>
 </head>
 <body>
 <main>
+<a href="../index.html" class="back-btn">
+    <i class="fas fa-arrow-left"></i> 返回主页
+</a>
 <header>
-    <div class="gametabs">
-        <button class="half on" id="gameYs" type="button">✨ 原神</button>
-        <button class="half" id="gameSr" type="button">🚀 崩铁</button>
-    </div>
     <h1>✨ 抽卡计算器</h1>
     <p>输入数据，实时计算「卡池结束时可抽数」与「总抽数」</p>
-    <div class="tzone">
-<span>界面透明度</span>
-        <input type="range" id="uiAlpha" min="0" max="100" value="100">
-        <button class="mini" id="maskBtn" type="button">🧊 界面蒙版：关</button>
-        <button class="mini" id="resetBtn" type="button">↺ 恢复默认</button>
+    <div class="ctrlbar">
+        <div class="gametabs">
+            <button class="half on" id="gameYs" type="button">✨ 原神</button>
+            <button class="half" id="gameSr" type="button">🚀 崩铁</button>
+        </div>
+        <div class="tools">
+            <span>界面透明度</span>
+            <input type="range" id="uiAlpha" min="0" max="100" value="100">
+            <button class="mini" id="maskBtn" type="button">🧊 界面蒙版：关</button>
+            <button class="mini" id="resetBtn" type="button">↺ 恢复默认</button>
+        </div>
     </div>
 </header>
 
@@ -557,76 +543,103 @@ footer b {
     <!-- 输入区 -->
     <section class="panel inp">
         <h2>📥 输入数据</h2>
-        <div class="grid">
-            <div class="field">
-                <label>已抽多少抽 <b>a</b></label>
-                <input id="a" type="number" min="0" step="1" value="0">
-                <span class="hint">当前卡池已抽数量</span>
-            </div>
-            <div class="field">
-                <label>活动获得原石 <b>c</b></label>
-                <input id="c" type="text" value="0" placeholder="如 300+500×2">
-                <span class="hint">支持算式：+ - * / 与括号，后台自动计算</span>
-            </div>
-            <div class="field full">
-                <label>剩余天数 <b>b</b>（今天每日已完成，凌晨4点后更新日期）</label>
-                <input id="b" type="number" min="0" step="1" value="20">
-                <div class="datebar">
-                    <span class="chip">⏰ <b id="clockChip">--:--:--</b></span>
-                    <span class="chip">📅 游戏内今天 <b id="todayChip"></b><small>凌晨4点后更新</small></span>
-                    <span class="chip">🗓 卡池开始 <input id="start" type="date"></span>
-                    <span class="chip">🏷 卡池<button class="half" id="halfUp" type="button">上半</button><button class="half" id="halfDn" type="button">下半</button></span>
+
+        <div class="grp">
+            <h3 class="grp-title">🎒 当前资源</h3>
+            <div class="grid">
+                <div class="field">
+                    <label>已抽多少抽 <b>a</b></label>
+                    <input id="a" type="number" min="0" step="1" value="0">
+                    <span class="hint">当前卡池已抽数量</span>
                 </div>
-                <span class="hint">今天每日已完成，凌晨4点后更新日期（例：8月4日凌晨3点仍计为8月3日）；选「卡池开始日期」自动算剩余天数（可早于今天），也可手动改 b；卡池分上半/下半（下半时上半卡池时间 = 下半开始 − 21 天，作为版本更新时间）</span>
-            </div>
-            <div class="field full">
-                <label>跨版本加成开关</label>
-                <div class="togglebar">
-                    <button class="tbtn" id="y0Btn" type="button">🎖 纪行拿满 y0</button>
-                    <button class="tbtn" id="y1Btn" type="button">🌠 前瞻 y1</button>
-                    <button class="tbtn" id="y2Btn" type="button">💳 大月卡 y2</button>
-                    <button class="tbtn" id="y3Btn" type="button">💎 小月卡 y3</button>
+                <div class="field">
+                    <label>拥有原石数 <b>d</b></label>
+                    <input id="d" type="number" min="0" step="any" value="0">
                 </div>
-                <span class="hint" id="yHint"></span>
+                <div class="field">
+                    <label id="eLab">拥有星辉 <b>e</b></label>
+                    <input id="e" type="number" min="0" step="any" value="0">
+                    <span class="hint" id="eHint">备注：常驻抽 g ÷ T = 星辉，星辉 ÷ S = 1 抽（T、S 见公式面板）</span>
+                </div>
+                <div class="field">
+                    <label>拥有限定抽 <b>f</b></label>
+                    <input id="f" type="number" min="0" step="1" value="0">
+                </div>
+                <div class="field">
+                    <label>拥有常驻抽 <b>g</b></label>
+                    <input id="g" type="number" min="0" step="any" value="0">
+                </div>
+                <div class="field">
+                    <label>活动获得原石 <b>c</b></label>
+                    <input id="c" type="text" value="0" placeholder="如 300+500×2">
+                    <span class="hint">支持算式：+ - * / 与括号</span>
+                </div>
             </div>
-            <div class="field">
-                <label>拥有原石数 <b>d</b></label>
-                <input id="d" type="number" min="0" step="any" value="0">
+        </div>
+
+        <div class="grp">
+            <h3 class="grp-title">⏳ 卡池时间</h3>
+            <div class="grid">
+                <div class="field">
+                    <label>剩余天数 <b>b</b></label>
+                    <input id="b" type="number" min="0" step="1" value="20">
+                    <span class="hint">手动修改后以手动值为准；改「开始日期」会自动推算</span>
+                </div>
+                <div class="field">
+                    <label>卡池开始日期</label>
+                    <input id="start" type="date">
+                    <div class="togglebar">
+                        <button class="hbtn on" id="halfUp" type="button">上半</button>
+                        <button class="hbtn" id="halfDn" type="button">下半</button>
+                    </div>
+                    <span class="hint">选「下半」时，上半卡池时间 = 下半开始 − 21 天</span>
+                </div>
+                <div class="field full">
+                    <div class="infochips">
+                        <span class="chip">⏰ <b id="clockChip">--:--:--</b></span>
+                        <span class="chip">📅 游戏内今天 <b id="todayChip"></b><small>凌晨4点刷新</small></span>
+                    </div>
+                    <span class="hint">游戏日刷新点为凌晨4点：4点前仍计为前一天（例：8月4日凌晨3点 → 8月3日）</span>
+                </div>
             </div>
-            <div class="field">
-                <label id="eLab">拥有星辉 <b>e</b></label>
-                <input id="e" type="number" min="0" step="any" value="0">
-                <span class="hint" id="eHint">备注：常驻抽 g ÷ T = 星辉，星辉 ÷ S = 1 抽（T、S 见公式面板）</span>
+        </div>
+
+        <div class="grp">
+            <h3 class="grp-title">🎖 跨版本加成</h3>
+            <div class="togglebar">
+                <button class="tbtn" id="y0Btn" type="button">🎖 纪行拿满 y0</button>
+                <button class="tbtn" id="y1Btn" type="button">🌠 前瞻 y1</button>
+                <button class="tbtn" id="y2Btn" type="button">💳 大月卡 y2</button>
+                <button class="tbtn" id="y3Btn" type="button">💎 小月卡 y3</button>
             </div>
-            <div class="field">
-                <label>拥有限定抽 <b>f</b></label>
-                <input id="f" type="number" min="0" step="1" value="0">
-            </div>
-            <div class="field">
-                <label>拥有常驻抽 <b>g</b></label>
-                <input id="g" type="number" min="0" step="any" value="0">
-            </div>
+            <span class="hint" id="yHint"></span>
         </div>
     </section>
 
     <!-- 输出区 -->
     <section class="panel out">
         <h2>📤 计算结果</h2>
-        <div class="row duo">
-            <span class="duo-item"><span class="lab">跨月 x<small>不跨月为 0</small></span><span class="num sm" id="rX">0</span></span>
-            <span class="duo-item"><span class="lab">跨版本 y<small>不跨版为 0</small></span><span class="num sm" id="rY">0</span></span>
-        </div>
-        <div class="row">
-            <span class="lab">卡池结束时剩余原石数 h<small>h = b×(60+y3) + c + d′</small></span>
-            <span class="num" id="rH">0</span>
-        </div>
-        <div class="row">
-            <span class="lab">可抽数 k<small>k = i + j</small></span>
-            <span class="num" id="rK">0</span>
-        </div>
-        <div class="row total">
+        <div class="out-hero">
             <span class="lab">总抽数 l<small>l = k + a</small></span>
             <span class="num" id="rL">0</span>
+        </div>
+        <div class="out-grid">
+            <div class="out-cell">
+                <span class="lab">可抽数 k<small>k = i + j</small></span>
+                <span class="num" id="rK">0</span>
+            </div>
+            <div class="out-cell">
+                <span class="lab">剩余原石 h<small>h = b×(60+y3)+c+d′</small></span>
+                <span class="num" id="rH">0</span>
+            </div>
+            <div class="out-cell">
+                <span class="lab">跨月 x<small>不跨月为 0</small></span>
+                <span class="num" id="rX">0</span>
+            </div>
+            <div class="out-cell">
+                <span class="lab">跨版本 y<small>不跨版为 0</small></span>
+                <span class="num" id="rY">0</span>
+            </div>
         </div>
         <div class="extra" id="extra"></div>
         <div class="warn" id="warn" style="display:none"></div>
@@ -643,9 +656,7 @@ footer b {
     本抽卡计算器由<b>花瓷树</b>开发，<b>AIGC率100%</b>，感谢<b>梁白开</b>。<br>
     主站移植 By <b>Skywindfox</b> & 可爱的<b>天风家的小白狐 。</b>
 </footer>
-</main>
-
-<script>
+</main><script>
 /* =========================================================
    抽卡计算器 · 逻辑脚本（完全保留原功能）
    ========================================================= */

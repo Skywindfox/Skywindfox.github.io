@@ -7,13 +7,38 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../doc-style.css" />
+    <link rel="stylesheet" href="../decor.css" />
 </head>
 <body>
+    <!-- 背景光晕 + 漂浮粒子 + 点阵 -->
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+    <div class="glow glow-3" aria-hidden="true"></div>
+    <div class="bg-dots" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true">
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-gamepad"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-gamepad"></i>
+    </div>
     <!-- 背景装饰 -->
     <div class="decoration fox"><i class="fas fa-paw"></i></div>
     <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
     <div class="decoration paw"><i class="fas fa-paw"></i></div>
     <div class="decoration star"><i class="fas fa-star"></i></div>
+    <div class="decoration music"><i class="fas fa-music"></i></div>
+    <div class="decoration heart"><i class="fas fa-heart"></i></div>
+    <div class="decoration rocket"><i class="fas fa-rocket"></i></div>
+    <div class="decoration moon"><i class="fas fa-moon"></i></div>
 
     <!-- 头部 -->
     <header>
@@ -44,7 +69,7 @@
         </a>
 
         <section class="section">
-            <h2 class="section-title"><i class="fas fa-terminal"></i> 教程正文</h2>
+            <h2 class="section-title"><i class="fas fa-terminal"></i> 教程正文<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="doc-body">
 
                 <h1>Linux 基础教程与相关内容指导</h1>
@@ -446,6 +471,8 @@ sudo systemctl restart nginx     # 重启服务</code></pre>
     </div>
 
     <!-- 页脚 -->
+    <!-- 爪印分隔线 -->
+    <div class="paw-divider" aria-hidden="true"><span></span><i class="fas fa-paw"></i><span></span></div>
     <footer>
         <div class="footer-content">
             <div class="footer-logo"><i class="fas fa-fox"></i></div>
@@ -461,5 +488,12 @@ sudo systemctl restart nginx     # 重启服务</code></pre>
             </div>
         </div>
     </footer>
-</body>
+
+    <!-- 滚动进度条 + 回到顶部 + 鼠标跟随 -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <button id="back-to-top" aria-label="回到顶部" title="回到顶部"><i class="fas fa-paw"></i></button>
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
+
+    <script src="../decor.js"></script></body>
 </html>
