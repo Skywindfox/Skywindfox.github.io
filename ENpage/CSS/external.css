@@ -1,0 +1,114 @@
+/* ============================================================
+   友情外链专用样式（2026-08-07 封装）
+   配色：黄橙色系（琥珀 amber），区别于站点主色紫蓝
+   ============================================================ */
+
+/* ---------- 外链区块整体 UI（标题/色条/背景） ---------- */
+.external-section {
+    background: rgba(255, 250, 240, 0.92);
+    border: 1px solid rgba(255, 179, 0, 0.18);
+}
+
+/* 左侧色条 → 黄橙渐变 */
+.external-section::before {
+    background: linear-gradient(to bottom, #ffb300, #ffd54f);
+}
+
+.external-section .section-title {
+    color: #b26a00;
+}
+
+.external-section .section-title i {
+    color: #ffb300;
+}
+
+.external-section .section-title .title-paw {
+    color: #ffb300;
+    opacity: 0.9;
+}
+
+.external-section .section-title::after {
+    background: linear-gradient(90deg, #ffb300, #ffd54f, #ffc107);
+    box-shadow: 0 2px 8px rgba(255, 179, 0, 0.3);
+}
+
+/* ---------- 外链卡片（更小、黄橙） ---------- */
+.external-section .card-container {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* 比主卡片(350px)更窄 */
+    gap: 20px;
+}
+
+.card-external {
+    background: #fffaf0;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 0 3px 10px rgba(255, 179, 0, 0.06);
+    border: 1px solid rgba(255, 179, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card-external:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(255, 179, 0, 0.15);
+    border-color: #ffb300;
+}
+
+/* 黄橙渐变头（区别于主站的紫蓝色） */
+.card-external .card-header {
+    background: linear-gradient(90deg, #ffb300, #ffd54f);
+    color: #4a3a00; /* 深棕字，配黄橙背景 */
+    padding: 12px 18px; /* 内边距更小 */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-external .card-header h3 {
+    font-size: 1.15rem; /* 字体稍小 */
+    font-weight: 600;
+}
+
+.card-external .card-icon {
+    font-size: 1.3rem; /* 图标稍小 */
+}
+
+.card-external .card-content {
+    padding: 16px 18px;
+    flex-grow: 1;
+    font-size: 0.95rem;
+}
+
+.card-external .card-content p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* 内容里的加粗文字 → 深琥珀色（替代原来的深橙/紫蓝） */
+.card-external .card-content strong {
+    color: #b26a00;
+}
+
+.card-external .card-footer {
+    padding: 10px 18px;
+    background: rgba(255, 179, 0, 0.07);
+    border-top: 1px solid rgba(255, 179, 0, 0.12);
+}
+
+/* 外链卡片里的标签 → 黄橙系 */
+.card-external .tag {
+    background: rgba(255, 179, 0, 0.12);
+    color: #b26a00;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.card-external .tag:hover {
+    background: #ffb300;
+    color: white;
+}

@@ -12,6 +12,10 @@
     --text-color: #4a4a68;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -74,153 +78,6 @@ body {
 }
 
 /* ========== 头部 ========== */
-header {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(10px);
-    border-radius: var(--border-radius);
-    padding: 25px;
-    margin-bottom: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: var(--shadow);
-    position: relative;
-    overflow: hidden;
-}
-
-.header-content::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    border-radius: 2px;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.logo {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 4px solid var(--primary-light);
-    box-shadow: var(--shadow);
-    background: white;
-    transition: var(--transition);
-}
-
-.logo:hover {
-    transform: rotate(5deg);
-    border-color: var(--secondary);
-}
-
-.logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.title-container {
-    text-align: center;
-    max-width: 600px;
-}
-
-.title-container h1 {
-    font-family: 'Quicksand', sans-serif;
-    font-size: 2.2rem;
-    margin-bottom: 10px;
-    color: var(--dark);
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 700;
-}
-
-.title-container p {
-    font-size: 1.1rem;
-    color: var(--text-color);
-    font-weight: 500;
-}
-
-.intro-banner {
-    background: rgba(124, 110, 219, 0.1);
-    color: var(--primary);
-    padding: 14px 30px;
-    border-radius: 50px;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    justify-content: center;
-    max-width: fit-content;
-    margin: 0 auto;
-    border: 2px dashed var(--primary-light);
-    transition: var(--transition);
-}
-
-.intro-banner:hover {
-    background: rgba(124, 110, 219, 0.15);
-    transform: translateY(-3px);
-}
-
-/* ========== 下载按钮（头部右上角） ========== */
-.download-btn {
-    position: absolute;
-    top: 30px;
-    right: 30px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    color: white;
-    padding: 12px 25px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 1.1rem;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: var(--transition);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    z-index: 10;
-}
-
-.download-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-
-/* ========== 返回按钮 ========== */
-.back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: white;
-    color: var(--primary);
-    padding: 10px 22px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    margin-bottom: 20px;
-    transition: var(--transition);
-    border: 1px solid var(--primary-light);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
-}
-
-.back-btn:hover {
-    background: var(--primary);
-    color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
-}
-
-/* ========== 通用区块 ========== */
 .section {
     background: var(--card-bg);
     border-radius: var(--border-radius);
@@ -411,7 +268,6 @@ header {
 .card {
     background: white;
     border-radius: var(--border-radius);
-    overflow: hidden;
     transition: var(--transition);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
     border: 1px solid rgba(124, 110, 219, 0.1);
@@ -432,6 +288,7 @@ header {
     display: flex;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 .card-icon {
@@ -535,7 +392,6 @@ header {
 .resource-card {
     background: white;
     border-radius: var(--border-radius);
-    overflow: hidden;
     transition: var(--transition);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
     border: 1px solid rgba(124, 110, 219, 0.1);
@@ -555,6 +411,7 @@ header {
     display: flex;
     align-items: center;
     gap: 14px;
+    flex-wrap: wrap;
 }
 
 .resource-icon {
@@ -599,6 +456,40 @@ header {
 
 .resource-description p {
     margin-bottom: 6px;
+}
+
+/* 下载页 - 说明文字（大字号） */
+.section .notice-text {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: var(--text-color);
+    margin-bottom: 12px;
+}
+
+/* 下载页 - 更新日期胶囊 */
+.update-date {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: rgba(124, 110, 219, 0.08);
+    border: 1px dashed var(--primary-light);
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 50px;
+    margin: 18px 0 22px;
+}
+
+/* 下载页 - 联系邮箱 */
+.contact-email {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: rgba(124, 110, 219, 0.08);
+    border: 1px dashed var(--primary-light);
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 12px;
+    margin: 8px 0 15px;
 }
 
 /* 资源卡片内的下载链接 */
@@ -786,18 +677,12 @@ footer {
 
 
 /* ========== 响应式 ========== */
-@media (max-width: 768px) {
-    .title-container h1 {
-        font-size: 1.8rem;
-    }
 
+@media (max-width: 768px) {
     .decoration {
         display: none;
     }
 
-    .logo-container {
-        flex-direction: column;
-    }
 
     .section {
         padding: 25px 20px;
@@ -811,12 +696,9 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .download-btn {
-        position: static;
-        margin: 20px auto;
-        display: block;
-        width: fit-content;
-    }
+
+
+
 
 }
 

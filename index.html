@@ -6,9 +6,10 @@
     <title>· Skywind Fox 的小小空间 ·</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="decor.css" />
-    <link rel="stylesheet" href="external.css" />
+    <link rel="stylesheet" href="CSS/styles.css" />
+    <link rel="stylesheet" href="CSS/decor.css" />
+    <link rel="stylesheet" href="CSS/external.css" />
+    <link rel="stylesheet" href="CSS/header.css" />
 </head>
 <body>
     <!-- 背景点阵 -->
@@ -47,23 +48,66 @@
     <!-- 头部 -->
     <header>
         <div class="header-content">
-            <a href="downloads.html" class="download-btn">
-                <i class="fas fa-download">资源下载</i> 
-            </a>
-            <div class="logo-container">
-                <div class="logo">
-                    <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+            <!-- 顶部导航 -->
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="#about"><i class="fas fa-user"></i> 关于我</a>
+                    <a href="#docs"><i class="fas fa-book-open"></i> 个人文档</a>
+                    <a href="#contribute"><i class="fas fa-handshake"></i> 参与项目</a>
+                    <a href="#projects"><i class="fas fa-rocket"></i> 个人项目</a>
+                    <a href="#external"><i class="fas fa-link"></i> 友情外链</a>
+                    <a href="#inspiration"><i class="fas fa-lightbulb"></i> 想说的话</a>
                 </div>
-                <div class="title-container">
-                    <h1>Skywind Fox · 天风家的小白狐</h1>
-                    <p> 玩家 | Java小游戏开发者 | Minecraft地图设计 | 音游谱师 </p>
-                    <p> NyarchLinux 中文翻译协助 | 流水灯工程师</p>
-                    <p> 近期状态：无正在开发内容</p>
+                <div class="header-actions">
+                    <a href="downloads.html" class="download-btn"><i class="fas fa-download"></i> 资源下载</a>
+                    <a href="ENpage/index_en.html" class="lang-btn" title="English Version / 英文版">
+                        <i class="fas fa-globe"></i> EN
+                    </a>
+                </div>
+            </nav>
+
+            <div class="logo-container">
+                <!-- 左侧：快捷入口 -->
+                <div class="header-side header-side-left">
+                    <div class="side-label"><i class="fas fa-paw"></i> 快捷入口</div>
+                    <div class="side-social">
+                        <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                        <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- 中间：Logo + 标题 -->
+                <div class="logo-main">
+                    <div class="logo">
+                        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                    </div>
+                    <div class="title-container">
+                        <h1>Skywind Fox · 天风家的小白狐</h1>
+                        <div class="title-tags">
+                            <span class="tag-chip"><i class="fas fa-gamepad"></i> 玩家</span>
+                            <span class="tag-chip"><i class="fas fa-code"></i> Java 小游戏开发者</span>
+                            <span class="tag-chip"><i class="fas fa-cube"></i> Minecraft 地图设计</span>
+                            <span class="tag-chip"><i class="fas fa-music"></i> 音游谱师</span>
+                            <span class="tag-chip"><i class="fas fa-language"></i> NyarchLinux 翻译协助</span>
+                            <span class="tag-chip"><i class="fas fa-plug"></i> 资深流水灯工程师</span>
+                        </div>
+                        <p class="status-line"><i class="fas fa-satellite-dish"></i> 近期状态：无正在开发内容</p>
+                    </div>
+                </div>
+
+                <!-- 右侧：北京时间 -->
+                <div class="header-side header-side-right">
+                    <div class="side-label"><i class="fas fa-clock"></i> 北京时间</div>
+                    <div class="side-clock" id="side-clock">--:--:--</div>
+                    <div class="side-note">GMT+8 · 白狐时间</div>
                 </div>
             </div>
             <div class="intro-banner">
                 <i class="fas fa-gamepad"></i>
                 <p>欢迎来到我的个人页面！这里会有各种我自己各种怪怪的东西~</p>
+                <span class="intro-badge"><i class="fas fa-paw"></i> 欢迎</span>
             </div>
         </div>
     </header>
@@ -71,7 +115,7 @@
     <!-- 主体 -->
     <div class="container">
         <!-- 关于我 -->
-        <section class="section about-section">
+        <section class="section about-section" id="about">
             <h2 class="section-title"><i class="fas fa-user"></i> 关于我<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="avatar">
                 <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Skywind Fox" />
@@ -99,7 +143,7 @@
         </section>
 
         <!-- 个人文档 -->
-        <section class="section">
+        <section class="section" id="docs">
             <h2 class="section-title"><i class="fas fa-info-circle"></i> 个人文档<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
 
             <div class="doc-grid">
@@ -129,10 +173,11 @@
         </section>
 
         <!-- 参与过的项目 -->
-        <section class="section">
+        <section class="section" id="contribute">
             <h2 class="section-title"><i class="fas fa-globe"></i> 参与项目<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="card-container">
                 <div class="card">
+                    <div class="card-inner">
                     <div class="card-header">
                         <div class="card-icon"><i class="fas fa-globe"></i></div>
                         <h3>Nyarch Linux</h3>
@@ -144,6 +189,7 @@
                     <div class="card-footer">
                         <a class="tag" href="https://wiki.nyarchlinux.moe/zh/" >点击这里前往 Nyarch Wiki 中文页面<i class="fas fa-external-link-alt" style="margin-left: 6px; font-size: 0.8rem;"></i></a>
                     </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -151,12 +197,13 @@
 
 
         <!-- 开发项目 -->
-        <section class="section">
+        <section class="section" id="projects">
             <h2 class="section-title"><i class="fas fa-rocket"></i> 个人项目<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="card-container">
 
                 <div class="card">
-                    <span class="ribbon ribbon--building">正常运行！</span>
+                    <span class="card-badge"><i class="fas fa-heart"></i> 正常运行！</span>
+                    <div class="card-inner">
                     <div class="card-header">
                         <div class="card-icon"><i class="fas fa-fox"></i></div>
                         <h3> · 枫白狐AI - 可可爱爱的白狐助理！</h3>
@@ -172,10 +219,12 @@
                         <span class="tag">狐族担当</span>
                         <span class="tag">在线营业中</span>
                     </div>
+                    </div>
                 </div>
 
                 <div class="card">
-                    <span class="ribbon">烂尾中</span>
+                    <span class="card-badge card-badge--stopped"><i class="fas fa-hourglass-half"></i> 烂尾中</span>
+                    <div class="card-inner">
                     <div class="card-header">
                         <div class="card-icon"><i class="fas fa-jet-fighter"></i></div>
                         <h3>DreamAchieve</h3>
@@ -190,9 +239,11 @@
                         <span class="tag">STG</span>
                         <span class="tag">Java Game</span>
                     </div>
+                    </div>
                 </div>
                 <div class="card">
-                    <span class="ribbon">烂尾中</span>
+                    <span class="card-badge card-badge--stopped"><i class="fas fa-hourglass-half"></i> 烂尾中</span>
+                    <div class="card-inner">
                     <div class="card-header">
                         <div class="card-icon"><i class="fas fa-dragon"></i></div>
                         <h3>Minecraft 地图创作</h3>
@@ -207,15 +258,19 @@
                         <span class="tag">地图设计</span>
                         <span class="tag">命令方块</span>
                     </div>
+                    </div>
                 </div>
             </div>
         </section>
 
+
+
         <!-- 友情外链 -->
-        <section class="section external-section">
+        <section class="section external-section" id="external">
             <h2 class="section-title"><i class="fas fa-link"></i> 友情外链 | 其他人的小型项目<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="card-container">
                 <div class="card-external">
+                    <div class="card-inner">
                     <div class="card-header">
                         <div class="card-icon"><i class="fas fa-dice-d6"></i></div>
                         <h3>简单的手游抽卡计算器</h3>
@@ -230,12 +285,13 @@
                         <a class="tag" href="./OuterLink/Calculator.html" >点击这里前往原始抽卡计算器页面 <i class="fas fa-external-link-alt" style="margin-left: 6px; font-size: 0.8rem;"></i></a>
                         <a class="tag" href="./OuterLink/Calculator_fixed.html" >点击这里前往本站移植后的抽卡计算器页面 <i class="fas fa-external-link-alt" style="margin-left: 6px; font-size: 0.8rem;"></i></a>
                     </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- 灵感来源 -->
-        <section class="section">
+        <section class="section" id="inspiration">
             <h2 class="section-title"><i class="fas fa-lightbulb"></i> 想说的话<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="inspiration-section">
                 <div class="inspiration-icons">
@@ -283,5 +339,20 @@
     <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
 
     <script src="decor.js"></script>
+
+    <!-- 头部时钟 -->
+    <script>
+        (function () {
+            function tick() {
+                var el = document.getElementById('side-clock');
+                if (!el) return;
+                var d = new Date();
+                var p = function (n) { return String(n).padStart(2, '0'); };
+                el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
 </body>
 </html>

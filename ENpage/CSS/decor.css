@@ -102,24 +102,31 @@ header, .container, footer { position: relative; z-index: 1; }
     margin-left: -4px;
 }
 
-/* ---------- 五、卡片角落 ribbon 角标 ---------- */
+/* ---------- 五、卡片状态徽章（贴在卡片右上角外侧的胶囊） ---------- */
 .card { position: relative; }
-.ribbon {
+.card-badge {
     position: absolute;
-    top: 24px;
-    right: -42px;
-    transform: rotate(45deg);
-    background: linear-gradient(90deg, var(--accent), #ff6b81);
-    color: #fff;
-    padding: 5px 44px;
-    font-size: 0.75rem;
+    top: -14px;
+    right: -12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 1px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
-    z-index: 3;
-}
-.ribbon--building {
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    color: #fff;
     background: linear-gradient(90deg, var(--secondary), #4aa3a0);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    z-index: 5;
+    animation: pulse 2s infinite;
+}
+.card-badge i { font-size: 0.7rem; }
+.card-badge--stopped {
+    background: linear-gradient(90deg, #b0b8c4, #8d99ae);
+    animation: none;
 }
 
 /* ---------- 六、引用块：右下角爪印水印 ---------- */
@@ -136,8 +143,18 @@ header, .container, footer { position: relative; z-index: 1; }
     pointer-events: none;
 }
 
-/* ---------- 七、卡片悬停：光晕扫过 ---------- */
-.card::before, .card-external::before, .resource-card::before {
+/* ---------- 五-C、卡片内衬：把扫光裁剪在卡片内部，同时不遮挡外部徽章 ---------- */
+.card-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+}
+
+/* ---------- 七、卡片悬停：光晕扫过（原版斜切扫光，由内衬裁剪） ---------- */
+.card-inner::before {
     content: '';
     position: absolute;
     top: 0;
@@ -150,9 +167,26 @@ header, .container, footer { position: relative; z-index: 1; }
     z-index: 2;
     pointer-events: none;
 }
-.card:hover::before, .card-external:hover::before, .resource-card:hover::before { left: 130%; }
+.card:hover .card-inner::before,
+.card-external:hover .card-inner::before,
+.resource-card:hover .card-inner::before { left: 130%; }
 .card-external { position: relative; }
 .resource-card { position: relative; }
+
+/* ---------- 七-B、滚动条：加宽便于抓取 ---------- */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: rgba(124, 110, 219, 0.08); border-radius: 10px; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--secondary), #4aa3a0);
+}
+::-webkit-scrollbar-corner { background: transparent; }
+html { scrollbar-width: auto; scrollbar-color: var(--primary) rgba(124, 110, 219, 0.08); }
 
 /* ---------- 八、滚动渐入 ---------- */
 .reveal { opacity: 0; }

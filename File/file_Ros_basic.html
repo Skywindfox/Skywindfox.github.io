@@ -6,8 +6,9 @@
     <title>ROS 2 快速上手 · Skywind Fox</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../doc-style.css" />
-    <link rel="stylesheet" href="../decor.css" />
+    <link rel="stylesheet" href="CSS/doc-style.css" />
+    <link rel="stylesheet" href="../CSS/decor.css" />
+    <link rel="stylesheet" href="../CSS/header.css" />
 </head>
 <body>
     <!-- 背景光晕 + 漂浮粒子 + 点阵 -->
@@ -41,23 +42,65 @@
     <div class="decoration moon"><i class="fas fa-moon"></i></div>
 
     <!-- 头部 -->
+    <!-- 头部 -->
     <header>
         <div class="header-content">
-            <a href="../downloads.html" class="download-btn">
-                <i class="fas fa-download"></i> 资源下载
-            </a>
-            <div class="logo-container">
-                <div class="logo">
-                    <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+            <!-- 顶部导航 -->
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="../index.html"><i class="fas fa-home"></i> 首页</a>
+                    <a href="../index.html#about"><i class="fas fa-user"></i> 关于我</a>
+                    <a href="../index.html#docs"><i class="fas fa-book-open"></i> 个人文档</a>
+                    <a href="../index.html#projects"><i class="fas fa-rocket"></i> 个人项目</a>
+                    <a href="../index.html#external"><i class="fas fa-link"></i> 友情外链</a>
+                    <a href="../index.html#inspiration"><i class="fas fa-lightbulb"></i> 想说的话</a>
                 </div>
-                <div class="title-container">
-                    <h1>Skywind Fox · 文档库</h1>
-                    <p>ROS 2 快速上手（基于 ROS 2 Humble）</p>
+                <div class="header-actions">
+                    <a href="../ENpage/index_en.html" class="lang-btn" title="English Version / 英文版">
+                        <i class="fas fa-globe"></i> EN
+                    </a>
+                </div>
+            </nav>
+
+            <div class="logo-container">
+                <!-- 左侧：快捷入口 -->
+                <div class="header-side header-side-left">
+                    <div class="side-label"><i class="fas fa-paw"></i> 快捷入口</div>
+                    <div class="side-social">
+                        <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                        <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- 中间：Logo + 标题 -->
+                <div class="logo-main">
+                    <div class="logo">
+                        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                    </div>
+                    <div class="title-container">
+                        <h1>Skywind Fox · 文档库</h1>
+                        <div class="title-tags">
+                            <span class="tag-chip"><i class="fas fa-robot"></i> ROS 2 Humble</span>
+                            <span class="tag-chip"><i class="fas fa-crosshairs"></i> 目标射击</span>
+                            <span class="tag-chip"><i class="fas fa-route"></i> 自主巡航</span>
+                        </div>
+                        <p class="status-line"><i class="fas fa-satellite-dish"></i> 近期状态：无正在开发内容</p>
+                    </div>
+                </div>
+
+                <!-- 右侧：北京时间 -->
+                <div class="header-side header-side-right">
+                    <div class="side-label"><i class="fas fa-clock"></i> 北京时间</div>
+                    <div class="side-clock" id="side-clock">--:--:--</div>
+                    <div class="side-note">GMT+8 · 白狐时间</div>
                 </div>
             </div>
             <div class="intro-banner">
                 <i class="fas fa-robot"></i>
                 <p>面向比赛的目标射击与自主巡航 · 2026年7月修订</p>
+                <span class="intro-badge"><i class="fas fa-paw"></i> 欢迎</span>
             </div>
         </div>
     </header>
@@ -625,5 +668,21 @@ if __name__ == '__main__':
     <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
     <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
 
-    <script src="../decor.js"></script></body>
+    <script src="../decor.js"></script>
+
+    <!-- 头部时钟 -->
+    <script>
+        (function () {
+            function tick() {
+                var el = document.getElementById('side-clock');
+                if (!el) return;
+                var d = new Date();
+                var p = function (n) { return String(n).padStart(2, '0'); };
+                el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
+</body>
 </html>

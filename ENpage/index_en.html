@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>· Skywind Fox 's Little Space ·</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="CSS/styles.css" />
+    <link rel="stylesheet" href="CSS/decor.css" />
+    <link rel="stylesheet" href="CSS/external.css" />
+    <link rel="stylesheet" href="CSS/header.css" />
+</head>
+<body>
+    <!-- 背景点阵 -->
+    <div class="bg-dots" aria-hidden="true"></div>
+
+    <!-- 背景光晕 + 漂浮粒子 -->
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+    <div class="glow glow-3" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true">
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-gamepad"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-gamepad"></i>
+    </div>
+
+    <!-- 背景装饰 -->
+    <div class="decoration music"><i class="fas fa-music"></i></div>
+    <div class="decoration heart"><i class="fas fa-heart"></i></div>
+    <div class="decoration rocket"><i class="fas fa-rocket"></i></div>
+    <div class="decoration moon"><i class="fas fa-moon"></i></div>
+    <div class="decoration fox"><i class="fas fa-paw"></i></div>
+    <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
+    <div class="decoration paw"><i class="fas fa-paw"></i></div>
+    <div class="decoration star"><i class="fas fa-star"></i></div>
+
+    <!-- 头部 -->
+    <header>
+        <div class="header-content">
+            <!-- 顶部导航 -->
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="#about"><i class="fas fa-user"></i> About Me</a>
+                    <a href="#docs"><i class="fas fa-book-open"></i> Personal Documents</a>
+                    <a href="#contribute"><i class="fas fa-handshake"></i> Contribute to Projects</a>
+                    <a href="#projects"><i class="fas fa-rocket"></i> Personal Projects</a>
+                    <a href="#external"><i class="fas fa-link"></i> Friend Links</a>
+                    <a href="#inspiration"><i class="fas fa-lightbulb"></i> Thoughts and Inspirations</a>
+                </div>
+                <div class="header-actions">
+                    <a href="../downloads.html" class="download-btn"><i class="fas fa-download"></i> Downloads</a>
+                    <a href="../index.html" class="lang-btn" title="中文版 / Chinese Version">
+                        <i class="fas fa-globe"></i> 中文
+                    </a>
+                </div>
+            </nav>
+
+            <div class="logo-container">
+                <!-- 左侧：快捷入口 -->
+                <div class="header-side header-side-left">
+                    <div class="side-label"><i class="fas fa-paw"></i> Quick Access</div>
+                    <div class="side-social">
+                        <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                        <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- 中间：Logo + 标题 -->
+                <div class="logo-main">
+                    <div class="logo">
+                        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                    </div>
+                    <div class="title-container">
+                        <h1>Skywind Fox · 「天风家的小白狐」 </h1>
+                        <div class="title-tags">
+                            <span class="tag-chip"><i class="fas fa-gamepad"></i> Player</span>
+                            <span class="tag-chip"><i class="fas fa-code"></i> Java Game Developer</span>
+                            <span class="tag-chip"><i class="fas fa-cube"></i> Minecraft Map Designer</span>
+                            <span class="tag-chip"><i class="fas fa-music"></i> rhythm Game Composer</span>
+                            <span class="tag-chip"><i class="fas fa-language"></i> NyarchLinux Translation Assistant</span>
+                            <span class="tag-chip"><i class="fas fa-plug"></i> Senior LED Engineer</span>
+                        </div>
+                        <p class="status-line"><i class="fas fa-satellite-dish"></i> Recent Status: No Active Development</p>
+                    </div>
+                </div>
+
+                <!-- 右侧：北京时间 -->
+                <div class="header-side header-side-right">
+                    <div class="side-label"><i class="fas fa-clock"></i> Beijing Time</div>
+                    <div class="side-clock" id="side-clock">--:--:--</div>
+                    <div class="side-note">GMT+8 · WhiteFox Time</div>
+                </div>
+            </div>
+            <div class="intro-banner">
+                <i class="fas fa-gamepad"></i>
+                <p>Welcome to my personal page! Here you'll find all sorts of weird and wonderful things~</p>
+                <span class="intro-badge"><i class="fas fa-paw"></i> Welcome! </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体 -->
+    <div class="container">
+        <!-- 关于我 -->
+        <section class="section about-section" id="about">
+            <h2 class="section-title"><i class="fas fa-user"></i> About Me<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+            <div class="avatar">
+                <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Skywind Fox" />
+            </div>
+            <div class="about-content">
+                <p>HiHi~ This is the little space of <strong> 「天风家的小白狐」Skywind Fox</strong>~</p>
+                <p>Here you'll find all sorts of weird and wonderful things! (And some from others too!)</p>
+                <div class="quote">"Don't be lazy~ Make your ideas come true!"</div>
+                <div class="hobby-list">
+                    <div class="hobby"><i class="fas fa-code"></i> Independent Development</div>
+                    <div class="hobby"><i class="fas fa-paint-brush"></i> Pixel Art</div>
+                    <div class="hobby"><i class="fas fa-headphones"></i> Game Soundtracks</div>
+                    <div class="hobby"><i class="fas fa-book"></i> Project Translation</div>
+                    <div class="hobby"><i class="fas fa-coffee"></i> Enjoying Tea</div>
+                </div>
+                <div class="social-links">
+                    <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                    <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://x.com/home" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人文档 -->
+        <section class="section" id="docs">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> Personal Documents<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+
+            <div class="doc-grid">
+
+              
+                <!-- Linux 基础教程 -->
+                <a href="../File/file_Linux_basic.html" class="doc-card">
+                    <div class="doc-icon"><i class="fas fa-terminal"></i></div>
+                    <h4>Linux Basic Tutorial</h4>
+                    <p>Ubuntu system introduction, command line basics, and ROS environment setup</p>
+                </a>
+
+                <!-- ROS 2 快速上手 -->
+                <a href="../File/file_Ros_basic.html" class="doc-card">
+                    <div class="doc-icon"><i class="fas fa-robot"></i></div>
+                    <h4>ROS 2 Quick Start</h4>
+                    <p>Competition tutorial based on ROS 2 Humble, covering target shooting and autonomous cruising basics</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- 参与过的项目 -->
+        <section class="section" id="contribute">
+            <h2 class="section-title"><i class="fas fa-globe"></i> Contributed Projects<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-inner">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-globe"></i></div>
+                        <h3>Nyarch Linux</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Participated in the development of <strong>Nyarch Linux</strong>.</p>
+                        <p>Also conducted localization work for <strong>Nyarch App</strong> and <strong>Nyarch Wiki</strong>.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a class="tag" href="https://wiki.nyarchlinux.moe/zh/" >click here to visit the Nyarch Wiki Chinese page<i class="fas fa-external-link-alt" style="margin-left: 6px; font-size: 0.8rem;"></i></a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- 开发项目 -->
+        <section class="section" id="projects">
+            <h2 class="section-title"><i class="fas fa-rocket"></i> Personal Projects<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+            <div class="card-container">
+
+                <div class="card">
+                    <span class="card-badge"><i class="fas fa-heart"></i> Running!</span>
+                    <div class="card-inner">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-fox"></i></div>
+                        <h3> ·「枫白狐」AI - Cute and Lovable White Fox Assistant!</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>The newly born Kitsune fairy YaoJing with white feathers and tail, the exclusive AI assistant for the White Fox Master! </p>
+                        <p>It can search for information, set reminders, create fun content, chat, and maintain group chat order. It has a proud personality~</p>
+                        <p><strong>Born in : </strong> 2026-08-05</p>
+                        <p><strong>Technology Stack:</strong> OpenClaw Intelligence Platform · DeepSeek Large Model · Node.js</p>
+                        <p>And ! This entry is personally written by <strong>「枫白狐」</strong>Sama~</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">AI Assistant</span>
+                        <span class="tag">Fox Clan Representative</span>
+                        <span class="tag">Online and Available</span>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="card-badge card-badge--stopped"><i class="fas fa-hourglass-half"></i> Unfinished</span>
+                    <div class="card-inner">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-jet-fighter"></i></div>
+                        <h3>DreamAchieve</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Original STG game based on LibGDX. Full of bullet hell + visual effects, refactoring failed, currently left unfinished.</p>
+                        <p><strong>Version:</strong> Dev 1.1.0</p>
+                        <p><strong>Technology Stack:</strong> Java, LibGDX, Box2D, Particle System</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">LibGDX</span>
+                        <span class="tag">STG</span>
+                        <span class="tag">Java Game</span>
+                    </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="card-badge card-badge--stopped"><i class="fas fa-hourglass-half"></i> Unfinished</span>
+                    <div class="card-inner">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-dragon"></i></div>
+                        <h3>Minecraft Map Creation</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Original map based on command blocks + resource packs, containing storyline and mechanism design. Currently still in the conceptual phase~</p>
+                        <p><strong>Status:</strong> In Planning</p>
+                        <p><strong>Content:</strong> Original Storyline, Custom Mechanisms, Visual Effects</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">Minecraft</span>
+                        <span class="tag">Map Design</span>
+                        <span class="tag">Command Blocks</span>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 友情外链 -->
+        <section class="section external-section" id="external">
+            <h2 class="section-title"><i class="fas fa-link"></i> External Links | Other People's Small Projects<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+            <div class="card-container">
+                <div class="card-external">
+                    <div class="card-inner">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-dice-d6"></i></div>
+                        <h3>Simple Mobile Game Gacha Calculator</h3>
+                    </div>
+
+                    <div class="card-content">
+                        <p>A simple gacha calculator, currently only supporting 【Genshin Impact】 and 【Honkai: Star Rail】</p>
+                        <p><strong>Project Author: </strong> 花瓷树 & Deepseek V3  </p>
+                        <p><strong>Site Migration: </strong> 天风家的小白狐@Skywind_Fox </p>
+                    </div>
+                    <div class="card-footer">
+                        <a class="tag" href="../OuterLink/Calculator.html" >Click here to visit the original gacha calculator page <i class="fas fa-external-link-alt" style="margin-left: 6px; font-size: 0.8rem;"></i></a>
+                        <a class="tag" href="../OuterLink/Calculator_fixed.html" >Click here to visit the modified gacha calculator page <i class="fas fa-external-link-alt" style="margin-left: 6px; font-size: 0.8rem;"></i></a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 灵感来源 -->
+        <section class="section" id="inspiration">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Things I Want to Say<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+            <div class="inspiration-section">
+                <div class="inspiration-icons">
+                    <div class="inspiration-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="inspiration-icon"><i class="fas fa-palette"></i></div>
+                    <div class="inspiration-icon"><i class="fas fa-music"></i></div>
+                    <div class="inspiration-icon"><i class="fas fa-book"></i></div>
+                    <div class="inspiration-icon"><i class="fas fa-film"></i></div>
+                </div>
+                <p>I often draw inspiration from indie games, pixel art, animations, BGM, and even science fiction novels. Creativity comes from passion and those spontaneous moments of insight in daily life.</p>
+                <p>Whether it's a cup of hot tea at midnight or a melody heard by chance, these can all be the starting points for the next project.</p>
+                <p>Welcome to also bring your creativity and enthusiasm to start your own creative journey!</p>
+            </div>
+        </section>
+    </div>
+
+    
+
+    <!-- 爪印分隔线 -->
+    <div class="paw-divider" aria-hidden="true"><span></span><i class="fas fa-paw"></i><span></span></div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-fox"></i></div>
+            <h3>Skywind Fox's Personal Space</h3>
+            <div class="footer-links">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="../downloads.html" class="download-link"><i class="fas fa-download"></i> Resources</a>
+                <a href="#"><i class="fas fa-code"></i> Development Projects</a>
+                <a href="#"><i class="fas fa-book"></i> Development Logs</a>
+            </div>
+            <div class="copyright">
+                · © 2026 Skywind Fox | Player | Developer | White Fox | Translator ·
+            </div>
+        </div>
+    </footer>
+
+    <!-- 滚动进度条 + 回到顶部 -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <button id="back-to-top" aria-label="Back to Top" title="Back to Top"><i class="fas fa-paw"></i></button>
+
+    <!-- 鼠标跟随 -->
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
+
+    <script src="../decor.js"></script>
+
+    <!-- 头部时钟 -->
+    <script>
+        (function () {
+            function tick() {
+                var el = document.getElementById('side-clock');
+                if (!el) return;
+                var d = new Date();
+                var p = function (n) { return String(n).padStart(2, '0'); };
+                el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
+</body>
+</html>

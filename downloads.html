@@ -6,8 +6,9 @@
     <title>· Skywind Fox 的资源下载 ·</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="decor.css" />
+    <link rel="stylesheet" href="CSS/styles.css" />
+    <link rel="stylesheet" href="CSS/decor.css" />
+    <link rel="stylesheet" href="CSS/header.css" />
 </head>
 <body>
     <!-- 背景光晕 + 漂浮粒子 + 点阵 -->
@@ -44,21 +45,62 @@
     <!-- 头部 -->
     <header>
         <div class="header-content">
-            <a href="index.html" class="download-btn">
-                <i class="fas fa-home"></i> 返回主页
-            </a>
-            <div class="logo-container">
-                <div class="logo">
-                    <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+            <!-- 顶部导航 -->
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                    <a href="index.html#about"><i class="fas fa-user"></i> 关于我</a>
+                    <a href="index.html#docs"><i class="fas fa-book-open"></i> 个人文档</a>
+                    <a href="index.html#projects"><i class="fas fa-rocket"></i> 个人项目</a>
+                    <a href="index.html#external"><i class="fas fa-link"></i> 友情外链</a>
+                    <a href="index.html#inspiration"><i class="fas fa-lightbulb"></i> 想说的话</a>
                 </div>
-                <div class="title-container">
-                    <h1>Skywind Fox · 资源下载</h1>
-                    <p>游戏素材 | 开发工具 | 创作资源</p>
+                <div class="header-actions">
+                    <a href="ENpage/index_en.html" class="lang-btn" title="English Version / 英文版">
+                        <i class="fas fa-globe"></i> EN
+                    </a>
+                </div>
+            </nav>
+
+            <div class="logo-container">
+                <!-- 左侧：快捷入口 -->
+                <div class="header-side header-side-left">
+                    <div class="side-label"><i class="fas fa-paw"></i> 快捷入口</div>
+                    <div class="side-social">
+                        <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                        <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- 中间：Logo + 标题 -->
+                <div class="logo-main">
+                    <div class="logo">
+                        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                    </div>
+                    <div class="title-container">
+                        <h1>Skywind Fox · 资源下载</h1>
+                        <div class="title-tags">
+                            <span class="tag-chip"><i class="fas fa-image"></i> 游戏素材</span>
+                            <span class="tag-chip"><i class="fas fa-wrench"></i> 开发工具</span>
+                            <span class="tag-chip"><i class="fas fa-palette"></i> 创作资源</span>
+                        </div>
+                        <p class="status-line"><i class="fas fa-satellite-dish"></i> 近期状态：资源持续更新中</p>
+                    </div>
+                </div>
+
+                <!-- 右侧：北京时间 -->
+                <div class="header-side header-side-right">
+                    <div class="side-label"><i class="fas fa-clock"></i> 北京时间</div>
+                    <div class="side-clock" id="side-clock">--:--:--</div>
+                    <div class="side-note">GMT+8 · 白狐时间</div>
                 </div>
             </div>
             <div class="intro-banner">
                 <i class="fas fa-download"></i>
                 <p>下载我创作的游戏素材、开发工具和其他资源</p>
+                <span class="intro-badge"><i class="fas fa-paw"></i> 欢迎</span>
             </div>
         </div>
     </header>
@@ -72,16 +114,16 @@
         <!-- 资源下载 -->
         <section class="section">
             <h2 class="section-title"><i class="fas fa-download"></i> 资源下载<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
-            <p>这里提供我创作的各种资源下载，包括游戏素材、开发工具和音游谱面等。</p>
-            <p>同时也友情提供各种整合资源下载区域（友情下载仅提供100MiB文件托管大小）</p>
-            <p>（不保证具体时效性）</p>
-            <h3 class="update-date">· 下载页更新日期：2026.8.7 （GMT+8） ·</h3>
-            <h3 class="update-date">· 上次更新日期：2026.8.7 ·</h3>
+            <p class="notice-text">这里提供我创作的各种资源下载，包括游戏素材、开发工具和音游谱面等。</p>
+            <p class="notice-text">同时也友情提供各种整合资源下载区域（友情下载仅提供100MiB文件托管大小）</p>
+            <p class="notice-text">（不保证具体时效性）</p>
+            <h3 class="update-date">· 更新日期：2026.8.7 （GMT+8） ·</h3>
 
             <div class="resource-grid">
                 <!-- 资源卡片 1 -->
                 <div class="resource-card">
-                    <span class="ribbon">已停更</span>
+                        <span class="card-badge card-badge--stopped"><i class="fas fa-circle-stop"></i> 已停更</span>
+                    <div class="card-inner">
                     <div class="resource-header">
                         <div class="resource-icon"><i class="fas fa-file-code"></i></div>
                         <h3>DreamAchieve 开发套件</h3>
@@ -90,7 +132,7 @@
                         <div class="resource-info">
                             <div>
                                 <strong>版本</strong>
-                                <span> DEV 1.2.0</span>
+                                <span>DEV 1.2.0</span>
                             </div>
                             <div>
                                 <strong>更新日期</strong>
@@ -107,11 +149,13 @@
                             <span class="file-size"> 219.2 MB</span>
                         </a>
                     </div>
+                    </div>
                 </div>
 
                 <!-- 资源卡片 2 -->
                 <div class="resource-card">
-                    <span class="ribbon">已停更</span>
+                        <span class="card-badge card-badge--stopped"><i class="fas fa-circle-stop"></i> 已停更</span>
+                    <div class="card-inner">
                     <div class="resource-header">
                         <div class="resource-icon"><i class="fas fa-cubes"></i></div>
                         <h3>DreamAchieve 素材包</h3>
@@ -129,7 +173,7 @@
                         </div>
                         <div class="resource-description">
                             <p>· 包含200+个像素风格的UI元素、角色素材和场景物件，可用于游戏开发。</p>
-                            <p>· 素材作者：@幻想黑块 ·</p>
+                            <p>· 素材作者：<strong>@幻想黑块</strong> ·</p>
                             <p>· 由于开发周期过长，现已停止开发 ·</p>
                         </div>
                         <a href="#" class="download-link">
@@ -137,11 +181,13 @@
                             <span class="file-size">56 MB</span>
                         </a>
                     </div>
+                    </div>
                 </div>
 
                 <!-- 资源卡片 3 -->
                 <div class="resource-card">
-                    <span class="ribbon">已停更</span>
+                        <span class="card-badge card-badge--stopped"><i class="fas fa-circle-stop"></i> 已停更</span>
+                    <div class="card-inner">
                     <div class="resource-header">
                         <div class="resource-icon"><i class="fas fa-map"></i></div>
                         <h3>Minecraft CTM 冒险地图</h3>
@@ -166,16 +212,18 @@
                             <span class="file-size">78 MB</span>
                         </a>
                     </div>
+                    </div>
                 </div>
             </div>
         </section>
+
 
         <!-- 下载说明 -->
         <section class="section">
             <h2 class="section-title"><i class="fas fa-info-circle"></i> 下载说明<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
             <div class="about-content">
-                <p>所有资源均为免费下载，可用于个人项目和非商业用途。</p>
-                <p>如需在商业项目中使用，请通过邮件联系我获取授权：</p>
+                <p class="notice-text">所有资源均为免费下载，可用于个人项目和非商业用途。</p>
+                <p class="notice-text">如需在商业项目中使用，请通过邮件联系我获取授权：</p>
                 <h2 class="contact-email">邮箱：Skywind_fox@foxmail.com</h2>
                 <div class="quote">"分享让创作更有价值，期待看到你使用这些资源创造的作品！"</div>
             </div>
@@ -211,5 +259,20 @@
     <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
 
     <script src="decor.js"></script>
+
+    <!-- 头部时钟 -->
+    <script>
+        (function () {
+            function tick() {
+                var el = document.getElementById('side-clock');
+                if (!el) return;
+                var d = new Date();
+                var p = function (n) { return String(n).padStart(2, '0'); };
+                el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
 </body>
 </html>
