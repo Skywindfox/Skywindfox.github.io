@@ -288,7 +288,8 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
-    flex-wrap: wrap;
+    border-radius: 16px 16px 0 0;
+    position: relative;
 }
 
 .card-icon {
@@ -321,6 +322,7 @@ body {
     flex-wrap: wrap;
     gap: 10px;
     border-top: 1px solid rgba(124, 110, 219, 0.1);
+    border-radius: 0 0 16px 16px;
 }
 
 .tag {
@@ -411,7 +413,8 @@ body {
     display: flex;
     align-items: center;
     gap: 14px;
-    flex-wrap: wrap;
+    border-radius: 16px 16px 0 0;
+    position: relative;
 }
 
 .resource-icon {

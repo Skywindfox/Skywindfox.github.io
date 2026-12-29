@@ -102,8 +102,32 @@ header, .container, footer { position: relative; z-index: 1; }
     margin-left: -4px;
 }
 
-/* ---------- 五、卡片状态徽章（贴在卡片右上角外侧的胶囊） ---------- */
+/* ---------- 五、卡片角落 ribbon 角标 ---------- */
 .card { position: relative; }
+.ribbon {
+    position: absolute;
+    top: 24px;
+    right: 8px;
+    transform: rotate(45deg);
+    background: linear-gradient(90deg, var(--accent), #ff6b81);
+    color: #fff;
+    padding: 5px 40px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    z-index: 3;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.2));
+    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.ribbon--building {
+    background: linear-gradient(90deg, var(--secondary), #4aa3a0);
+}
+.ribbon--stopped {
+    background: linear-gradient(90deg, #b0b8c4, #8d99ae);
+}
+
+/* ---------- 五-B、卡片状态徽章（贴在卡片右上角外侧的胶囊） ---------- */
 .card-badge {
     position: absolute;
     top: -14px;

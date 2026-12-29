@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>· Skywind Fox's Personal Documents ·</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../CSS/styles.css" />
+    <link rel="stylesheet" href="../CSS/decor.css" />
+    <link rel="stylesheet" href="../CSS/header.css" />
+    <link rel="stylesheet" href="../CSS/docs.css" />
+</head>
+<body>
+    <!-- Background glows, particles and dot pattern -->
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+    <div class="glow glow-3" aria-hidden="true"></div>
+    <div class="bg-dots" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true">
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-gamepad"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-gamepad"></i>
+    </div>
+
+    <!-- Background decorations -->
+    <div class="decoration fox"><i class="fas fa-paw"></i></div>
+    <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
+    <div class="decoration paw"><i class="fas fa-paw"></i></div>
+    <div class="decoration star"><i class="fas fa-star"></i></div>
+    <div class="decoration music"><i class="fas fa-music"></i></div>
+    <div class="decoration heart"><i class="fas fa-heart"></i></div>
+    <div class="decoration rocket"><i class="fas fa-rocket"></i></div>
+    <div class="decoration moon"><i class="fas fa-moon"></i></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <!-- Top navigation -->
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="index_en.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="index_en.html#about"><i class="fas fa-user"></i> About Me</a>
+                    <a href="docs_en.html"><i class="fas fa-book-open"></i> Personal Documents</a>
+                    <a href="index_en.html#projects"><i class="fas fa-rocket"></i> Personal Projects</a>
+                    <a href="index_en.html#external"><i class="fas fa-link"></i> Friend Links</a>
+                    <a href="index_en.html#inspiration"><i class="fas fa-lightbulb"></i> Thoughts and Inspirations</a>
+                </div>
+                <div class="header-actions">
+                    <a href="downloads_en.html" class="download-btn"><i class="fas fa-download"></i> Downloads</a>
+                    <a href="../docs.html" class="lang-btn" title="Chinese Version / 中文版">
+                        <i class="fas fa-globe"></i> 中文
+                    </a>
+                </div>
+            </nav>
+
+            <div class="logo-container">
+                <!-- Left: quick access -->
+                <div class="header-side header-side-left">
+                    <div class="side-label"><i class="fas fa-paw"></i> Quick Access</div>
+                    <div class="side-social">
+                        <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                        <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Center: logo and title -->
+                <div class="logo-main">
+                    <div class="logo">
+                        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                    </div>
+                    <div class="title-container">
+                        <h1>Skywind Fox · Personal Documents</h1>
+                        <div class="title-tags">
+                            <span class="tag-chip"><i class="fas fa-graduation-cap"></i> Tutorials</span>
+                            <span class="tag-chip"><i class="fas fa-pen-nib"></i> Essays</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Beijing time -->
+                <div class="header-side header-side-right">
+                    <div class="side-label"><i class="fas fa-clock"></i> Beijing Time</div>
+                    <div class="side-clock" id="side-clock">--:--:--</div>
+                    <div class="side-note">GMT+8 · White Fox Time</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <div class="container">
+        <a href="index_en.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+
+        <!-- Document index -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> Personal Documents<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+
+            <p class="notice-text">The document articles are written in Chinese and are kept in their original language. Only this index is translated.</p>
+
+            <div class="docs-toolbar">
+                <label class="docs-search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="search" id="docs-search" placeholder="Search titles, summaries or keywords…" aria-label="Search documents" autocomplete="off" />
+                </label>
+            </div>
+            <p class="docs-summary" id="docs-summary" aria-live="polite">3 documents</p>
+
+            <!-- Tutorials -->
+            <div class="docs-group" id="docs-group-tutorial">
+                <h3 class="docs-group-title">
+                    <i class="fas fa-graduation-cap"></i> Tutorials
+                    <span class="docs-group-count" data-group-count>2 docs</span>
+                </h3>
+                <div class="doc-grid" id="docs-grid-tutorial">
+
+                    <!-- Linux basics -->
+                    <a href="../File/file_Linux_basic.html" class="doc-card doc-item" data-category="tutorial" data-date="2026-07-21" data-keywords="linux ubuntu bash shell terminal command tutorial beginner ros environment 2026-07-21">
+                        <span class="doc-date"><i class="far fa-calendar"></i> Published 2026-07-21</span>
+                        <div class="doc-icon"><i class="fas fa-terminal"></i></div>
+                        <h4>Linux Basics</h4>
+                        <p>Ubuntu basics, the command line, and ROS environment setup</p>
+                        <div class="doc-keywords">
+                            <span>Ubuntu</span>
+                            <span>Command Line</span>
+                            <span>ROS Environment</span>
+                        </div>
+                        <span class="doc-open">Open Document <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <!-- ROS 2 quick start -->
+                    <a href="../File/file_Ros_basic.html" class="doc-card doc-item" data-category="tutorial" data-date="2026-07-21" data-keywords="ros2 ros 2 humble robot competition target shooting autonomous navigation tutorial beginner 2026-07-21">
+                        <span class="doc-date"><i class="far fa-calendar"></i> Published 2026-07-21</span>
+                        <div class="doc-icon"><i class="fas fa-robot"></i></div>
+                        <h4>ROS 2 Quick Start</h4>
+                        <p>A ROS 2 Humble competition tutorial covering target shooting and autonomous navigation</p>
+                        <div class="doc-keywords">
+                            <span>ROS 2 Humble</span>
+                            <span>Competition Tutorial</span>
+                            <span>Autonomous Navigation</span>
+                        </div>
+                        <span class="doc-open">Open Document <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Essays -->
+            <div class="docs-group" id="docs-group-essay">
+                <h3 class="docs-group-title">
+                    <i class="fas fa-pen-nib"></i> Essays
+                    <span class="docs-group-count" data-group-count>1 doc</span>
+                </h3>
+                <div class="doc-grid" id="docs-grid-essay">
+
+                    <!-- Essay: The Final Path of AI Flooding -->
+                    <a href="../File/file_ai_flood.html" class="doc-card doc-item" data-category="essay" data-date="2026-12-25" data-keywords="ai artificial intelligence flooding assimilation internet model collapse essay 2026-12-25">
+                        <span class="doc-date"><i class="far fa-calendar"></i> Published 2026-12-25</span>
+                        <div class="doc-icon"><i class="fas fa-pen-nib"></i></div>
+                        <h4>The Final Path of AI Flooding</h4>
+                        <p>Assimilating the entire internet · An essay on AI content flooding and model collapse</p>
+                        <div class="doc-keywords">
+                            <span>AI</span>
+                            <span>Model Collapse</span>
+                            <span>Essay</span>
+                        </div>
+                        <span class="doc-open">Open Document <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                </div>
+            </div>
+
+            <p class="docs-empty" id="docs-empty" hidden>No matching documents found. Try another keyword~</p>
+        </section>
+    </div>
+
+    <!-- Paw divider -->
+    <div class="paw-divider" aria-hidden="true"><span></span><i class="fas fa-paw"></i><span></span></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-paw"></i></div>
+            <h3>Skywind Fox's Personal Space</h3>
+            <div class="footer-links">
+                <a href="index_en.html"><i class="fas fa-home"></i> Home</a>
+                <a href="downloads_en.html"><i class="fas fa-download"></i> Resources</a>
+                <a href="docs_en.html"><i class="fas fa-book-open"></i> Personal Documents</a>
+                <a href="index_en.html#projects"><i class="fas fa-code"></i> Development Projects</a>
+            </div>
+            <div class="copyright">
+                · © 2026 Skywind Fox | Player | Developer | White Fox | Translator ·
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll progress bar and back-to-top button -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <button id="back-to-top" aria-label="Back to Top" title="Back to Top"><i class="fas fa-paw"></i></button>
+
+    <!-- Mouse follower -->
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
+
+    <script src="../decor.js"></script>
+
+    <!-- Document search -->
+    <script>
+        (function () {
+            var items = Array.prototype.slice.call(document.querySelectorAll('.doc-item'));
+            var groups = Array.prototype.slice.call(document.querySelectorAll('.docs-group'));
+            var search = document.getElementById('docs-search');
+            var summary = document.getElementById('docs-summary');
+            var empty = document.getElementById('docs-empty');
+
+            function normalize(text) {
+                return (text || '').toLowerCase().trim();
+            }
+
+            function applyFilter() {
+                var query = normalize(search.value);
+                var visible = 0;
+
+                items.forEach(function (item) {
+                    var haystack = normalize(item.dataset.keywords + ' ' + item.textContent);
+                    var show = !query || haystack.indexOf(query) !== -1;
+
+                    item.hidden = !show;
+                    if (show) visible += 1;
+                });
+
+                groups.forEach(function (group) {
+                    var groupVisible = group.querySelectorAll('.doc-item:not([hidden])').length;
+                    var count = group.querySelector('[data-group-count]');
+                    if (count) count.textContent = groupVisible + (groupVisible === 1 ? ' doc' : ' docs');
+                    group.hidden = groupVisible === 0;
+                });
+
+                summary.textContent = visible + (visible === 1 ? ' document' : ' documents');
+                empty.hidden = visible !== 0;
+            }
+
+            search.addEventListener('input', applyFilter);
+            applyFilter();
+        })();
+    </script>
+
+    <!-- Header clock -->
+    <script>
+        (function () {
+            function tick() {
+                var el = document.getElementById('side-clock');
+                if (!el) return;
+                var d = new Date();
+                var p = function (n) { return String(n).padStart(2, '0'); };
+                el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
+</body>
+</html>

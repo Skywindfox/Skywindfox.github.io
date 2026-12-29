@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>· Skywind Fox's Resource Downloads ·</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../CSS/styles.css" />
+    <link rel="stylesheet" href="../CSS/decor.css" />
+    <link rel="stylesheet" href="../CSS/header.css" />
+</head>
+<body>
+    <!-- Background glows, particles and dot pattern -->
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+    <div class="glow glow-3" aria-hidden="true"></div>
+    <div class="bg-dots" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true">
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-gamepad"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-gamepad"></i>
+    </div>
+
+    <!-- Background decorations -->
+    <div class="decoration fox"><i class="fas fa-paw"></i></div>
+    <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
+    <div class="decoration paw"><i class="fas fa-paw"></i></div>
+    <div class="decoration star"><i class="fas fa-star"></i></div>
+    <div class="decoration music"><i class="fas fa-music"></i></div>
+    <div class="decoration heart"><i class="fas fa-heart"></i></div>
+    <div class="decoration rocket"><i class="fas fa-rocket"></i></div>
+    <div class="decoration moon"><i class="fas fa-moon"></i></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <!-- Top navigation -->
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="index_en.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="index_en.html#about"><i class="fas fa-user"></i> About Me</a>
+                    <a href="docs_en.html"><i class="fas fa-book-open"></i> Personal Documents</a>
+                    <a href="index_en.html#projects"><i class="fas fa-rocket"></i> Personal Projects</a>
+                    <a href="index_en.html#external"><i class="fas fa-link"></i> Friend Links</a>
+                    <a href="index_en.html#inspiration"><i class="fas fa-lightbulb"></i> Thoughts and Inspirations</a>
+                </div>
+                <div class="header-actions">
+                    <a href="../downloads.html" class="lang-btn" title="Chinese Version / 中文版">
+                        <i class="fas fa-globe"></i> 中文
+                    </a>
+                </div>
+            </nav>
+
+            <div class="logo-container">
+                <!-- Left: quick access -->
+                <div class="header-side header-side-left">
+                    <div class="side-label"><i class="fas fa-paw"></i> Quick Access</div>
+                    <div class="side-social">
+                        <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                        <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Center: logo and title -->
+                <div class="logo-main">
+                    <div class="logo">
+                        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                    </div>
+                    <div class="title-container">
+                        <h1>Skywind Fox · Resources</h1>
+                        <div class="title-tags">
+                            <span class="tag-chip"><i class="fas fa-image"></i> Game Assets</span>
+                            <span class="tag-chip"><i class="fas fa-wrench"></i> Dev Tools</span>
+                            <span class="tag-chip"><i class="fas fa-palette"></i> Creative Resources</span>
+                        </div>
+                        <p class="status-line"><i class="fas fa-satellite-dish"></i> Recent Status: Resources are still being updated</p>
+                    </div>
+                </div>
+
+                <!-- Right: Beijing time -->
+                <div class="header-side header-side-right">
+                    <div class="side-label"><i class="fas fa-clock"></i> Beijing Time</div>
+                    <div class="side-clock" id="side-clock">--:--:--</div>
+                    <div class="side-note">GMT+8 · White Fox Time</div>
+                </div>
+            </div>
+            <div class="intro-banner">
+                <i class="fas fa-download"></i>
+                <p>Download game assets, development tools, and other resources I've created</p>
+                <span class="intro-badge"><i class="fas fa-paw"></i> Welcome</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <div class="container">
+        <a href="index_en.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+
+        <!-- Resource downloads -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-download"></i> Resource Downloads<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+            <p class="notice-text">Here I offer downloads of various resources I've created, including game assets, development tools, and rhythm game charts.</p>
+            <p class="notice-text">There is also a friendly area for assorted resource downloads (friendly downloads are limited to 100 MiB file hosting size).</p>
+            <p class="notice-text">(Timeliness is not guaranteed.)</p>
+            <h3 class="update-date">· Updated: 2026.8.7 (GMT+8) ·</h3>
+
+            <div class="resource-grid">
+                <!-- Resource card 1 -->
+                <div class="resource-card">
+                        <span class="card-badge card-badge--stopped"><i class="fas fa-circle-stop"></i> Discontinued</span>
+                    <div class="card-inner">
+                    <div class="resource-header">
+                        <div class="resource-icon"><i class="fas fa-file-code"></i></div>
+                        <h3>DreamAchieve Development Kit</h3>
+                    </div>
+                    <div class="resource-content">
+                        <div class="resource-info">
+                            <div>
+                                <strong>Version</strong>
+                                <span>DEV 1.2.0</span>
+                            </div>
+                            <div>
+                                <strong>Updated</strong>
+                                <span>2025-08-2</span>
+                            </div>
+                        </div>
+                        <div class="resource-description">
+                            <p>· Includes the game's source code, asset files, and development documentation. Suitable for Java developers to learn from.</p>
+                            <p>· DreamAchieve-related development work is now handled internally ·</p>
+                            <p>· Development has stopped due to the long development cycle ·</p>
+                        </div>
+                        <a href="#" class="download-link">
+                            <i class="fas fa-download"></i> Link removed
+                            <span class="file-size"> 219.2 MB</span>
+                        </a>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Resource card 2 -->
+                <div class="resource-card">
+                        <span class="card-badge card-badge--stopped"><i class="fas fa-circle-stop"></i> Discontinued</span>
+                    <div class="card-inner">
+                    <div class="resource-header">
+                        <div class="resource-icon"><i class="fas fa-cubes"></i></div>
+                        <h3>DreamAchieve Asset Pack</h3>
+                    </div>
+                    <div class="resource-content">
+                        <div class="resource-info">
+                            <div>
+                                <strong>Version</strong>
+                                <span>1.0</span>
+                            </div>
+                            <div>
+                                <strong>Updated</strong>
+                                <span>2025-06-22</span>
+                            </div>
+                        </div>
+                        <div class="resource-description">
+                            <p>· Includes 200+ pixel-style UI elements, character assets, and scene objects for game development.</p>
+                            <p>· Asset author: <strong>@幻想黑块</strong> ·</p>
+                            <p>· Development has stopped due to the long development cycle ·</p>
+                        </div>
+                        <a href="#" class="download-link">
+                            <i class="fas fa-download"></i> Link expired
+                            <span class="file-size">56 MB</span>
+                        </a>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Resource card 3 -->
+                <div class="resource-card">
+                        <span class="card-badge card-badge--stopped"><i class="fas fa-circle-stop"></i> Discontinued</span>
+                    <div class="card-inner">
+                    <div class="resource-header">
+                        <div class="resource-icon"><i class="fas fa-map"></i></div>
+                        <h3>Minecraft CTM Adventure Map</h3>
+                    </div>
+                    <div class="resource-content">
+                        <div class="resource-info">
+                            <div>
+                                <strong>Version</strong>
+                                <span>DEV 0.1.0</span>
+                            </div>
+                            <div>
+                                <strong>Updated</strong>
+                                <span>2025-08-2</span>
+                            </div>
+                        </div>
+                        <div class="resource-description">
+                            <p>· Unfinished ·</p>
+                            <p> Currently being produced by <strong>@After_Red</strong></p>
+                        </div>
+                        <a href="#" class="download-link">
+                            <i class="fas fa-download"></i> Link expired
+                            <span class="file-size">78 MB</span>
+                        </a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download notes -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> Download Notes<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+            <div class="about-content">
+                <p class="notice-text">All resources are free to download and may be used for personal and non-commercial projects.</p>
+                <p class="notice-text">For commercial use, please contact me by email for authorization:</p>
+                <h2 class="contact-email">Email: Skywind_fox@foxmail.com</h2>
+                <div class="quote">"Sharing makes creation more valuable. I look forward to seeing what you make with these resources!"</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Paw divider -->
+    <div class="paw-divider" aria-hidden="true"><span></span><i class="fas fa-paw"></i><span></span></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-paw"></i></div>
+            <h3>Skywind Fox's Personal Space</h3>
+            <div class="footer-links">
+                <a href="index_en.html"><i class="fas fa-home"></i> Home</a>
+                <a href="downloads_en.html"><i class="fas fa-download"></i> Resources</a>
+                <a href="index_en.html#projects"><i class="fas fa-code"></i> Development Projects</a>
+                <a href="#"><i class="fas fa-book"></i> Development Logs</a>
+            </div>
+            <div class="copyright">
+                · © 2026 Skywind Fox | Player | Developer | White Fox | Translator ·
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll progress bar and back-to-top button -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <button id="back-to-top" aria-label="Back to Top" title="Back to Top"><i class="fas fa-paw"></i></button>
+
+    <!-- Mouse follower -->
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
+
+    <script src="../decor.js"></script>
+
+    <!-- Header clock -->
+    <script>
+        (function () {
+            function tick() {
+                var el = document.getElementById('side-clock');
+                if (!el) return;
+                var d = new Date();
+                var p = function (n) { return String(n).padStart(2, '0'); };
+                el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
+</body>
+</html>
