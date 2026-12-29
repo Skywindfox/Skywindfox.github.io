@@ -4,7 +4,14 @@ Skywind Fox 的个人主页与资源站，托管于 GitHub Pages。
 
 ## 在线访问
 
+### 常规页面
+
 访问 <https://skywindfox.github.io/> 即可。
+
+### Windows 11 Style Page (Working in progress)
+
+Visit <https://skywindfox.github.io/Win11Settings/> For Win11 Feature.
+Which , Fully build by Deepseek-V4.1-Flash.
 
 ## 本地预览
 
