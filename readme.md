@@ -2,6 +2,10 @@
 
 Skywind Fox 的个人主页与资源站，托管于 GitHub Pages。
 
+## 在线访问
+
+访问 <https://skywindfox.github.io/> 即可。
+
 ## 本地预览
 
 在仓库根目录执行：
