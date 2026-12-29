@@ -273,6 +273,7 @@ sudo vim /etc/hosts      # 修改系统 hosts 文件</code></pre>
                 <p>在 Ubuntu 及其它大多数 Linux 发行版中，默认的终端提示符长这样：</p>
                 <pre><code>user@hostname:~$</code></pre>
                 <p>这串字符由五个部分组成，下面逐一拆解：</p>
+                <div class="table-wrap">
                 <table>
                     <thead>
                         <tr><th>部分</th><th>含义</th><th>说明</th></tr>
@@ -286,6 +287,7 @@ sudo vim /etc/hosts      # 修改系统 hosts 文件</code></pre>
                         <tr><td><code>$</code></td><td>身份标识符</td><td>表示当前用户的权限等级。<code>$</code> 代表<strong>普通用户</strong>；若显示为 <code>#</code>，则表示当前为<strong>超级用户（root）</strong>，拥有全部系统权限。</td></tr>
                     </tbody>
                 </table>
+                </div>
                 <p><strong>小贴士</strong>：提示符的格式并非固定不变，可以通过修改 Shell 配置文件（如 <code>~/.bashrc</code>）自定义。但对于初学者，建议先熟悉默认样式，后续再探索个性化定制。</p>
 
                 <h5>如何理解提示符的变化？</h5>
@@ -380,6 +382,7 @@ echo $SHELL                   # 查看当前使用的 Shell 类型</code></pre>
                 <strong>功能</strong>：列出指定目录下的文件与子目录。若不指定路径，则列出当前目录。<br>
                 <strong>场景</strong>：这大概是你在终端中使用频率最高的命令——每次想“看看这里有什么”的时候，就是 <code>ls</code> 出场的时候。<br>
                 <strong>常用选项</strong>：</p>
+                <div class="table-wrap">
                 <table>
                     <thead><tr><th>选项</th><th>含义</th><th>说明</th></tr></thead>
                     <tbody>
@@ -389,6 +392,7 @@ echo $SHELL                   # 查看当前使用的 Shell 类型</code></pre>
                         <tr><td><code>-R</code></td><td>递归（recursive）</td><td>列出所有子目录的内容（输出量较大，慎用）。</td></tr>
                     </tbody>
                 </table>
+                </div>
                 <p><strong>示例</strong>：</p>
                 <pre><code>ls                # 最简用法，只显示名称
 ls -l             # 显示详细信息

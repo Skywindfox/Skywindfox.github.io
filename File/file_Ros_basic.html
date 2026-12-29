@@ -141,6 +141,7 @@
 
                 <h3>1.2 你必须记住的五个核心概念</h3>
                 <p>在正式动手之前，先了解这几个高频术语，后续实操中你会不断遇到它们：</p>
+                <div class="table-wrap">
                 <table>
                     <thead>
                         <tr><th>概念</th><th>说明</th><th>类比（便于理解）</th></tr>
@@ -153,6 +154,7 @@
                         <tr><td><strong>功能包（Package）</strong></td><td>ROS 2 代码的组织单元，包含节点源码、配置文件、消息定义等，一个工作空间可包含多个包。</td><td>一个项目文件夹，里面放着所有相关代码。</td></tr>
                     </tbody>
                 </table>
+                </div>
                 <blockquote>
                     <p><strong>与比赛的关联</strong>：在“目标射击”项目中，你可能需要摄像头节点发布图像话题，识别节点订阅话题并输出目标坐标，再通过服务触发发射指令；在“自主巡航”中，里程计节点发布位置话题，导航节点订阅并发布速度控制指令。理解这些概念后，你就能看懂整个系统的数据流向。</p>
                 </blockquote>
@@ -163,6 +165,7 @@
                 <h3>2.1 安装 VS Code 及必要扩展</h3>
                 <p>Visual Studio Code 是推荐的 ROS 代码编辑器，通过安装扩展可获得语法高亮、自动补全、调试和远程开发支持。</p>
                 <p><strong>必备扩展清单</strong>：</p>
+                <div class="table-wrap">
                 <table>
                     <thead>
                         <tr><th>扩展名称</th><th>发布者</th><th>用途</th></tr>
@@ -174,6 +177,7 @@
                         <tr><td><strong>ROS</strong></td><td>Microsoft</td><td>ROS 2 项目支持，提供 launch 文件高亮、节点启动、话题监控等集成功能。</td></tr>
                     </tbody>
                 </table>
+                </div>
                 <blockquote>
                     <p><strong>安装方法</strong>：在 VS Code 左侧扩展商店搜索上述名称，点击安装即可，无需额外配置。</p>
                     <p><strong>提示</strong>：ROS 扩展同时兼容 ROS 1 和 ROS 2，但项目配置时需手动选择 ROS 2 环境（通常自动识别）。</p>
