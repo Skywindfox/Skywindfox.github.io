@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>· Skywind Fox 的个人文档 ·</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="CSS/styles.css" />
+    <link rel="stylesheet" href="CSS/decor.css" />
+    <link rel="stylesheet" href="CSS/header.css" />
+    <link rel="stylesheet" href="CSS/docs.css" />
+</head>
+<body>
+    <!-- 背景光晕 + 漂浮粒子 + 点阵 -->
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+    <div class="glow glow-3" aria-hidden="true"></div>
+    <div class="bg-dots" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true">
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-gamepad"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-paw"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-music"></i>
+        <i class="fas fa-gamepad"></i>
+    </div>
+
+    <!-- 背景装饰 -->
+    <div class="decoration fox"><i class="fas fa-paw"></i></div>
+    <div class="decoration gamepad"><i class="fas fa-gamepad"></i></div>
+    <div class="decoration paw"><i class="fas fa-paw"></i></div>
+    <div class="decoration star"><i class="fas fa-star"></i></div>
+    <div class="decoration music"><i class="fas fa-music"></i></div>
+    <div class="decoration heart"><i class="fas fa-heart"></i></div>
+    <div class="decoration rocket"><i class="fas fa-rocket"></i></div>
+    <div class="decoration moon"><i class="fas fa-moon"></i></div>
+
+    <!-- 头部 -->
+    <header>
+        <div class="header-content">
+            <!-- 顶部导航 -->
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                    <a href="index.html#about"><i class="fas fa-user"></i> 关于我</a>
+                    <a href="docs.html"><i class="fas fa-book-open"></i> 个人文档</a>
+                    <a href="index.html#projects"><i class="fas fa-rocket"></i> 个人项目</a>
+                    <a href="index.html#external"><i class="fas fa-link"></i> 友情外链</a>
+                    <a href="index.html#inspiration"><i class="fas fa-lightbulb"></i> 想说的话</a>
+                </div>
+                <div class="header-actions">
+                    <a href="downloads.html" class="download-btn"><i class="fas fa-download"></i> 资源下载</a>
+                    <a href="ENpage/index_en.html" class="lang-btn" title="English Version / 英文版">
+                        <i class="fas fa-globe"></i> EN
+                    </a>
+                </div>
+            </nav>
+
+            <div class="logo-container">
+                <!-- 左侧：快捷入口 -->
+                <div class="header-side header-side-left">
+                    <div class="side-label"><i class="fas fa-paw"></i> 快捷入口</div>
+                    <div class="side-social">
+                        <a href="https://github.com/Skywindfox" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://space.bilibili.com/255241531?spm_id_from=333.1007.0.0" title="Bilibili"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://steamcommunity.com/profiles/76561198362906353/" title="Steam"><i class="fab fa-steam"></i></a>
+                        <a href="https://www.youtube.com/@skywind_fox4153" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- 中间：Logo + 标题 -->
+                <div class="logo-main">
+                    <div class="logo">
+                        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Fox Avatar" />
+                    </div>
+                    <div class="title-container">
+                        <h1>Skywind Fox · 个人文档</h1>
+                        <div class="title-tags">
+                            <span class="tag-chip"><i class="fas fa-graduation-cap"></i> 教程文档</span>
+                            <span class="tag-chip"><i class="fas fa-pen-nib"></i> 杂谈随笔</span>
+                            <span class="tag-chip"><i class="fas fa-magnifying-glass"></i> 快速定位</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：北京时间 -->
+                <div class="header-side header-side-right">
+                    <div class="side-label"><i class="fas fa-clock"></i> 北京时间</div>
+                    <div class="side-clock" id="side-clock">--:--:--</div>
+                    <div class="side-note">GMT+8 · 白狐时间</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体 -->
+    <div class="container">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 返回主页
+        </a>
+
+        <!-- 个人文档索引 -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> 个人文档<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+
+            <div class="docs-toolbar">
+                <label class="docs-search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="search" id="docs-search" placeholder="搜索标题、简介或关键词…" aria-label="搜索文档" autocomplete="off" />
+                </label>
+            </div>
+            <p class="docs-summary" id="docs-summary" aria-live="polite">共 3 篇文档</p>
+
+            <!-- 教程文档 -->
+            <div class="docs-group" id="docs-group-tutorial">
+                <h3 class="docs-group-title">
+                    <i class="fas fa-graduation-cap"></i> 教程文档
+                    <span class="docs-group-count" data-group-count>2 篇</span>
+                </h3>
+                <div class="doc-grid" id="docs-grid-tutorial">
+
+                    <!-- Linux 基础教程 -->
+                    <a href="File/file_Linux_basic.html" class="doc-card doc-item" data-category="tutorial" data-keywords="linux ubuntu bash shell terminal command 命令行 终端 教程 入门 ros 环境">
+                        <div class="doc-icon"><i class="fas fa-terminal"></i></div>
+                        <h4>Linux 基础教程</h4>
+                        <p>Ubuntu 系统入门、命令行基础与 ROS 环境准备</p>
+                        <div class="doc-keywords">
+                            <span>Ubuntu</span>
+                            <span>命令行</span>
+                            <span>ROS 环境</span>
+                        </div>
+                        <span class="doc-open">查看文档 <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <!-- ROS 2 快速上手 -->
+                    <a href="File/file_Ros_basic.html" class="doc-card doc-item" data-category="tutorial" data-keywords="ros2 ros 2 humble 机器人 竞赛 目标射击 自主巡航 教程 入门">
+                        <div class="doc-icon"><i class="fas fa-robot"></i></div>
+                        <h4>ROS 2 快速上手</h4>
+                        <p>基于 ROS 2 Humble 的比赛教程，覆盖目标射击与自主巡航基础</p>
+                        <div class="doc-keywords">
+                            <span>ROS 2 Humble</span>
+                            <span>竞赛教程</span>
+                            <span>自主巡航</span>
+                        </div>
+                        <span class="doc-open">查看文档 <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- 杂谈文档 -->
+            <div class="docs-group" id="docs-group-essay">
+                <h3 class="docs-group-title">
+                    <i class="fas fa-pen-nib"></i> 杂谈文档
+                    <span class="docs-group-count" data-group-count>1 篇</span>
+                </h3>
+                <div class="doc-grid" id="docs-grid-essay">
+
+                    <!-- 杂谈：Ai泛滥的最终路线就是同化互联网的一切 -->
+                    <a href="File/file_ai_flood.html" class="doc-card doc-item" data-category="essay" data-date="2026-12-25" data-keywords="ai 人工智能 泛滥 同化 互联网 模型崩溃 杂谈 随笔 markdown 2026-12-25">
+                        <span class="doc-date"><i class="far fa-calendar"></i> 发布于 2026-12-25</span>
+                        <div class="doc-icon"><i class="fas fa-pen-nib"></i></div>
+                        <h4>Ai泛滥的最终路线</h4>
+                        <p>同化互联网的一切 · 关于 AI 内容泛滥与模型崩溃的杂谈</p>
+                        <div class="doc-keywords">
+                            <span>AI</span>
+                            <span>模型崩溃</span>
+                            <span>杂谈</span>
+                        </div>
+                        <span class="doc-open">查看文档 <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                </div>
+            </div>
+
+            <p class="docs-empty" id="docs-empty" hidden>没有找到匹配的文档，换个关键词试试吧~</p>
+        </section>
+
+        <!-- 索引说明 -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> 索引说明<i class="fas fa-paw title-paw" aria-hidden="true"></i></h2>
+            <div class="about-content">
+                <p class="notice-text">索引分为「教程文档」与「杂谈文档」两块；杂谈会记录发布日期，方便按时间回看。</p>
+                <p class="notice-text">搜索会匹配标题、简介、关键词与杂谈的发布日期。</p>
+                <p class="notice-text">文档文件统一放在 <strong>File/</strong> 目录下，新增文档时只需在索引页添加一张卡片。</p>
+                <div class="quote">"找文档这件事，也可以很轻松~"</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 爪印分隔线 -->
+    <div class="paw-divider" aria-hidden="true"><span></span><i class="fas fa-paw"></i><span></span></div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><i class="fas fa-paw"></i></div>
+            <h3>Skywind Fox 的个人空间</h3>
+            <div class="footer-links">
+                <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a href="downloads.html"><i class="fas fa-download"></i> 资源下载</a>
+                <a href="docs.html"><i class="fas fa-book-open"></i> 个人文档</a>
+                <a href="index.html#projects"><i class="fas fa-code"></i> 开发项目</a>
+            </div>
+            <div class="copyright">
+                · © 2026 Skywind Fox | 玩家 | 开发者 | 白狐 | 翻译者 ·
+            </div>
+        </div>
+    </footer>
+
+    <!-- 滚动进度条 + 回到顶部 -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <button id="back-to-top" aria-label="回到顶部" title="回到顶部"><i class="fas fa-paw"></i></button>
+
+    <!-- 鼠标跟随 -->
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"><i class="fas fa-paw"></i></div>
+
+    <script src="decor.js"></script>
+
+    <!-- 文档搜索 -->
+    <script>
+        (function () {
+            var items = Array.prototype.slice.call(document.querySelectorAll('.doc-item'));
+            var groups = Array.prototype.slice.call(document.querySelectorAll('.docs-group'));
+            var search = document.getElementById('docs-search');
+            var summary = document.getElementById('docs-summary');
+            var empty = document.getElementById('docs-empty');
+
+            function normalize(text) {
+                return (text || '').toLowerCase().trim();
+            }
+
+            function applyFilter() {
+                var query = normalize(search.value);
+                var visible = 0;
+
+                items.forEach(function (item) {
+                    var haystack = normalize(item.dataset.keywords + ' ' + item.textContent);
+                    var show = !query || haystack.indexOf(query) !== -1;
+
+                    item.hidden = !show;
+                    if (show) visible += 1;
+                });
+
+                groups.forEach(function (group) {
+                    var groupVisible = group.querySelectorAll('.doc-item:not([hidden])').length;
+                    var count = group.querySelector('[data-group-count]');
+                    if (count) count.textContent = groupVisible + ' 篇';
+                    group.hidden = groupVisible === 0;
+                });
+
+                summary.textContent = '共 ' + visible + ' 篇文档';
+                empty.hidden = visible !== 0;
+            }
+
+            search.addEventListener('input', applyFilter);
+            applyFilter();
+        })();
+    </script>
+
+    <!-- 头部时钟 -->
+    <script>
+        (function () {
+            function tick() {
+                var el = document.getElementById('side-clock');
+                if (!el) return;
+                var d = new Date();
+                var p = function (n) { return String(n).padStart(2, '0'); };
+                el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
+</body>
+</html>

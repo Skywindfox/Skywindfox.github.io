@@ -1,0 +1,212 @@
+/* ========== 个人文档索引页 ========== */
+
+/* 主页 / 英文页的文档入口条 */
+.docs-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    margin-top: 10px;
+    background: rgba(124, 110, 219, 0.06);
+    border: 1px dashed var(--primary-light);
+    border-radius: var(--border-radius);
+}
+
+.docs-entry p {
+    flex: 1 1 260px;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-color);
+}
+
+.docs-entry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(124, 110, 219, 0.2);
+    transition: var(--transition);
+}
+
+.docs-entry-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(124, 110, 219, 0.3);
+}
+
+/* 搜索栏 + 分类筛选 */
+.docs-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 10px;
+}
+
+.docs-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 300px;
+}
+
+.docs-search i {
+    position: absolute;
+    left: 16px;
+    color: var(--primary);
+    pointer-events: none;
+}
+
+.docs-search input {
+    width: 100%;
+    padding: 12px 18px 12px 44px;
+    border-radius: 50px;
+    border: 1px solid rgba(124, 110, 219, 0.25);
+    background: white;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    outline: none;
+    transition: var(--transition);
+}
+
+.docs-search input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(124, 110, 219, 0.12);
+}
+
+.docs-search input::placeholder {
+    color: #a0a0b8;
+}
+
+.docs-summary {
+    margin: 4px 0 14px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.75;
+}
+
+/* 文档分组 */
+.docs-group {
+    margin-top: 26px;
+}
+
+.docs-summary + .docs-group {
+    margin-top: 6px;
+}
+
+.docs-group[hidden] {
+    display: none;
+}
+
+.docs-group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding-left: 12px;
+    border-left: 4px solid var(--secondary);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+.docs-group-title i {
+    font-size: 1rem;
+    color: var(--secondary);
+}
+
+.docs-group-count {
+    margin-left: auto;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: rgba(124, 110, 219, 0.08);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* 文档卡片补充信息 */
+.doc-item[hidden] {
+    display: none;
+}
+
+.doc-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: rgba(255, 158, 158, 0.18);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #c96f6f;
+}
+
+.doc-date i {
+    font-size: 0.75rem;
+}
+
+.doc-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.doc-keywords span {
+    padding: 3px 9px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    color: var(--primary);
+    background: rgba(124, 110, 219, 0.08);
+}
+
+.doc-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    opacity: 0.75;
+    transition: var(--transition);
+}
+
+.doc-item:hover .doc-open {
+    opacity: 1;
+    transform: translateX(3px);
+}
+
+.docs-empty {
+    padding: 30px 10px;
+    text-align: center;
+    color: var(--text-color);
+    opacity: 0.75;
+}
+
+@media (max-width: 640px) {
+    .docs-entry {
+        align-items: flex-start;
+    }
+
+    .docs-toolbar {
+        align-items: stretch;
+    }
+
+    .docs-search {
+        flex-basis: 100%;
+    }
+}

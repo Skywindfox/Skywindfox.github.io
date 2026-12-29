@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="lavender">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Skywind Fox 的个人空间：项目、文档、友情外链和一些想说的话。" />
+    <meta name="theme-color" content="#7c6edb" />
+    <title>关于我 · Skywind Fox</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+        (function () {
+            try {
+                var prefs = JSON.parse(localStorage.getItem('skywind-space-ui-v2') || '{}');
+                var root = document.documentElement;
+                if (prefs.theme === 'light' || prefs.theme === 'dark') root.dataset.theme = prefs.theme;
+                if (prefs.accent) root.dataset.accent = prefs.accent;
+                if (prefs.toggles && prefs.toggles.transparency === false) root.dataset.transparency = 'off';
+                if (prefs.toggles && prefs.toggles.animations === false) root.dataset.motion = 'off';
+            } catch (e) { /* 忽略无法读取的本地设置 */ }
+        })();
+    </script>
+</head>
+<body>
+    <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.4 16.4 4.6 4.6"/></symbol>
+        <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+        <symbol id="i-maximize" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></symbol>
+        <symbol id="i-restore" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="10.5" height="10.5" rx="1.5"/><path d="M15.5 8.5v-3a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 10.5V17M12 7.2h.01"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4.5 20h15"/></symbol>
+        <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+        <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.3" rx="4.3" ry="3.3"/><ellipse cx="6.2" cy="9.7" rx="1.8" ry="2.3"/><ellipse cx="10" cy="6.8" rx="1.8" ry="2.4"/><ellipse cx="14" cy="6.8" rx="1.8" ry="2.4"/><ellipse cx="17.8" cy="9.7" rx="1.8" ry="2.3"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5h5.5a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 0-2.5-2.5H4zM20 4.5h-5.5A2.5 2.5 0 0 0 12 7v13a2.5 2.5 0 0 1 2.5-2.5H20z"/></symbol>
+        <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+        <symbol id="i-speech" viewBox="0 0 24 24"><path d="M4 11.5a8 8 0 0 1 16 0v5.2a2.3 2.3 0 0 1-2.3 2.3H12"/><path d="M8 12v3M12 9.5v8M16 11v3.5"/></symbol>
+        <symbol id="i-brush" viewBox="0 0 24 24"><path d="m4 20 4.6-1 9-9a2.1 2.1 0 0 0-3-3l-9 9zM13.5 7.5l3 3M4.5 20l.9-4.2"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m7.5 9.5 3 2.5-3 2.5M13 14.5h3.5"/></symbol>
+        <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9.5 16h5"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/></symbol>
+        <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.5 8h9a5 5 0 0 1 4.3 7.5l-1.2 2a2.2 2.2 0 0 1-3.4.5l-2.2-2.5h-4l-2.2 2.5a2.2 2.2 0 0 1-3.4-.5l-1.2-2A5 5 0 0 1 7.5 8Z"/><path d="M7.5 11v3M6 12.5h3M15.7 11.7h.01M18 13.6h.01"/></symbol>
+        <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.2" height="7" rx="2"/><rect x="16.8" y="13.5" width="4.2" height="7" rx="2"/></symbol>
+        <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9.5h11v4.8a4.8 4.8 0 0 1-4.8 4.8H9.3a4.8 4.8 0 0 1-4.8-4.8z"/><path d="M15.5 10.5h1.8a2.4 2.4 0 0 1 0 4.8h-1.8M7.5 3.5c0 1-1 1.1-1 2M11 3.5c0 1-1 1.1-1 2"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7v5.3l3.4 2"/></symbol>
+        <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M2.5 19h19l-1.4-2.5H3.9z"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7 6.8h.01M7 16.8h.01M11 6.8h6M11 16.8h6"/></symbol>
+        <symbol id="i-calculator" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M8 6.5h8M7.5 10.5h.01M10.5 10.5h.01M13.5 10.5h.01M16.5 10.5h.01M7.5 13.5h.01M10.5 13.5h.01M13.5 13.5h.01M16.5 13.5h.01M7.5 16.5h.01M10.5 16.5h.01M13.5 16.5h.01M16.5 16.5h.01"/></symbol>
+        <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4.2v5.2h-5.2"/></symbol>
+    </svg>
+
+    <div class="wallpaper" aria-hidden="true">
+        <div class="wallpaper-bloom"></div>
+        <div class="wallpaper-grain"></div>
+    </div>
+
+    <div class="window" id="settingsWindow" role="application" aria-label="Skywind Fox 的个人空间">
+        <header class="titlebar" id="titlebar">
+            <div class="titlebar-start">
+                <button class="chrome-btn menu-btn" id="menuBtn" type="button" aria-label="打开导航" aria-expanded="false">
+                    <svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg>
+                </button>
+                <button class="chrome-btn back-btn" id="backBtn" type="button" aria-label="后退" disabled>
+                    <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                </button>
+                <div class="app-id">
+                    <span class="app-icon"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+                    <span>天风狐 · 设置</span>
+                </div>
+            </div>
+
+            <div class="search" id="searchWrap">
+                <svg class="search-ico ico" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input id="searchInput" type="search" placeholder="搜索这个空间" autocomplete="off" spellcheck="false"
+                       aria-label="搜索这个空间" role="combobox" aria-autocomplete="list"
+                       aria-expanded="false" aria-controls="searchResults" />
+                <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索" hidden>
+                    <svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+                <div class="search-results" id="searchResults" role="listbox" aria-label="搜索结果" hidden></div>
+            </div>
+
+            <div class="window-controls">
+                <button class="win-btn" id="minBtn" type="button" aria-label="最小化" title="最小化">
+                    <svg class="ico" aria-hidden="true"><use href="#i-minimize"></use></svg>
+                </button>
+                <button class="win-btn" id="maxBtn" type="button" aria-label="最大化" title="最大化">
+                    <svg class="ico maximize-icon" aria-hidden="true"><use href="#i-maximize"></use></svg>
+                    <svg class="ico restore-icon" aria-hidden="true"><use href="#i-restore"></use></svg>
+                </button>
+                <button class="win-btn close-btn" id="closeBtn" type="button" aria-label="关闭" title="关闭">
+                    <svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="window-body">
+            <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+            <aside class="sidebar" id="sidebar">
+                <button class="account-card" type="button" data-page="about">
+                    <span class="avatar">
+                        <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="" onerror="this.remove()" />
+                        <span aria-hidden="true">狐</span>
+                    </span>
+                    <span class="account-copy">
+                        <span class="account-name">Skywind Fox</span>
+                        <span class="account-sub">Fedora Workstation 45</span>
+                    </span>
+                    <svg class="ico account-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </button>
+
+                <nav class="nav" aria-label="个人空间导航">
+                    <button class="nav-item is-active" type="button" data-page="about" aria-current="page">
+                        <svg class="ico" aria-hidden="true"><use href="#i-person"></use></svg><span>关于我</span>
+                    </button>
+                    <button class="nav-item" type="button" data-page="docs">
+                        <svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg><span>文档与外链</span>
+                    </button>
+                    <button class="nav-item" type="button" data-page="resources">
+                        <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg><span>资源下载</span>
+                    </button>
+                    <button class="nav-item" type="button" data-page="projects">
+                        <svg class="ico" aria-hidden="true"><use href="#i-apps"></use></svg><span>项目</span>
+                    </button>
+                    <button class="nav-item" type="button" data-page="tools">
+                        <svg class="ico" aria-hidden="true"><use href="#i-calculator"></use></svg><span>工具</span>
+                    </button>
+                    <button class="nav-item" type="button" data-page="thoughts">
+                        <svg class="ico" aria-hidden="true"><use href="#i-speech"></use></svg><span>想说的话</span>
+                    </button>
+                    <button class="nav-item" type="button" data-page="appearance">
+                        <svg class="ico" aria-hidden="true"><use href="#i-brush"></use></svg><span>外观</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-foot">
+                    <span>Fedora Workstation 45</span>
+                    <span>KitsuneOS · 联合开发中</span>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="content-scroll" id="contentScroll">
+
+                    <!-- ==================== 关于我 ==================== -->
+                    <div class="page is-active" id="page-about" data-page="about" data-title="关于我" data-icon="i-person">
+                        <div class="page-head">
+                            <h1>关于我</h1>
+                            <p>天风家的小白狐 · 玩家 / 开发者 / 翻译者</p>
+                        </div>
+
+                        <section class="hero profile-hero">
+                            <span class="avatar avatar-lg">
+                                <img src="https://avatars.githubusercontent.com/u/203219103?v=4" alt="Skywind Fox 的头像" onerror="this.remove()" />
+                                <span aria-hidden="true">狐</span>
+                            </span>
+                            <div class="hero-body">
+                                <div class="hero-title-row">
+                                    <h2>Skywind Fox</h2>
+                                    <span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg>天风狐</span>
+                                </div>
+                                <p class="handle">@Skywind_Fox · 白羽白尾的小白狐</p>
+                                <p class="intro">喜欢做游戏、写谱、翻译，也喜欢折腾 Linux。这里放我的项目、文档和一些奇怪的想法。</p>
+                            </div>
+                            <div class="hero-actions">
+                                <a class="btn" href="#resources">
+                                    <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>资源下载
+                                </a>
+                            </div>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">设备与系统</h2>
+                            <div class="card rows">
+                                <div class="row">
+                                    <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-laptop"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">主力机</span>
+                                        <span class="row-desc">Fedora Workstation 45 · 本页面以它为准</span>
+                                    </span>
+                                    <span class="pill pill-accent">当前设备</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon tile tile-neutral"><svg class="ico" aria-hidden="true"><use href="#i-monitor"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">个人笔电</span>
+                                        <span class="row-desc">Windows 11 26H2</span>
+                                    </span>
+                                    <span class="row-trail">移动使用</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon tile tile-teal"><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">个人云服务器 01</span>
+                                        <span class="row-desc">Arch Linux</span>
+                                    </span>
+                                    <span class="row-trail">Arch</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon tile tile-green"><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">个人云服务器 02</span>
+                                        <span class="row-desc">Debian 13</span>
+                                    </span>
+                                    <span class="row-trail">Debian</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">KitsuneOS</span>
+                                        <span class="row-desc">和朋友联合开发的 Linux 发行版 · 紫色主题</span>
+                                    </span>
+                                    <span class="status-badge status-accent">未公开</span>
+                                </div>
+                            </div>
+                            <p class="note">
+                                <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>
+                                GitHub 上的同名 KitsuneOS 项目与我们无关；界面以 Fedora Workstation 45 为设计基准。
+                            </p>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">关键词</h2>
+                            <div class="card rows">
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">玩家</span><span class="row-desc">游戏、音游，偶尔整活</span></span>
+                                    <span class="row-trail">日常</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">Java 开发者</span><span class="row-desc">LibGDX、弹幕 STG、小游戏</span></span>
+                                    <span class="row-trail">开发</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-apps"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">Minecraft 地图设计</span><span class="row-desc">命令方块、资源包、剧情</span></span>
+                                    <span class="row-trail">创作</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-headphones"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">音游谱师</span><span class="row-desc">写谱、听 BGM、找灵感</span></span>
+                                    <span class="row-trail">爱好</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">翻译协助</span><span class="row-desc">Nyarch App 与 Wiki 本地化</span></span>
+                                    <span class="row-trail">开源</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-brush"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">流水灯工程师</span><span class="row-desc">点灯，然后让它闪起来</span></span>
+                                    <span class="row-trail">整活</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">入口</h2>
+                            <div class="card rows">
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">近期状态</span><span class="row-desc">期末复习ing~</span></span>
+                                    <span class="row-trail">慢慢来</span>
+                                </div>
+                                <a class="row" href="#projects">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-apps"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">项目</span><span class="row-desc">看看正在做的、做完了的和烂尾的</span></span>
+                                    <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                                <a class="row" href="#thoughts">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-speech"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">想说的话</span><span class="row-desc">灵感、热爱，还有一些奇怪的脑洞</span></span>
+                                    <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                                <a class="row" href="#resources">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">资源下载</span><span class="row-desc">查看整合进来的资源列表</span></span>
+                                    <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                            </div>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">找到我</h2>
+                            <div class="card rows">
+                                <a class="row" href="https://github.com/Skywindfox" target="_blank" rel="noopener">
+                                    <span class="row-icon row-icon--external"><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">GitHub</span><span class="row-desc">Skywindfox</span></span>
+                                    <span class="row-trail">外部</span>
+                                    <svg class="ico chevron chevron--external" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                                <a class="row" href="https://space.bilibili.com/255241531" target="_blank" rel="noopener">
+                                    <span class="row-icon row-icon--external"><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">Bilibili</span><span class="row-desc">255241531</span></span>
+                                    <span class="row-trail">外部</span>
+                                    <svg class="ico chevron chevron--external" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                                <a class="row" href="https://steamcommunity.com/profiles/76561198362906353/" target="_blank" rel="noopener">
+                                    <span class="row-icon row-icon--external"><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">Steam</span><span class="row-desc">76561198362906353</span></span>
+                                    <span class="row-trail">外部</span>
+                                    <svg class="ico chevron chevron--external" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                                <a class="row" href="https://www.youtube.com/@skywind_fox4153" target="_blank" rel="noopener">
+                                    <span class="row-icon row-icon--external"><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">YouTube</span><span class="row-desc">@skywind_fox4153</span></span>
+                                    <span class="row-trail">外部</span>
+                                    <svg class="ico chevron chevron--external" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- ==================== 文档与外链 ==================== -->
+                    <div class="page" id="page-docs" data-page="docs" data-title="文档与外链" data-icon="i-book">
+                        <div class="page-head">
+                            <h1>文档与外链</h1>
+                            <p>教程、资源和一些外部的小玩意</p>
+                        </div>
+
+                        <section class="hero">
+                            <div class="hero-icon"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg></div>
+                            <div class="hero-body">
+                                <h2>笔记和外部链接</h2>
+                                <p>自己的文档放这里，别人的作品用橙黄色标出来。</p>
+                            </div>
+                            <span class="pill pill-accent">持续更新</span>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">文档库</h2>
+                            <div class="card">
+                                <div class="toolbar-row">
+                                    <div class="row-text">
+                                        <span class="row-title">已收录 2 篇教程</span>
+                                        <span class="row-desc">另有 1 份旧版存档</span>
+                                    </div>
+                                    <span class="select-wrap">
+                                        <select id="docFilter" aria-label="筛选文档">
+                                            <option value="all">全部文档</option>
+                                            <option value="linux">Linux</option>
+                                            <option value="ros">ROS 2</option>
+                                            <option value="archive">存档</option>
+                                        </select>
+                                        <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                                    </span>
+                                </div>
+                                <div class="rows" id="docRows">
+                                    <a class="row" href="../File/file_Linux_basic.html" data-doc-kind="linux">
+                                        <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">Linux 基础教程</span>
+                                            <span class="row-desc">Ubuntu 入门、命令行与 ROS 环境准备</span>
+                                        </span>
+                                        <span class="row-trail">教程</span>
+                                        <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                    </a>
+                                    <a class="row" href="../File/file_Ros_basic.html" data-doc-kind="ros">
+                                        <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-robot"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">ROS 2 快速上手</span>
+                                            <span class="row-desc">Humble 比赛教程：目标射击与自主巡航</span>
+                                        </span>
+                                        <span class="row-trail">ROS 2</span>
+                                        <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                    </a>
+                                    <div class="row is-disabled" data-doc-kind="archive">
+                                        <span class="row-icon tile tile-neutral"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">ROS 旧版综合教程</span>
+                                            <span class="row-desc">内容已拆分重写，留作存档</span>
+                                        </span>
+                                        <span class="status-badge">存档</span>
+                                    </div>
+                                </div>
+                                <p class="empty" id="docEmpty" hidden>这个分类下暂时没有文档。</p>
+                            </div>
+                            <p class="note">
+                                <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>
+                                文档还在持续整理，旧版 ROS 教程仅作存档保留。
+                            </p>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">资源与入口</h2>
+                            <div class="card rows">
+                                <a class="row" href="#resources">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">资源下载</span><span class="row-desc">查看整合进来的资源列表</span></span>
+                                    <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                                <a class="row" href="#projects">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-apps"></use></svg></span>
+                                    <span class="row-text"><span class="row-title">项目与协作</span><span class="row-desc">看看个人项目和参与过的开源项目</span></span>
+                                    <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                            </div>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title group-title--external">
+                                友情外链
+                                <span class="status-badge status-external">外部内容</span>
+                            </h2>
+                            <div class="card external-panel">
+                                <div class="row">
+                                    <span class="row-icon tile tile-external"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">简单的手游抽卡计算器</span>
+                                        <span class="row-desc">支持原神与崩坏：星穹铁道</span>
+                                    </span>
+                                    <span class="status-badge status-external">外部项目</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a class="btn external" href="../OuterLink/Calculator.html">
+                                        原始页面
+                                        <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>
+                                    </a>
+                                    <a class="btn external-outline" href="../OuterLink/Calculator_fixed.html">
+                                        本站移植版
+                                        <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>
+                                    </a>
+                                </div>
+                                <div class="rows">
+                                    <div class="row">
+                                        <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-person"></use></svg></span>
+                                        <span class="row-text"><span class="row-title">项目作者</span><span class="row-desc">花瓷树 &amp; Deepseek V3</span></span>
+                                    </div>
+                                    <div class="row">
+                                        <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+                                        <span class="row-text"><span class="row-title">本站移植</span><span class="row-desc">天风家的小白狐@Skywind_Fox</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="note note--external">
+                                <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>
+                                橙黄色只用于其他人的作品和外部链接，和自己的内容区分开。
+                            </p>
+                        </section>
+                    </div>
+
+                    <!-- ==================== 资源下载 ==================== -->
+                    <div class="page" id="page-resources" data-page="resources" data-title="资源下载" data-icon="i-download">
+                        <div class="page-head">
+                            <h1>资源下载</h1>
+                            <p>游戏素材、开发工具和小地图</p>
+                        </div>
+
+                        <section class="hero">
+                            <div class="hero-icon"><svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg></div>
+                            <div class="hero-body">
+                                <h2>免费资源</h2>
+                                <p>可用于个人项目和非商业用途；商业使用请先联系授权。</p>
+                            </div>
+                            <span class="pill pill-accent">更新于 2026.8.7</span>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">资源列表</h2>
+                            <div class="card">
+                                <div class="toolbar-row">
+                                    <div class="row-text">
+                                        <span class="row-title">3 份资源</span>
+                                        <span class="row-desc">友情下载托管上限 100 MiB</span>
+                                    </div>
+                                    <span class="status-badge status-stopped">链接均已失效</span>
+                                </div>
+                                <div class="rows">
+                                    <div class="row">
+                                        <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">DreamAchieve 开发套件</span>
+                                            <span class="row-desc">源代码、资源文件与开发文档 · DEV 1.2.0 · 219.2 MB</span>
+                                        </span>
+                                        <span class="status-badge status-stopped">已停更</span>
+                                    </div>
+                                    <div class="row">
+                                        <span class="row-icon tile tile-neutral"><svg class="ico" aria-hidden="true"><use href="#i-apps"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">DreamAchieve 素材包</span>
+                                            <span class="row-desc">200+ 像素 UI、角色素材与场景物件 · 56 MB</span>
+                                        </span>
+                                        <span class="status-badge status-stopped">已失效</span>
+                                    </div>
+                                    <div class="row">
+                                        <span class="row-icon tile tile-neutral"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">Minecraft CTM 冒险地图</span>
+                                            <span class="row-desc">DEV 0.1.0 · 目前由 @After_Red 接手制作 · 78 MB</span>
+                                        </span>
+                                        <span class="status-badge status-stopped">已失效</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="note">
+                                <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>
+                                下载链接目前都不可用，先作为资源存档展示；原下载页没有被修改。
+                            </p>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">下载说明</h2>
+                            <div class="card rows">
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">使用许可</span>
+                                        <span class="row-desc">所有资源免费用于个人项目和非商业用途</span>
+                                    </span>
+                                </div>
+                                <a class="row" href="mailto:Skywind_fox@foxmail.com">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-person"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">商业授权</span>
+                                        <span class="row-desc">Skywind_fox@foxmail.com</span>
+                                    </span>
+                                    <span class="row-trail">写邮件</span>
+                                    <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                </a>
+                                <div class="row">
+                                    <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">友情下载</span>
+                                        <span class="row-desc">整合资源下载区域仅提供 100 MiB 文件托管大小，不保证时效性</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- ==================== 项目 ==================== -->
+                    <div class="page" id="page-projects" data-page="projects" data-title="项目" data-icon="i-apps">
+                        <div class="page-head">
+                            <h1>项目</h1>
+                            <p>自己的坑，以及参与过的协作</p>
+                        </div>
+
+                        <section class="hero">
+                            <div class="hero-icon"><svg class="ico" aria-hidden="true"><use href="#i-apps"></use></svg></div>
+                            <div class="hero-body">
+                                <h2>把想法慢慢做出来</h2>
+                                <p>有些在运行，有些烂尾了，有些还在计划和协作中。</p>
+                            </div>
+                            <span class="pill pill-accent">5 个项目</span>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">个人项目</h2>
+                            <div class="card expander-list">
+                                <details class="expander" open>
+                                    <summary class="row expander-toggle">
+                                        <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">枫白狐AI</span>
+                                            <span class="row-desc">专属 AI 助理 · OpenClaw + DeepSeek</span>
+                                        </span>
+                                        <span class="status-badge status-ok">正常运行</span>
+                                        <svg class="ico chevron expander-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                    </summary>
+                                    <div class="expander-body">
+                                        <p>白狐大人的专属 AI 助理，会查资料、设提醒、陪聊，偶尔还会傲娇。</p>
+                                        <dl class="meta">
+                                            <dt>诞生</dt><dd>2026-08-05</dd>
+                                            <dt>技术栈</dt><dd>OpenClaw 智能体平台 · DeepSeek 大模型 · Node.js</dd>
+                                        </dl>
+                                        <div class="tags">
+                                            <span class="tag">AI 助理</span><span class="tag">狐族担当</span><span class="tag">在线营业中</span>
+                                        </div>
+                                        <p class="credit">本词条由枫白狐大人本人亲自编写~</p>
+                                    </div>
+                                </details>
+
+                                <details class="expander">
+                                    <summary class="row expander-toggle">
+                                        <span class="row-icon tile tile-neutral"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">DreamAchieve</span>
+                                            <span class="row-desc">LibGDX 弹幕 STG · Dev 1.1.0</span>
+                                        </span>
+                                        <span class="status-badge status-stopped">烂尾中</span>
+                                        <svg class="ico chevron expander-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                    </summary>
+                                    <div class="expander-body">
+                                        <p>超多弹幕加视觉特效的原创 STG，重构失败后暂时搁置。</p>
+                                        <dl class="meta">
+                                            <dt>版本</dt><dd>Dev 1.1.0</dd>
+                                            <dt>技术栈</dt><dd>Java, LibGDX, Box2D, 粒子系统</dd>
+                                        </dl>
+                                        <div class="tags">
+                                            <span class="tag">LibGDX</span><span class="tag">STG</span><span class="tag">Java Game</span>
+                                        </div>
+                                    </div>
+                                </details>
+
+                                <details class="expander">
+                                    <summary class="row expander-toggle">
+                                        <span class="row-icon tile tile-neutral"><svg class="ico" aria-hidden="true"><use href="#i-apps"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">Minecraft 地图创作</span>
+                                            <span class="row-desc">命令方块 + 资源包 · 计划中</span>
+                                        </span>
+                                        <span class="status-badge status-accent">计划中</span>
+                                        <svg class="ico chevron expander-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                    </summary>
+                                    <div class="expander-body">
+                                        <p>含有原创剧情和机制设计的地图，目前还在构思。</p>
+                                        <dl class="meta">
+                                            <dt>状态</dt><dd>计划中</dd>
+                                            <dt>内容</dt><dd>原创剧情，自定义机制，视觉特效</dd>
+                                        </dl>
+                                        <div class="tags">
+                                            <span class="tag">Minecraft</span><span class="tag">地图设计</span><span class="tag">命令方块</span>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">参与项目</h2>
+                            <div class="card expander-list">
+                                <details class="expander">
+                                    <summary class="row expander-toggle">
+                                        <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">Nyarch Linux</span>
+                                            <span class="row-desc">开源协作 · Nyarch App 与 Wiki 本地化</span>
+                                        </span>
+                                        <span class="status-badge status-ok">参与中</span>
+                                        <svg class="ico chevron expander-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                    </summary>
+                                    <div class="expander-body">
+                                        <p>参与部分开发协力，并负责 Nyarch App 和 Nyarch Wiki 的中文本地化。</p>
+                                        <dl class="meta">
+                                            <dt>参与内容</dt><dd>开发协力 · 本地化</dd>
+                                            <dt>本地化对象</dt><dd>Nyarch App / Nyarch Wiki</dd>
+                                        </dl>
+                                        <div class="tags">
+                                            <span class="tag">开源</span><span class="tag">本地化</span><span class="tag">Arch Linux</span>
+                                        </div>
+                                        <div class="actions">
+                                            <a class="btn external-outline" href="https://wiki.nyarchlinux.moe/zh/" target="_blank" rel="noopener">
+                                                打开 Nyarch Wiki
+                                                <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </details>
+
+                                <details class="expander">
+                                    <summary class="row expander-toggle">
+                                        <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+                                        <span class="row-text">
+                                            <span class="row-title">KitsuneOS</span>
+                                            <span class="row-desc">联合开发 · Linux 发行版 · 紫色主题</span>
+                                        </span>
+                                        <span class="status-badge status-accent">开发中</span>
+                                        <svg class="ico chevron expander-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                                    </summary>
+                                    <div class="expander-body">
+                                        <p>和朋友一起做的系统项目，目前还在早期阶段，尚未在 GitHub 公开。</p>
+                                        <dl class="meta">
+                                            <dt>项目状态</dt><dd>联合开发中 · 未公开</dd>
+                                            <dt>仓库</dt><dd>GitHub 暂未公开</dd>
+                                        </dl>
+                                        <p class="note note--inline">
+                                            <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>
+                                            GitHub 上的同名项目与我们无关，请不要混淆。
+                                        </p>
+                                    </div>
+                                </details>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- ==================== 工具 ==================== -->
+                    <div class="page" id="page-tools" data-page="tools" data-title="工具" data-icon="i-calculator">
+                        <div class="page-head">
+                            <h1>工具</h1>
+                            <p>把一些现成的小工具直接塞进设置窗口</p>
+                        </div>
+
+                        <section class="hero">
+                            <div class="hero-icon"><svg class="ico" aria-hidden="true"><use href="#i-calculator"></use></svg></div>
+                            <div class="hero-body">
+                                <h2>抽卡计算器</h2>
+                                <p>支持原神与崩坏：星穹铁道，提供原版和本站移植版。</p>
+                            </div>
+                            <span class="pill pill-accent">内嵌页面</span>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">计算器</h2>
+                            <div class="card tool-panel">
+                                <div class="tool-bar">
+                                    <div class="tool-heading">
+                                        <span class="row-title">简单的手游抽卡计算器</span>
+                                        <span class="row-desc">选择版本后在下方直接打开</span>
+                                    </div>
+                                    <div class="tool-controls">
+                                        <span class="select-wrap">
+                                            <select id="calcVersion" aria-label="选择计算器版本">
+                                                <option value="fixed">本站移植版</option>
+                                                <option value="original">原始版本</option>
+                                            </select>
+                                            <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                                        </span>
+                                        <button class="btn" id="calcReload" type="button">
+                                            <svg class="ico" aria-hidden="true"><use href="#i-update"></use></svg>刷新
+                                        </button>
+                                        <a class="btn" id="calcOpen" href="../OuterLink/Calculator_fixed.html" target="_blank" rel="noopener">
+                                            新窗口
+                                            <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="tool-viewport">
+                                    <iframe id="calcFrame" src="../OuterLink/Calculator_fixed.html" title="简单的手游抽卡计算器" loading="lazy"></iframe>
+                                </div>
+                            </div>
+                            <p class="note note--external">
+                                <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>
+                                工具主体来自外部项目；这里只是把它嵌进设置窗口，遇到排版问题可以点“新窗口”单独打开。
+                            </p>
+                        </section>
+                    </div>
+
+                    <!-- ==================== 想说的话 ==================== -->
+                    <div class="page" id="page-thoughts" data-page="thoughts" data-title="想说的话" data-icon="i-speech">
+                        <div class="page-head">
+                            <h1>想说的话</h1>
+                            <p>关于灵感、热爱，还有那些奇怪的脑洞</p>
+                        </div>
+
+                        <section class="hero">
+                            <div class="hero-icon"><svg class="ico" aria-hidden="true"><use href="#i-speech"></use></svg></div>
+                            <div class="hero-body">
+                                <h2>不要偷懒~ 让自己的想法变成现实！</h2>
+                                <p>经常拿来提醒自己的一句话。</p>
+                            </div>
+                            <span class="pill pill-accent">信条</span>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">一些想法</h2>
+                            <div class="card rows">
+                                <div class="row">
+                                    <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-brush"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">灵感来源</span>
+                                        <span class="row-desc row-desc--wrap">独立游戏、像素作品、动画、BGM 和科幻小说，都是常用的灵感来源。</span>
+                                    </span>
+                                    <span class="row-trail">灵感</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon tile tile-accent"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">创作的理由</span>
+                                        <span class="row-desc row-desc--wrap">热爱，还有生活里偶然出现的每一个灵光一现。</span>
+                                    </span>
+                                    <span class="row-trail">热爱</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon tile tile-neutral"><svg class="ico" aria-hidden="true"><use href="#i-cup"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">深夜的一杯茶</span>
+                                        <span class="row-desc row-desc--wrap">一段旋律、一杯热茶，都可能成为下一个项目的起点。</span>
+                                    </span>
+                                    <span class="row-trail">日常</span>
+                                </div>
+                                <div class="row">
+                                    <span class="row-icon tile tile-neutral"><svg class="ico" aria-hidden="true"><use href="#i-person"></use></svg></span>
+                                    <span class="row-text">
+                                        <span class="row-title">写给路过的你</span>
+                                        <span class="row-desc row-desc--wrap">带着脑洞和热情，去开自己的坑吧。</span>
+                                    </span>
+                                    <span class="row-trail">给你</span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- ==================== 外观 ==================== -->
+                    <div class="page" id="page-appearance" data-page="appearance" data-title="外观" data-icon="i-brush">
+                        <div class="page-head">
+                            <h1>外观</h1>
+                            <p>个人内容跟随淡紫色，外部内容固定橙黄色</p>
+                        </div>
+
+                        <section class="card preview-card">
+                            <div class="preview-bar">
+                                <span>预览</span>
+                                <span class="preview-hint">浅色 · 淡紫</span>
+                            </div>
+                            <div class="preview">
+                                <div class="preview-glow"></div>
+                                <div class="preview-window">
+                                    <div class="preview-side">
+                                        <span class="preview-dot"></span>
+                                        <span class="preview-line short"></span>
+                                        <span class="preview-line"></span>
+                                        <span class="preview-line"></span>
+                                    </div>
+                                    <div class="preview-main">
+                                        <span class="preview-heading"></span>
+                                        <span class="preview-line wide"></span>
+                                        <span class="preview-block accent"></span>
+                                        <span class="preview-block"></span>
+                                    </div>
+                                </div>
+                                <div class="preview-taskbar">
+                                    <span class="task-dot"></span>
+                                    <span class="task-icon"></span>
+                                    <span class="task-icon active"></span>
+                                    <span class="task-icon"></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="group">
+                            <h2 class="group-title">模式</h2>
+                            <div class="card color-card">
+                                <div class="setting-block">
+                                    <div class="setting-head">
+                                        <h3>选择模式</h3>
+                                        <p>更改这个空间的明暗外观</p>
+                                    </div>
+                                    <div class="mode-grid">
+                                        <button class="mode-card" type="button" data-set-theme="light" aria-pressed="true">
+                                            <span class="mode-preview mode-light" aria-hidden="true"><i></i><i></i><i></i></span>
+                                            <span class="mode-label"><svg class="ico mode-check" aria-hidden="true"><use href="#i-check"></use></svg>浅色</span>
+                                        </button>
+                                        <button class="mode-card" type="button" data-set-theme="dark" aria-pressed="false">
+                                            <span class="mode-preview mode-dark" aria-hidden="true"><i></i><i></i><i></i></span>
+                                            <span class="mode-label"><svg class="ico mode-check" aria-hidden="true"><use href="#i-check"></use></svg>深色</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-block">
+                                    <div class="setting-head">
+                                        <h3>个人强调色</h3>
+                                        <p>应用在按钮、选中状态、个人链接和卡片高亮上</p>
+                                    </div>
+                                    <div class="swatches" role="radiogroup" aria-label="个人强调色">
+                                        <button class="swatch" type="button" role="radio" aria-checked="true" aria-label="淡紫色" data-accent="lavender" style="--swatch:#7c6edb"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                                        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="紫罗兰" data-accent="iris" style="--swatch:#8b5cf6"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                                        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="雾蓝" data-accent="blue" style="--swatch:#4f7ccf"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                                        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="青瓷" data-accent="teal" style="--swatch:#2f8f85"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                                        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="玫瑰" data-accent="rose" style="--swatch:#b04a7a"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                                        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="石墨" data-accent="graphite" style="--swatch:#5d5d5d"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                                    </div>
+                                </div>
+
+                                <div class="rows">
+                                    <div class="row">
+                                        <span class="row-icon row-icon--external"><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></span>
+                                        <span class="row-text"><span class="row-title">外部内容颜色</span><span class="row-desc">橙黄色固定不变，不随个人强调色切换</span></span>
+                                        <span class="color-value">#E3A13A</span>
+                                    </div>
+                                    <div class="row">
+                                        <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-brush"></use></svg></span>
+                                        <span class="row-text"><span class="row-title">透明效果</span><span class="row-desc">为窗口和表面启用云母、亚克力材质</span></span>
+                                        <button class="switch" type="button" role="switch" aria-checked="true" aria-label="透明效果" id="transparencyToggle" data-setting="transparency"></button>
+                                    </div>
+                                    <div class="row">
+                                        <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-update"></use></svg></span>
+                                        <span class="row-text"><span class="row-title">动画效果</span><span class="row-desc">显示窗口动画、页面切换和过渡效果</span></span>
+                                        <button class="switch" type="button" role="switch" aria-checked="true" aria-label="动画效果" id="animationsToggle" data-setting="animations"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <button class="restore-dock" id="restoreDock" type="button" hidden>
+        <span class="dock-icon"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+        <span>设置</span>
+        <span class="restore-dot" aria-hidden="true"></span>
+    </button>
+
+    <div class="desktop-reopen" id="desktopReopen" hidden>
+        <button class="desktop-shortcut" id="reopenBtn" type="button">
+            <span class="desktop-icon"><svg class="ico" aria-hidden="true"><use href="#i-paw"></use></svg></span>
+            <span>设置</span>
+        </button>
+        <p>设置已关闭 · 点击图标重新打开</p>
+    </div>
+
+    <dialog class="dialog" id="closeDialog" aria-labelledby="closeDialogTitle">
+        <div class="dialog-card">
+            <h2 id="closeDialogTitle">要关闭“设置”吗？</h2>
+            <p>你的外观偏好会自动保存。</p>
+            <div class="dialog-actions">
+                <button class="btn" type="button" id="closeCancel">取消</button>
+                <button class="btn primary" type="button" id="closeConfirm">关闭</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
