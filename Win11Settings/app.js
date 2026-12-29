@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Skywind Fox · 个人空间
-   页面导航 / 搜索 / 深浅色 / 个人强调色 / 文档筛选 / 窗口控制
+   Skywind Fox · 轻量桌面
+   单窗口切换 / 外观 / 文档筛选 / 工具内嵌 / 独立搜索
    ========================================================================== */
 (function () {
     'use strict';
@@ -176,343 +176,6 @@
     }
 
     /* ----------------------------------------------------------------------
-       页面导航
-       ---------------------------------------------------------------------- */
-    var windowElement = $('#settingsWindow');
-    var contentScroll = $('#contentScroll');
-    var backBtn = $('#backBtn');
-    var navItems = $$('.nav-item');
-    var pages = $$('.page');
-    var navHistory = [];
-    var currentPage = null;
-
-    function getPage(pageId) {
-        return document.getElementById('page-' + pageId);
-    }
-
-    function setHash(pageId) {
-        try {
-            history.replaceState(null, '', '#' + pageId);
-        } catch (e) { /* 忽略 file:// 下的异常 */ }
-    }
-
-    function navigate(pageId, options) {
-        options = options || {};
-        var page = getPage(pageId);
-        if (!page) return;
-
-        if (currentPage && currentPage !== pageId && options.record !== false) {
-            navHistory.push(currentPage);
-        }
-
-        currentPage = pageId;
-        pages.forEach(function (item) {
-            item.classList.toggle('is-active', item === page);
-        });
-
-        navItems.forEach(function (item) {
-            var active = item.dataset.page === pageId;
-            item.classList.toggle('is-active', active);
-            if (active) {
-                item.setAttribute('aria-current', 'page');
-            } else {
-                item.removeAttribute('aria-current');
-            }
-        });
-
-        backBtn.disabled = navHistory.length === 0;
-        document.title = (page.dataset.title || '个人空间') + ' · Skywind Fox';
-        setHash(pageId);
-        closeSearch();
-        closeDrawer();
-
-        if (options.target) {
-            if (pageId === 'docs' && docFilter) {
-                docFilter.value = 'all';
-                applyDocFilter();
-            }
-
-            var target = document.getElementById(options.target);
-            if (target) {
-                var parentDetails = target.closest('details');
-                if (parentDetails) parentDetails.open = true;
-
-                requestAnimationFrame(function () {
-                    target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                    target.classList.remove('is-flash');
-                    void target.offsetWidth;
-                    target.classList.add('is-flash');
-                    window.setTimeout(function () {
-                        target.classList.remove('is-flash');
-                    }, 1800);
-                });
-                return;
-            }
-        }
-
-        contentScroll.scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
-    }
-
-    navItems.forEach(function (item) {
-        item.addEventListener('click', function () {
-            navigate(item.dataset.page);
-        });
-    });
-
-    var accountCard = $('.account-card');
-    if (accountCard) {
-        accountCard.addEventListener('click', function () {
-            navigate('about');
-        });
-    }
-
-    backBtn.addEventListener('click', function () {
-        var previous = navHistory.pop();
-        if (previous) navigate(previous, { record: false });
-    });
-
-    window.addEventListener('hashchange', function () {
-        var pageId = location.hash.replace('#', '');
-        if (pageId && pageId !== currentPage && getPage(pageId)) {
-            navigate(pageId, { record: false });
-        }
-    });
-
-    /* ----------------------------------------------------------------------
-       搜索
-       ---------------------------------------------------------------------- */
-    var searchWrap = $('#searchWrap');
-    var searchInput = $('#searchInput');
-    var searchResults = $('#searchResults');
-    var searchClear = $('#searchClear');
-    var searchItems = [];
-    var filteredResults = [];
-    var activeResult = -1;
-
-    pages.forEach(function (page) {
-        var title = page.dataset.title || '个人空间';
-
-        searchItems.push({
-            label: title,
-            path: '个人空间',
-            icon: page.dataset.icon || 'i-paw',
-            page: page.dataset.page,
-            target: null,
-            keywords: title.toLowerCase(),
-            kind: 'page'
-        });
-
-        page.querySelectorAll('.row').forEach(function (row, index) {
-            var titleElement = row.querySelector('.row-title');
-            if (!titleElement) return;
-
-            var label = titleElement.textContent.trim();
-            if (!label) return;
-
-            if (!row.id) row.id = 'search-' + page.dataset.page + '-' + index;
-
-            var iconUse = row.querySelector('.row-icon use');
-            var icon = iconUse ? (iconUse.getAttribute('href') || '').replace('#', '') : 'i-paw';
-            var description = row.querySelector('.row-desc');
-            var descriptionText = description ? description.textContent.trim() : '';
-
-            searchItems.push({
-                label: label,
-                path: title,
-                icon: icon || 'i-paw',
-                page: page.dataset.page,
-                target: row.id,
-                keywords: (label + ' ' + descriptionText).toLowerCase(),
-                kind: 'row'
-            });
-        });
-    });
-
-    function makeSearchHit(item, index) {
-        var button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'search-hit' + (index === activeResult ? ' is-active' : '');
-        button.dataset.index = String(index);
-        button.setAttribute('role', 'option');
-        button.setAttribute('aria-selected', index === activeResult ? 'true' : 'false');
-
-        var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        icon.setAttribute('class', 'ico');
-        icon.setAttribute('aria-hidden', 'true');
-        var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-        use.setAttribute('href', '#' + (item.icon || 'i-paw'));
-        icon.appendChild(use);
-
-        var copy = document.createElement('span');
-        copy.className = 'search-hit-copy';
-
-        var title = document.createElement('span');
-        title.className = 'search-hit-title';
-        title.textContent = item.label;
-
-        var path = document.createElement('span');
-        path.className = 'search-hit-path';
-        path.textContent = item.path;
-
-        copy.appendChild(title);
-        copy.appendChild(path);
-
-        var chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        chevron.setAttribute('class', 'ico search-hit-chevron');
-        chevron.setAttribute('aria-hidden', 'true');
-        var chevronUse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-        chevronUse.setAttribute('href', '#i-chevron');
-        chevron.appendChild(chevronUse);
-
-        button.appendChild(icon);
-        button.appendChild(copy);
-        button.appendChild(chevron);
-        return button;
-    }
-
-    function renderSearch(query) {
-        var normalized = query.trim().toLowerCase();
-        activeResult = 0;
-
-        if (!normalized) {
-            filteredResults = searchItems.filter(function (item) {
-                return item.kind === 'page';
-            }).slice(0, 8);
-        } else {
-            filteredResults = searchItems.filter(function (item) {
-                return item.keywords.indexOf(normalized) !== -1;
-            }).slice(0, 10);
-        }
-
-        searchResults.innerHTML = '';
-
-        if (!filteredResults.length) {
-            activeResult = -1;
-            var empty = document.createElement('div');
-            empty.className = 'search-empty';
-            empty.textContent = '没有找到与“' + query.trim() + '”相关的内容';
-            searchResults.appendChild(empty);
-        } else {
-            filteredResults.forEach(function (item, index) {
-                searchResults.appendChild(makeSearchHit(item, index));
-            });
-        }
-
-        searchResults.hidden = false;
-        searchInput.setAttribute('aria-expanded', 'true');
-        searchClear.hidden = !searchInput.value;
-    }
-
-    function openSearch() {
-        renderSearch(searchInput.value);
-    }
-
-    function closeSearch(clear) {
-        searchResults.hidden = true;
-        searchInput.setAttribute('aria-expanded', 'false');
-        filteredResults = [];
-        activeResult = -1;
-
-        if (clear) {
-            searchInput.value = '';
-            searchClear.hidden = true;
-        }
-    }
-
-    function updateActiveResult(nextIndex) {
-        if (!filteredResults.length) return;
-        activeResult = (nextIndex + filteredResults.length) % filteredResults.length;
-
-        $$('.search-hit', searchResults).forEach(function (hit, index) {
-            var active = index === activeResult;
-            hit.classList.toggle('is-active', active);
-            hit.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-
-        var activeHit = $('.search-hit.is-active', searchResults);
-        if (activeHit) activeHit.scrollIntoView({ block: 'nearest' });
-    }
-
-    function chooseSearchResult(index) {
-        var item = filteredResults[index];
-        if (!item) return;
-        closeSearch(true);
-        searchInput.blur();
-        navigate(item.page, { target: item.target });
-    }
-
-    searchInput.addEventListener('focus', openSearch);
-
-    searchInput.addEventListener('input', function () {
-        searchClear.hidden = !searchInput.value;
-        renderSearch(searchInput.value);
-    });
-
-    searchInput.addEventListener('keydown', function (event) {
-        if (event.key === 'ArrowDown') {
-            event.preventDefault();
-            updateActiveResult(activeResult + 1);
-        } else if (event.key === 'ArrowUp') {
-            event.preventDefault();
-            updateActiveResult(activeResult - 1);
-        } else if (event.key === 'Enter') {
-            event.preventDefault();
-            chooseSearchResult(activeResult);
-        } else if (event.key === 'Escape') {
-            event.preventDefault();
-            closeSearch(true);
-            searchInput.blur();
-        }
-    });
-
-    searchClear.addEventListener('mousedown', function (event) {
-        event.preventDefault();
-    });
-
-    searchClear.addEventListener('click', function () {
-        searchInput.value = '';
-        searchClear.hidden = true;
-        renderSearch('');
-        searchInput.focus();
-    });
-
-    searchResults.addEventListener('click', function (event) {
-        var hit = event.target.closest('.search-hit');
-        if (!hit) return;
-        chooseSearchResult(parseInt(hit.dataset.index, 10));
-    });
-
-    document.addEventListener('pointerdown', function (event) {
-        if (searchResults.hidden) return;
-        if (!searchWrap.contains(event.target)) closeSearch(true);
-    });
-
-    document.addEventListener('keydown', function (event) {
-        var active = document.activeElement;
-        var typing = active && (
-            active.tagName === 'INPUT' ||
-            active.tagName === 'TEXTAREA' ||
-            active.tagName === 'SELECT' ||
-            active.isContentEditable
-        );
-
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-            event.preventDefault();
-            searchInput.focus();
-            searchInput.select();
-        } else if (event.key === '/' && !typing) {
-            event.preventDefault();
-            searchInput.focus();
-        } else if (event.key === 'Escape') {
-            if (!searchResults.hidden) {
-                closeSearch(true);
-                searchInput.blur();
-            }
-            closeDrawer();
-        }
-    });
-
-    /* ----------------------------------------------------------------------
        工具页
        ---------------------------------------------------------------------- */
     var calcVersion = $('#calcVersion');
@@ -540,112 +203,393 @@
     }
 
     /* ----------------------------------------------------------------------
-       移动端抽屉
+       桌面窗口：同一时间只显示一个
        ---------------------------------------------------------------------- */
-    var sidebar = $('#sidebar');
-    var sidebarScrim = $('#sidebarScrim');
-    var menuBtn = $('#menuBtn');
-
-    function openDrawer() {
-        sidebar.classList.add('is-open');
-        sidebarScrim.hidden = false;
-        menuBtn.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeDrawer() {
-        if (!sidebar.classList.contains('is-open')) return;
-        sidebar.classList.remove('is-open');
-        sidebarScrim.hidden = true;
-        menuBtn.setAttribute('aria-expanded', 'false');
-    }
-
-    menuBtn.addEventListener('click', function () {
-        if (sidebar.classList.contains('is-open')) {
-            closeDrawer();
-        } else {
-            openDrawer();
-        }
+    var windows = {
+        about: $('#aboutWindow'),
+        docs: $('#docsWindow'),
+        downloads: $('#downloadsWindow'),
+        projects: $('#projectsWindow'),
+        tools: $('#toolsWindow'),
+        thoughts: $('#thoughtsWindow'),
+        appearance: $('#appearanceWindow'),
+        search: $('#searchWindow')
+    };
+    var appTitles = {
+        about: '简介',
+        docs: '文档',
+        downloads: '下载',
+        projects: '项目',
+        tools: '工具',
+        thoughts: '想说的话',
+        appearance: '外观',
+        search: '搜索'
+    };
+    var windowState = {};
+    Object.keys(windows).forEach(function (app) {
+        windowState[app] = { closed: true, positioned: false, maximized: false };
+        if (windows[app]) windows[app].hidden = true;
     });
 
-    sidebarScrim.addEventListener('click', closeDrawer);
+    var activeApp = null;
 
-    window.addEventListener('resize', function () {
-        if (window.innerWidth > 880) closeDrawer();
+    function setHash(app) {
+        try {
+            history.replaceState(null, '', '#' + app);
+        } catch (e) { /* 忽略 */ }
+    }
+
+    var desktopIconColumns = 1;
+
+    function layoutDesktopIcons() {
+        var container = $('.desktop-icons');
+        if (!container) return;
+
+        if (window.innerWidth <= 880) {
+            container.style.gridTemplateRows = '';
+            container.style.gridTemplateColumns = '';
+            desktopIconColumns = 1;
+            return;
+        }
+
+        var items = $$('.desktop-item', container);
+        if (!items.length) return;
+
+        var gap = parseFloat(getComputedStyle(container).rowGap) || 6;
+        var top = container.getBoundingClientRect().top;
+        var itemHeight = 0;
+        items.forEach(function (item) {
+            if (item.offsetHeight > itemHeight) itemHeight = item.offsetHeight;
+        });
+
+        var available = window.innerHeight - top - 12;
+        var rows = Math.max(1, Math.floor((available + gap) / (itemHeight + gap)));
+        rows = Math.min(rows, items.length);
+        var columns = Math.ceil(items.length / rows);
+
+        container.style.gridTemplateRows = 'repeat(' + rows + ', auto)';
+        container.style.gridTemplateColumns = 'repeat(' + columns + ', 78px)';
+        desktopIconColumns = columns;
+    }
+
+    function desktopReservedWidth() {
+        if (desktopIconColumns <= 1) return 104;
+        return 12 + desktopIconColumns * 78 + (desktopIconColumns - 1) * 4 + 6;
+    }
+
+    function positionWindow(app) {
+        var win = windows[app];
+        if (!win || win.dataset.positioned === 'true') return;
+
+        win.hidden = false;
+        var width = win.offsetWidth;
+        var height = win.offsetHeight;
+        var left = Math.max(desktopReservedWidth(), (window.innerWidth - width) / 2);
+        left = Math.min(left, Math.max(8, window.innerWidth - width - 8));
+        var top = Math.max(18, (window.innerHeight - height) / 2);
+        win.style.left = left + 'px';
+        win.style.top = top + 'px';
+        win.dataset.positioned = 'true';
+    }
+
+    function repositionActiveWindow() {
+        if (!activeApp) return;
+        var win = windows[activeApp];
+        if (!win || win.hidden || win.classList.contains('is-maximized')) return;
+
+        var left = Math.max(desktopReservedWidth(), (window.innerWidth - win.offsetWidth) / 2);
+        left = Math.min(left, Math.max(8, window.innerWidth - win.offsetWidth - 8));
+        var top = Math.max(18, (window.innerHeight - win.offsetHeight) / 2);
+        win.style.left = left + 'px';
+        win.style.top = top + 'px';
+    }
+
+    function updateMaximizeButton(win, maximized) {
+        var button = win.querySelector('.window-controls [data-action="maximize"]');
+        if (!button) return;
+        button.setAttribute('aria-label', maximized ? '还原' : '最大化');
+        button.setAttribute('title', maximized ? '还原' : '最大化');
+    }
+
+    function hideWindow(app) {
+        var win = windows[app];
+        var state = windowState[app];
+        if (!win || state.closed) return;
+
+        if (win.classList.contains('is-maximized')) {
+            win.classList.remove('is-maximized');
+            state.maximized = false;
+            updateMaximizeButton(win, false);
+        }
+
+        state.closed = true;
+        win.classList.remove('is-minimized');
+        win.hidden = true;
+        win.setAttribute('aria-hidden', 'true');
+
+        if (activeApp === app) {
+            activeApp = null;
+            document.title = 'Skywind Fox';
+        }
+    }
+
+    function openApp(app) {
+        var win = windows[app];
+        var state = windowState[app];
+        if (!win) return;
+
+        Object.keys(windows).forEach(function (key) {
+            if (key !== app && !windowState[key].closed) hideWindow(key);
+        });
+
+        if (state.closed || win.hidden) {
+            win.hidden = false;
+            win.classList.remove('is-closed');
+            win.removeAttribute('aria-hidden');
+            state.closed = false;
+        }
+
+        if (!state.positioned) positionWindow(app);
+        activeApp = app;
+        document.title = (appTitles[app] || '个人空间') + ' · Skywind Fox';
+        setHash(app);
+
+        if (app === 'search') {
+            window.setTimeout(function () {
+                var input = $('#globalSearchInput');
+                if (input) input.focus();
+            }, 50);
+        }
+    }
+
+    function toggleMaximizeApp(app) {
+        var win = windows[app];
+        var state = windowState[app];
+        if (!win || state.closed) return;
+
+        var maximized = win.classList.toggle('is-maximized');
+        state.maximized = maximized;
+        updateMaximizeButton(win, maximized);
+    }
+
+    Object.keys(windows).forEach(function (app) {
+        var win = windows[app];
+        if (!win) return;
+
+        win.querySelectorAll('[data-action]').forEach(function (button) {
+            button.addEventListener('click', function (event) {
+                event.stopPropagation();
+                var action = button.dataset.action;
+                if (action === 'minimize' || action === 'close') hideWindow(app);
+                else if (action === 'maximize') toggleMaximizeApp(app);
+            });
+        });
+
+        var bar = win.querySelector('.titlebar');
+        if (!bar) return;
+
+        bar.addEventListener('dblclick', function (event) {
+            if (event.target.closest('button, input, select, .search')) return;
+            toggleMaximizeApp(app);
+        });
+    });
+
+    document.addEventListener('click', function (event) {
+        var opener = event.target.closest('[data-open-app]');
+        if (!opener) return;
+        event.preventDefault();
+
+        var app = opener.dataset.openApp;
+        if (windows[app]) openApp(app);
     });
 
     /* ----------------------------------------------------------------------
-       窗口控制
+       独立搜索
        ---------------------------------------------------------------------- */
-    var maxBtn = $('#maxBtn');
-    var minBtn = $('#minBtn');
-    var closeBtn = $('#closeBtn');
-    var restoreDock = $('#restoreDock');
-    var desktopReopen = $('#desktopReopen');
-    var reopenBtn = $('#reopenBtn');
-    var titlebar = $('#titlebar');
+    var globalSearchInput = $('#globalSearchInput');
+    var globalSearchResults = $('#globalSearchResults');
+    var globalSearchSummary = $('#globalSearchSummary');
+    var globalSearchEmpty = $('#globalSearchEmpty');
+    var searchIndex = [];
+    var filteredResults = [];
 
-    function toggleMaximize() {
-        var maximized = windowElement.classList.toggle('is-maximized');
-        maxBtn.setAttribute('aria-label', maximized ? '还原' : '最大化');
-        maxBtn.setAttribute('title', maximized ? '还原' : '最大化');
+    Object.keys(windows).forEach(function (app) {
+        if (app === 'search') return;
+        var win = windows[app];
+        if (!win) return;
+
+        win.querySelectorAll('.page').forEach(function (page) {
+            var pageTitle = page.dataset.title || appTitles[app] || app;
+            var pageIcon = page.dataset.icon || 'i-search';
+
+            searchIndex.push({
+                label: pageTitle,
+                desc: '打开这个窗口',
+                app: app,
+                target: null,
+                icon: pageIcon,
+                trail: '窗口',
+                kind: 'page',
+                keywords: (pageTitle + ' ' + appTitles[app] + ' ' + app).toLowerCase()
+            });
+
+            page.querySelectorAll('.row').forEach(function (row, index) {
+                var titleElement = row.querySelector('.row-title');
+                if (!titleElement) return;
+
+                var label = titleElement.textContent.trim();
+                if (!label) return;
+
+                if (!row.id) row.id = 'search-target-' + app + '-' + index;
+
+                var iconUse = row.querySelector('.row-icon use');
+                var icon = iconUse ? (iconUse.getAttribute('href') || '').replace('#', '') : 'i-paw';
+                var descElement = row.querySelector('.row-desc');
+                var desc = descElement ? descElement.textContent.trim() : '';
+
+                searchIndex.push({
+                    label: label,
+                    desc: desc,
+                    app: app,
+                    target: row.id,
+                    icon: icon,
+                    trail: pageTitle,
+                    kind: 'row',
+                    keywords: (label + ' ' + desc + ' ' + pageTitle).toLowerCase()
+                });
+            });
+        });
+    });
+
+    function makeResultRow(item, index) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'row search-result';
+        button.dataset.index = String(index);
+
+        var iconBox = document.createElement('span');
+        iconBox.className = 'row-icon';
+        if (item.kind === 'page') iconBox.classList.add('tile', 'tile-accent');
+
+        var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icon.setAttribute('class', 'ico');
+        icon.setAttribute('aria-hidden', 'true');
+        var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#' + (item.icon || 'i-paw'));
+        icon.appendChild(use);
+        iconBox.appendChild(icon);
+
+        var text = document.createElement('span');
+        text.className = 'row-text';
+
+        var title = document.createElement('span');
+        title.className = 'row-title';
+        title.textContent = item.label;
+
+        var desc = document.createElement('span');
+        desc.className = 'row-desc';
+        desc.textContent = item.desc || '';
+
+        text.appendChild(title);
+        if (item.desc) text.appendChild(desc);
+
+        var trail = document.createElement('span');
+        trail.className = 'row-trail';
+        trail.textContent = item.trail || '';
+
+        var chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        chevron.setAttribute('class', 'ico chevron');
+        chevron.setAttribute('aria-hidden', 'true');
+        var chevronUse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        chevronUse.setAttribute('href', '#i-chevron');
+        chevron.appendChild(chevronUse);
+
+        button.appendChild(iconBox);
+        button.appendChild(text);
+        button.appendChild(trail);
+        button.appendChild(chevron);
+        return button;
     }
 
-    maxBtn.addEventListener('click', toggleMaximize);
+    function renderGlobalSearch(query) {
+        if (!globalSearchInput || !globalSearchResults) return;
 
-    titlebar.addEventListener('dblclick', function (event) {
-        if (event.target.closest('button, input, select, .search')) return;
-        toggleMaximize();
-    });
+        var normalized = query.trim().toLowerCase();
 
-    minBtn.addEventListener('click', function () {
-        windowElement.classList.add('is-minimized');
-        restoreDock.hidden = false;
-    });
-
-    restoreDock.addEventListener('click', function () {
-        windowElement.classList.remove('is-minimized');
-        restoreDock.hidden = true;
-        maxBtn.focus();
-    });
-
-    var closeDialog = $('#closeDialog');
-    var closeCancel = $('#closeCancel');
-    var closeConfirm = $('#closeConfirm');
-
-    function closeWindow() {
-        windowElement.classList.add('is-closed');
-        windowElement.setAttribute('aria-hidden', 'true');
-        window.setTimeout(function () {
-            desktopReopen.hidden = false;
-            reopenBtn.focus();
-        }, 200);
-    }
-
-    closeBtn.addEventListener('click', function () {
-        closeSearch(true);
-        if (typeof closeDialog.showModal === 'function') {
-            closeDialog.showModal();
-        } else if (window.confirm('要关闭“设置”吗？')) {
-            closeWindow();
+        if (!normalized) {
+            filteredResults = searchIndex.filter(function (item) {
+                return item.kind === 'page';
+            });
+            if (globalSearchSummary) globalSearchSummary.textContent = '输入关键词，或者直接点下面的入口';
+        } else {
+            filteredResults = searchIndex.filter(function (item) {
+                return item.keywords.indexOf(normalized) !== -1;
+            }).sort(function (a, b) {
+                var aExact = a.label.toLowerCase() === normalized ? 0 : 1;
+                var bExact = b.label.toLowerCase() === normalized ? 0 : 1;
+                if (aExact !== bExact) return aExact - bExact;
+                var aPage = a.kind === 'page' ? 0 : 1;
+                var bPage = b.kind === 'page' ? 0 : 1;
+                return aPage - bPage;
+            }).slice(0, 40);
+            if (globalSearchSummary) {
+                globalSearchSummary.textContent = '找到 ' + filteredResults.length + ' 个结果';
+            }
         }
-    });
 
-    closeCancel.addEventListener('click', function () {
-        closeDialog.close();
-    });
+        globalSearchResults.innerHTML = '';
+        filteredResults.forEach(function (item, index) {
+            globalSearchResults.appendChild(makeResultRow(item, index));
+        });
 
-    closeConfirm.addEventListener('click', function () {
-        closeDialog.close();
-        closeWindow();
-    });
+        if (globalSearchEmpty) globalSearchEmpty.hidden = filteredResults.length !== 0;
+    }
 
-    reopenBtn.addEventListener('click', function () {
-        desktopReopen.hidden = true;
-        windowElement.removeAttribute('aria-hidden');
-        windowElement.classList.remove('is-closed');
+    function openSearchResult(item) {
+        if (!item) return;
+        openApp(item.app);
+
+        if (!item.target) return;
+        var target = document.getElementById(item.target);
+        if (!target) return;
+
+        var parentDetails = target.closest('details');
+        if (parentDetails) parentDetails.open = true;
+
         window.setTimeout(function () {
-            closeBtn.focus();
-        }, 220);
+            target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            target.classList.remove('is-flash');
+            void target.offsetWidth;
+            target.classList.add('is-flash');
+            window.setTimeout(function () {
+                target.classList.remove('is-flash');
+            }, 1800);
+        }, 80);
+    }
+
+    if (globalSearchInput) {
+        globalSearchInput.addEventListener('input', function () {
+            renderGlobalSearch(globalSearchInput.value);
+        });
+    }
+
+    if (globalSearchResults) {
+        globalSearchResults.addEventListener('click', function (event) {
+            var result = event.target.closest('.search-result');
+            if (!result) return;
+            openSearchResult(filteredResults[parseInt(result.dataset.index, 10)]);
+        });
+    }
+
+    document.addEventListener('keydown', function (event) {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            openApp('search');
+            if (globalSearchInput) {
+                globalSearchInput.focus();
+                globalSearchInput.select();
+            }
+        }
     });
 
     /* ----------------------------------------------------------------------
@@ -653,7 +597,19 @@
        ---------------------------------------------------------------------- */
     applyTheme(prefs.theme, prefs.accent, false);
     applyToggleEffects();
+    applyDocFilter();
+    renderGlobalSearch('');
 
-    var initialPage = location.hash.replace('#', '');
-    navigate(getPage(initialPage) ? initialPage : 'about', { record: false, instant: true });
+    window.addEventListener('resize', function () {
+        layoutDesktopIcons();
+        repositionActiveWindow();
+    });
+
+    layoutDesktopIcons();
+
+    var hashMap = { resources: 'downloads' };
+    var initialHash = location.hash.replace('#', '');
+    var initialApp = hashMap[initialHash] || initialHash;
+    if (!windows[initialApp]) initialApp = 'about';
+    openApp(initialApp);
 })();

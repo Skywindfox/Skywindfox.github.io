@@ -1495,3 +1495,299 @@ button.row, a.row { cursor: pointer; }
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ---------- 21. 桌面 / 多窗口 ---------- */
+.wallpaper {
+    background: #120b20 url("assets/background.webp") center / cover no-repeat;
+}
+
+.wallpaper-bloom { display: none; }
+
+.desktop-icons {
+    position: fixed;
+    top: 22px;
+    left: 12px;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 78px;
+    grid-template-rows: repeat(8, auto);
+    grid-auto-flow: column;
+    column-gap: 4px;
+    row-gap: 6px;
+    align-items: start;
+    max-height: calc(100vh - 26px);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.desktop-icons::-webkit-scrollbar { display: none; }
+
+.desktop-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 78px;
+    padding: 8px 5px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 11.5px;
+    line-height: 1.25;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    transition: background 0.12s ease;
+}
+
+.desktop-item:hover { background: rgba(255, 255, 255, 0.13); }
+.desktop-item:active { background: rgba(255, 255, 255, 0.08); }
+
+.desktop-item-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background: rgba(20, 14, 35, 0.38);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.desktop-item-icon .ico { width: 25px; height: 25px; }
+
+.window {
+    top: 70px;
+    left: 90px;
+    z-index: 100;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.window { width: min(1080px, 92vw); height: min(720px, 86vh); }
+
+.window.is-minimized {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+.window.is-closed {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.94);
+}
+
+.window.is-maximized {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    border: 0;
+    border-radius: 0;
+    transform: none;
+}
+
+.titlebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 0 0 8px;
+}
+
+.titlebar--settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 360px) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.titlebar-start { flex: 1; min-width: 0; }
+.titlebar--settings .titlebar-start { flex: none; }
+.window-controls { align-self: center; justify-self: auto; margin-left: auto; }
+.titlebar--settings .window-controls { justify-self: end; margin-left: 0; }
+
+@media (min-width: 881px) {
+    .window { width: min(1080px, calc(100vw - 150px)); }
+}
+
+@media (max-width: 880px) {
+    .desktop-icons {
+        top: 12px;
+        left: 10px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2px;
+        max-width: calc(100vw - 20px);
+        max-height: none;
+        overflow: visible;
+    }
+
+    .desktop-item { width: 72px; padding: 6px 3px; font-size: 10.5px; }
+    .desktop-item-icon { width: 42px; height: 42px; border-radius: 10px; }
+    .desktop-item-icon .ico { width: 22px; height: 22px; }
+
+    .window,
+    .window.is-maximized {
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        border: 0;
+        border-radius: 0;
+        transform: none;
+    }
+
+    .window {
+        width: 100vw !important;
+        height: 100dvh !important;
+    }
+
+    .window.is-minimized { opacity: 0; pointer-events: none; transform: scale(0.96); }
+    .window.is-closed { opacity: 0; pointer-events: none; transform: scale(0.97); }
+
+    .titlebar {
+        display: flex;
+        gap: 6px;
+        height: 48px;
+        flex-basis: 48px;
+        padding-left: 4px;
+    }
+
+    .titlebar--settings {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .window-controls { height: 48px; }
+    .window .app-id { display: flex; }
+    .window-controls [data-action="minimize"],
+    .window-controls [data-action="maximize"] { display: none; }
+    .win-btn { width: 40px; height: 48px; }
+    .search-results { position: fixed; top: 54px; right: 12px; left: 12px; max-height: min(420px, 62dvh); }
+    .sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 25;
+        width: 292px;
+        max-width: 86vw;
+        flex-basis: 292px;
+        background: var(--sidebar-solid);
+        box-shadow: 14px 0 40px rgba(0, 0, 0, 0.32);
+        transform: translateX(-104%);
+        transition: transform 0.22s ease;
+    }
+    .sidebar.is-open { transform: none; }
+    #settingsWindow .sidebar { position: absolute; }
+    .content-scroll { padding: 18px 20px 40px; }
+    .page { max-width: none; }
+    .page-head h1 { font-size: 26px; }
+}
+
+@media (max-width: 620px) {
+    .titlebar { padding-left: 2px; gap: 4px; }
+    .chrome-btn { width: 32px; height: 32px; }
+    .content-scroll { padding: 14px 13px 34px; }
+    .page-head { margin-bottom: 16px; }
+    .page-head h1 { font-size: 24px; }
+    .page-head p { font-size: 11.5px; }
+    .group { margin-top: 22px; }
+    .group-title { margin-bottom: 8px; font-size: 16.5px; }
+    .row { gap: 11px; min-height: 56px; padding: 10px 12px; }
+    .row + .row::before { right: 12px; left: 12px; }
+    .row-title { font-size: 13px; }
+    .row-desc { white-space: normal; }
+    .row-trail { max-width: 38%; font-size: 10.5px; }
+    .row:has(.status-badge) .row-desc { white-space: normal; }
+    .toolbar-row { flex-wrap: wrap; gap: 9px; padding: 12px; }
+    .toolbar-row .select-wrap { margin-left: auto; }
+    .expander-body { padding: 1px 12px 14px 47px; }
+    .card-actions { padding: 2px 12px 13px 47px; }
+    .card-actions .btn { flex: 1 1 100%; }
+    .meta { grid-template-columns: 1fr; gap: 1px; }
+    .meta dt { margin-top: 5px; }
+    .mode-grid { grid-template-columns: 1fr; max-width: none; }
+    .setting-block { padding: 16px 14px; }
+    .preview { height: 174px; }
+    .preview-window { top: 15%; left: 12%; width: 68%; height: 60%; }
+    .preview-taskbar { height: 22px; }
+    .search input { font-size: 12px; }
+    .search { height: 31px; }
+    .search-ico { display: none; }
+    .hero { flex-wrap: wrap; gap: 14px; padding: 16px; }
+    .hero-icon { width: 48px; height: 48px; border-radius: 12px; }
+    .hero-icon .ico { width: 23px; height: 23px; }
+    .hero-body h2 { font-size: 18px; }
+    .hero-body .intro { font-size: 12px; }
+    .hero-actions { width: 100%; margin-left: 0; }
+    .hero-actions .btn { flex: 1; }
+    .window-controls .win-btn { width: 38px; }
+    .row-trail { display: none; }
+    .group-title--external { flex-wrap: wrap; }
+}
+
+@media (max-height: 700px) {
+    .sidebar { padding-bottom: 4px; }
+    .account-card { height: 50px; margin-bottom: 2px; }
+    .nav-item { min-height: 34px; padding: 6px 10px; }
+    .sidebar-foot { display: none; }
+}
+
+
+
+
+/* ---------- 23. 独立搜索 ---------- */
+.search-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--divider);
+    background: var(--field-bg);
+}
+
+.search-panel > .ico {
+    width: 16px;
+    height: 16px;
+    color: var(--text-2);
+}
+
+.search-panel input {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.search-panel input::placeholder { color: var(--text-3); opacity: 1; }
+.search-panel input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+.search-summary {
+    padding: 11px 16px 7px;
+    color: var(--text-3);
+    font-size: 11px;
+}
+
+#globalSearchResults .row { min-height: 56px; }
+
+#globalSearchResults .row-icon.tile {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+}
+
+#globalSearchResults .row-icon.tile .ico { width: 16px; height: 16px; }
+
+@media (max-width: 620px) {
+    .search-panel { padding: 11px 12px; }
+    .search-summary { padding: 10px 12px 6px; }
+}
+
